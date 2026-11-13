@@ -6,15 +6,14 @@
 #include "Posicion.h"
 
 class Entidad{
-private:
+protected:
 	Texture tex;
 	Sprite spr;
-protected:
 	Vector2f vel;
 	Posicion pos;
 public:
-	virtual void dibujar()=0;
-	virtual void actualizar();
+	void dibujar();
+	virtual void actualizar(RenderWindow &w)=0;
 	Vector2f getvel();
 	Vector2f modvel(float x,float y);
 	Posicion getpos();

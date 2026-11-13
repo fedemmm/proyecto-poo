@@ -16,4 +16,7 @@ Entidad::modvel(float x,float y){
 	vel.x=x;
 	vel.y=y;
 }
+Entidad::dibujar(RenderWindow &w){
+	w.draw(spr);
+}
 
