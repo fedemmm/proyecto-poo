@@ -8,11 +8,10 @@ using namespace sf;
 using namespace std;
 
 int main(int argc, char *argv[]){
-	int ancho=1920, alto=1080;
-	RenderWindow w(VideoMode(ancho,alto),"Ejemplo de SFML");
+	RenderWindow w(VideoMode(1920,1080),"Ejemplo de SFML");
 	w.setFramerateLimit(60);
 	
-	Fondo back("Imagenes/Textura fondo 2.png");
+	Fondo back("Imagenes/Textura fondo.png");
 	
 	CreaMuros creamuros;
 	Clock reloj;   // se crea una sola vez, antes del while
