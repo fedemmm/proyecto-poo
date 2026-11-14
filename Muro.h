@@ -8,8 +8,9 @@ using namespace std;
 
 class Muro {
 public:
-	Muro(int posx=0, int posy=0);
-	void Actualizar();
+	Muro(string ruta, int posx, int posy);
+	virtual ~Muro();
+	void virtual Actualizar();
 	void Dibujar(RenderWindow &w);
 	int LongLado();
 	void ModifPos(int x, int y);

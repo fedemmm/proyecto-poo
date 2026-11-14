@@ -9,11 +9,11 @@ using namespace std;
 class CreaMuros {
 public:
 	CreaMuros();
+	~CreaMuros();
 	void Actualizar();
 	void Dibujar(RenderWindow &w);
 private:
-	vector<Muro> muritos;
+	vector<Muro*> muritos;
 };
 
 #endif
-
