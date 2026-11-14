@@ -15,13 +15,17 @@ int main(int argc, char *argv[]){
 	Fondo back("Imagenes/Textura fondo 2.png");
 	
 	CreaMuros creamuros;
-	
+	Clock reloj;   // se crea una sola vez, antes del while
 	while(w.isOpen()) {
 		Event e;
 		while(w.pollEvent(e)) {
 			if(e.type == Event::Closed)
 				w.close();	
 		}
+		// --- cálculo de dt ---
+		float dt = reloj.restart().asSeconds();
+		if (dt > 0.05f)
+			dt = 0.05f; //Segun claude, para ayudarnos a calcular las fisicas de movimiento, gravedad, etc.
 		
 		creamuros.Actualizar();
 		

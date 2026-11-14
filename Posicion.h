@@ -10,6 +10,6 @@ private:
 public:
 	Posicion(float x,float y);
 	Vector2f GetPos();
-	Vector2f ModPos(float x,float y);
+	void ModPos(float x,float y);
 };
 #endif

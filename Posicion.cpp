@@ -10,7 +10,7 @@ Posicion::Posicion(float x,float y){
 Vector2f Posicion::GetPos(){
 	return pos;
 }
-Vector2f Posicion::ModPos(float x,float y){
+void Posicion::ModPos(float x,float y){
 	pos.x=x;
 	pos.y=y;
 }

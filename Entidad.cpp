@@ -19,3 +19,6 @@ void Entidad::Dibujar(RenderWindow &w){
 	w.draw(spr);
 }
 
+Entidad::Entidad(float x, float y) : pos(x, y) {
+	spr.setPosition(pos.GetPos());
+}

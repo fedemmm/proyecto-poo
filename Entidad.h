@@ -9,11 +9,12 @@ using namespace std;
 
 class Entidad{
 protected:
-	Texture tex;
 	Sprite spr;
 	Vector2f vel;
 	Posicion pos;
 public:
+	Entidad(float x, float y);
+	virtual ~Entidad() {}
 	void Dibujar(RenderWindow &w);
 	virtual void Actualizar(RenderWindow &w)=0;
 	Vector2f GetVel();
