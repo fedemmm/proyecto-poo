@@ -11,15 +11,15 @@ class Entidad{
 protected:
 	Sprite spr;
 	Vector2f vel{50.f,0.f};
-	Posicion pos;
+	Vector2f pos;
 public:
 	Entidad(float x, float y);
 	virtual ~Entidad() {}
 	void Dibujar(RenderWindow &w);
 	virtual void Actualizar(float dt)=0;
 	Vector2f GetVel();
-	Vector2f ModVel(float x,float y);
-	Posicion GetPos();
+	void ModVel(float x,float y);
+	Vector2f GetPos();
 };
 
 #endif

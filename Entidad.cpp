@@ -5,13 +5,13 @@
 using namespace std;
 using namespace sf;
 
-Posicion Entidad::GetPos(){
+Vector2f Entidad::GetPos(){
 	return pos;
 }
 Vector2f Entidad::GetVel(){
 	return vel;
 }
-Vector2f Entidad::ModVel(float x,float y){
+void Entidad::ModVel(float x,float y){
 	vel.x=x;
 	vel.y=y;
 }
@@ -20,5 +20,5 @@ void Entidad::Dibujar(RenderWindow &w){
 }
 
 Entidad::Entidad(float x, float y) : pos(x, y) {
-	spr.setPosition(pos.GetPos());
+	spr.setPosition(pos);
 }

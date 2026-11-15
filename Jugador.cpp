@@ -40,6 +40,5 @@ void Jugador::Actualizar(float dt){
 	}
 	spr.move(vel.x * dt, 0.f);
 	
-	
 }
 	
