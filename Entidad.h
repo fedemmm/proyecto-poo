@@ -10,13 +10,13 @@ using namespace std;
 class Entidad{
 protected:
 	Sprite spr;
-	Vector2f vel;
+	Vector2f vel{50.f,0.f};
 	Posicion pos;
 public:
 	Entidad(float x, float y);
 	virtual ~Entidad() {}
 	void Dibujar(RenderWindow &w);
-	virtual void Actualizar(RenderWindow &w)=0;
+	virtual void Actualizar(float dt)=0;
 	Vector2f GetVel();
 	Vector2f ModVel(float x,float y);
 	Posicion GetPos();

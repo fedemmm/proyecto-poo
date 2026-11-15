@@ -4,6 +4,8 @@
 #include <vector>
 #include "CreaMuros.h"
 #include "Fondo.h"
+#include "Jugador.h"
+
 using namespace sf;
 using namespace std;
 
@@ -12,6 +14,8 @@ int main(int argc, char *argv[]){
 	w.setFramerateLimit(60);
 	
 	Fondo back("Imagenes/Textura fondo.png");
+	
+	Jugador player(3,500.f,500.f);
 	
 	CreaMuros creamuros;
 	Clock reloj;   // se crea una sola vez, antes del while
@@ -34,6 +38,8 @@ int main(int argc, char *argv[]){
 		
 		creamuros.Dibujar(w);
 		
+		player.Actualizar(dt);
+		player.Dibujar(w);
 		w.display();
 	}
 	return 0;

@@ -17,12 +17,19 @@ private:
 	vector<Texture> subir;
 	Texture quieto;
 	Texture muerto;
-	Keyboard::Key Up,Right,Down, Left, Attack,Jump;
+	
+	Keyboard::Key Up= Keyboard::W;
+	Keyboard::Key Right=Keyboard::D;
+	Keyboard::Key Down=Keyboard::S;
+	Keyboard::Key Left=Keyboard::A;
+	Keyboard::Key Jump= Keyboard::Space;
+	Keyboard::Key Attack= Keyboard::Right;
 public:
 	Jugador(int v,float x,float y);
 	int GetVida();
 	void ModVida(int v);
 	void Actualizar(float dt)override;//aca adentro va la logica de morir, quieto, etc
+	bool EnSuelo();
 };
 
 #endif
