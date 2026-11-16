@@ -14,6 +14,7 @@ public:
 	Muro(const Muro& otro);
 	Muro& operator=(const Muro& otro);
 	void virtual Actualizar();
+	bool virtual EsSolido()=0;
 	void Dibujar(RenderWindow &w);
 	float LongLado();
 	void ModifPos(Vector2f pos);

@@ -7,6 +7,7 @@ using namespace std;
 class MuroFragil : public Muro {
 public:
 	MuroFragil(Vector2f pos={0,0});
+	bool EsSolido() override;
 };
 
 #endif

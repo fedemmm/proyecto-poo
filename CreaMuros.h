@@ -10,6 +10,9 @@ class CreaMuros {
 public:
 	CreaMuros();
 	~CreaMuros();
+	Muro* CrearMuro(char c);
+	void ColocarMuro(int i, int j, Muro* m);
+	void CargarNivel(int num);
 	void Actualizar();
 	void Dibujar(RenderWindow &w);
 private:

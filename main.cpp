@@ -18,6 +18,8 @@ int main(int argc, char *argv[]){
 	Jugador player(3,500.f,500.f);
 	
 	CreaMuros creamuros;
+	creamuros.CargarNivel(1);
+	
 	Clock reloj;   // se crea una sola vez, antes del while
 	while(w.isOpen()) {
 		Event e;
