@@ -6,7 +6,7 @@ using namespace std;
 
 class MuroFragil : public Muro {
 public:
-	MuroFragil(float escala, int posx=0, int posy=0);
+	MuroFragil(Vector2f pos={0,0});
 };
 
 #endif
