@@ -4,21 +4,14 @@
 #include <SFML/Graphics/Texture.hpp>
 #include <SFML/Graphics/Sprite.hpp>
 #include <SFML/System/Vector2.hpp>
+#include "Objeto.h"
 using namespace sf;
 using namespace std;
 
-class Muro {
+class Muro : public Objeto {
 public:
 	Muro(string ruta, Vector2f m_pos);
-	virtual ~Muro();
-	Muro(const Muro& otro);
-	Muro& operator=(const Muro& otro);
-	void virtual Actualizar();
+	~Muro();
 	bool virtual EsSolido()=0;
-	void Dibujar(RenderWindow &w);
-	float LongLado();
-	void ModifPos(Vector2f pos);
-private:
-	Texture t; Sprite s; float m_lado; Vector2f m_pos;
 };
 #endif

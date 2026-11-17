@@ -1,8 +1,8 @@
 #include <iostream>
 #include <SFML/Graphics.hpp>
-#include "Muro.h"
+#include "Objeto.h"
 #include <vector>
-#include "CreaMuros.h"
+#include "CreaNiveles.h"
 #include "Fondo.h"
 #include "Jugador.h"
 
@@ -17,8 +17,8 @@ int main(int argc, char *argv[]){
 	
 	Jugador player(3,500.f,500.f);
 	
-	CreaMuros creamuros;
-	creamuros.CargarNivel(1);
+	CreaNiveles level;
+	level.CargarNivel(1);
 	
 	Clock reloj;   // se crea una sola vez, antes del while
 	while(w.isOpen()) {
@@ -32,13 +32,13 @@ int main(int argc, char *argv[]){
 		if (dt > 0.05f)
 			dt = 0.05f; //Segun claude, para ayudarnos a calcular las fisicas de movimiento, gravedad, etc.
 		
-		creamuros.Actualizar();
+		level.Actualizar();
 		
 		w.clear(Color(0,0,0,0));
 		
 		back.Dibujar(w);
 		
-		creamuros.Dibujar(w);
+		level.Dibujar(w);
 		
 		player.Actualizar(dt);
 		player.Dibujar(w);
