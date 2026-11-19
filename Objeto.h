@@ -18,7 +18,7 @@ public:
 	void ModifPos(Vector2f pos);
 	float LongLado();
 private:
-	Texture t; Sprite s; Vector2f m_pos; float m_lado;
+	Texture m_textura; Sprite m_sprite; Vector2f m_pos; float m_lado;
 };
 
 #endif

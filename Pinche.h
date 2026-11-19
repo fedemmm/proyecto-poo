@@ -6,7 +6,16 @@ using namespace std;
 
 class Pinche : public Trampa {
 public:
-	Pinche(Vector2f pos={0,0});
+	Pinche(char codigo, Vector2f pos={0,0});
+private:
+	static string ElegirImagen(char codigo) {
+		switch (codigo) {
+		case '^': return "Imagenes/Pinche/Textura pincho 3 puntas abajo.png";
+		case 'v': return "Imagenes/Pinche/Textura pincho 3 puntas arriba.png";
+		case '<': return "Imagenes/Pinche/Textura pincho 3 puntas derecha.png";
+		case '>': return "Imagenes/Pinche/Textura pincho 3 puntas izquierda.png";
+		}
+	}
 };
 
 #endif

@@ -10,6 +10,7 @@
 #include <vector>
 #include <string>
 #include <sstream>
+#include "Moneda.h"
 using namespace sf;
 using namespace std;
 
@@ -29,7 +30,11 @@ Objeto* CreaNiveles::CrearObjeto(char c) {
 	case 'F': return new MuroFragil;
 	case '.': return new MuroVacio;
 	case 'E': return new Escalera;
-	case 'P': return new Pinche;
+	case '^': return new Pinche('^');
+	case 'v': return new Pinche('v');
+	case '<': return new Pinche('<');
+	case '>': return new Pinche('>');
+	case 'M': return new Moneda;
 	}
 }
 
