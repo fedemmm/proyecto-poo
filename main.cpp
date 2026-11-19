@@ -1,49 +1,11 @@
-#include <iostream>
-#include <SFML/Graphics.hpp>
-#include "Objeto.h"
-#include <vector>
-#include "CreaNiveles.h"
-#include "Fondo.h"
-#include "Jugador.h"
-
+#include "Juego.h"
+#include "Nivel.h"
 using namespace sf;
 using namespace std;
 
 int main(int argc, char *argv[]){
-	RenderWindow w(VideoMode(1920,1080),"Ejemplo de SFML");
-	w.setFramerateLimit(60);
-	
-	Fondo back("Imagenes/Textura fondo.png");
-	
-	Jugador player(3,500.f,500.f);
-	
-	CreaNiveles level;
-	level.CargarNivel(1);
-	
-	Clock reloj;   // se crea una sola vez, antes del while
-	while(w.isOpen()) {
-		Event e;
-		while(w.pollEvent(e)) {
-			if(e.type == Event::Closed)
-				w.close();	
-		}
-		// --- cálculo de dt ---
-		float dt = reloj.restart().asSeconds();
-		if (dt > 0.05f)
-			dt = 0.05f; //Segun claude, para ayudarnos a calcular las fisicas de movimiento, gravedad, etc.
-		
-		level.Actualizar();
-		
-		w.clear(Color(0,0,0,0));
-		
-		back.Dibujar(w);
-		
-		level.Dibujar(w);
-		
-		player.Actualizar(dt);
-		player.Dibujar(w);
-		w.display();
-	}
+	Juego juego(new Nivel(1));
+	juego.Jugar();
 	return 0;
 }
 
