@@ -42,8 +42,8 @@ Objeto* CreaNiveles::CrearObjeto(char c) {
 
 void CreaNiveles::ColocarObjeto(int i, int j, Objeto* m) {
 	float lado = m->LongLado();
-	Vector2f pos = {i * lado, j * lado};
-	m->ModifPos(pos);
+	Vector2f posicion = {i * lado, j * lado};
+	m->ModificarPosicion(posicion);
 	elementos[i][j] = m;
 }
 
@@ -87,29 +87,29 @@ void CreaNiveles::Dibujar(RenderWindow &w) {
 }
 
 
-bool CreaNiveles::Colisiona(const FloatRect &r) {
-	int i0 = (int)floor(r.left / TAM);
-	int j0 = (int)floor(r.top / TAM);
-	int i1 = (int)floor((r.left + r.width) / TAM);
-	int j1 = (int)floor((r.top + r.height) / TAM);
+bool CreaNiveles::Colisiona(const FloatRect &rectangulo) {
+	int i0 = rectangulo.left / tamanio;
+	int j0 = rectangulo.top / tamanio;
+	int i1 = (rectangulo.left + rectangulo.width) / tamanio;
+	int j1 = (rectangulo.top + rectangulo.height) / tamanio;
 	
-	int ancho = (int)elementos.size(0);
-	int alto  = (int)elementos.size(1);
+	int ancho = elementos.size(0);
+	int alto  = elementos.size(1);
 	
 	for (int i = i0; i <= i1; i++) {
 		for (int j = j0; j <= j1; j++) {
-			FloatRect celda(i * TAM, j * TAM, TAM, TAM);
-			if (!r.intersects(celda))
+			FloatRect celda(i * tamanio, j * tamanio, tamanio, tamanio);
+			if (!rectangulo.intersects(celda))
 				continue;
 			
-			if (i < 0 || i >= ancho || j < 0 || j >= alto)
+			if (i < 0 or i >= ancho or j < 0 or j >= alto)
 				return true;          // fuera del mapa: se trata como pared
 			
-			Objeto *o = elementos[i][j];
-			if (o == nullptr)
+			Objeto *objeto = elementos[i][j];
+			if (objeto == nullptr)
 				return true;          // celda sin cargar: nivel incompleto
 			
-			if (o->EsSolido())
+			if (objeto->EsSolido())
 				return true;
 		}
 	}

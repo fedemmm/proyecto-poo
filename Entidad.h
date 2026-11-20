@@ -10,23 +10,23 @@ using namespace std;
 
 class Entidad{
 protected:
-	Hitbox hitbox;
-	Sprite spr;
-	Vector2f vel{0.f,0.f};
-	Vector2f pos;
+	Hitbox m_hitbox;
+	Sprite m_sprite;
+	Vector2f m_velocidad{0.f,0.f};
+	Vector2f m_posicion;
 public:
-	Entidad(float x, float y, Hitbox hb);
+	Entidad(float x, float y, Hitbox hitbox);
 	virtual ~Entidad() {}
 	
-	void Dibujar(RenderWindow &w);
-	virtual void Actualizar(float dt, CreaNiveles &nivel) = 0;
+	void Dibujar(RenderWindow &ventana);
+	virtual void Actualizar(float dt, CreaNiveles &crea_niveles) = 0;
 	
-	Vector2f GetVel();
-	Vector2f GetPos();
+	Vector2f ObtenerVelocidad();
+	Vector2f ObtenerPosicion();
 	
-	FloatRect Rect() const;
-	bool EnSuelo(CreaNiveles &nivel) const;
-	bool MoverEje(float dx, float dy, CreaNiveles &nivel);
+	FloatRect Rectangulo() const;
+	bool EnSuelo(CreaNiveles &crea_niveles) const;
+	bool MoverEje(float dx, float dy, CreaNiveles &crea_niveles);
 	
 };
 

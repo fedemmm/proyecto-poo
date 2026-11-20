@@ -9,19 +9,18 @@ using namespace std;
 
 class Objeto {
 public:
-	Objeto(string ruta, Vector2f m_pos);
+	Objeto(string ruta, Vector2f m_posicion);
 	~Objeto();
 	Objeto(const Objeto& otro);
 	Objeto& operator=(const Objeto& otro);
 	void virtual Actualizar();
 	void Dibujar(RenderWindow &w);
-	void ModifPos(Vector2f pos);
+	void ModificarPosicion(Vector2f posicion);
 	float LongLado();
-	
 	virtual bool EsSolido();
 	
 private:
-	Texture m_textura; Sprite m_sprite; Vector2f m_pos; float m_lado;
+	Texture m_textura; Sprite m_sprite; Vector2f m_posicion; float m_lado;
 };
 
 #endif

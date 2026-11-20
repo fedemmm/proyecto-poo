@@ -9,14 +9,14 @@
 using namespace std;
 using namespace sf;
 
-class Jugador: public Entidad{
+class Jugador: public Entidad {
 private:
-	int vida;
-	vector<Texture> correr;
-	vector<Texture> ataque;
-	vector<Texture> subir;
-	Texture quieto;
-	Texture muerto;
+	int m_vida;
+	vector<Texture> m_correr;
+	vector<Texture> m_ataque;
+	vector<Texture> m_subir;
+	Texture m_quieto;
+	Texture m_muerto;
 	
 	Keyboard::Key Up= Keyboard::W;
 	Keyboard::Key Right=Keyboard::D;
@@ -25,10 +25,10 @@ private:
 	Keyboard::Key Jump= Keyboard::Space;
 	Keyboard::Key Attack= Keyboard::Right;
 public:
-	Jugador(int v,float x,float y);
-	int GetVida();
-	void ModVida(int v);
-	void Actualizar(float dt, CreaNiveles &nivel) override;//aca adentro va la logica de morir, quieto, etc
+	Jugador(int vida, float x, float y);
+	int ObtenerVida();
+	void ModificarVida(int vida);
+	void Actualizar(float dt, CreaNiveles &crea_niveles) override;//aca adentro va la logica de morir, quieto, etc
 };
 
 #endif

@@ -7,19 +7,19 @@ using namespace std;
 
 class Hitbox{
 private:
-	float alto,ancho;
-	Vector2f desplazamiento;
+	float m_alto, m_ancho;
+	Vector2f m_desplazamiento;
 	
 public:
-	Hitbox(float m_ancho,float m_alto,Vector2f m_desp);
-	FloatRect Rect(Vector2f pos) const;
-	Vector2f PosSprite(Vector2f pos) const;
-	FloatRect FranjaApoyo(Vector2f pos) const;
-	FloatRect RectDesplazado(Vector2f pos, Vector2f delta) const;
+	Hitbox(float ancho,float alto,Vector2f desplazamiento);
+	FloatRect Rectangulo(Vector2f posicion) const;
+	Vector2f PosicionSprite(Vector2f posicion) const;
+	FloatRect FranjaDeApoyo(Vector2f posicion) const;
+	FloatRect RectanguloDesplazado(Vector2f posicion, Vector2f delta) const;
 	
-	float Ancho() const;
-	float Alto() const;
-	Vector2f Desplazamiento() const;
+	float ObtenerAncho() const;
+	float ObtenerAlto() const;
+	Vector2f ObtenerDesplazamiento() const;
 };
 
 

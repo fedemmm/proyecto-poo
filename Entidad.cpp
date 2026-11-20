@@ -7,31 +7,31 @@
 using namespace std;
 using namespace sf;
 
-Vector2f Entidad::GetPos(){
-	return pos;
-}
-Vector2f Entidad::GetVel(){
-	return vel;
-}
-
-void Entidad::Dibujar(RenderWindow &w){
-	spr.setPosition(hitbox.PosSprite(pos)) ;//sincronizacion del sprite y la hitbox
-	w.draw(spr);
-}
-
-Entidad::Entidad(float x, float y, Hitbox hb)
-	: hitbox(hb), pos(x, y) {
-	spr.setPosition(hitbox.PosSprite(pos));
+Entidad::Entidad(float x, float y, Hitbox hitbox) : m_hitbox(hitbox), m_posicion(x, y) {
+	m_sprite.setPosition(m_hitbox.PosicionSprite(m_posicion));
 }
 
 
-bool Entidad::EnSuelo(CreaNiveles &nivel) const {
-	return nivel.Colisiona(hitbox.FranjaApoyo(pos));
+void Entidad::Dibujar(RenderWindow &ventana){
+	m_sprite.setPosition(m_hitbox.PosicionSprite(m_posicion)) ;//sincronizacion del sprite y la hitbox
+	ventana.draw(m_sprite);
+}
+
+Vector2f Entidad::ObtenerVelocidad(){
+	return m_velocidad;
+}
+
+Vector2f Entidad::ObtenerPosicion(){
+	return m_posicion;
 }
 
 
 
-bool Entidad::MoverEje(float dx, float dy, CreaNiveles &nivel){
+bool Entidad::EnSuelo(CreaNiveles &crea_niveles) const {
+	return crea_niveles.Colisiona(m_hitbox.FranjaDeApoyo(m_posicion));
+}
+
+bool Entidad::MoverEje(float dx, float dy, CreaNiveles &crea_niveles){
 	
 	bool choque=false;
 	
@@ -49,12 +49,12 @@ bool Entidad::MoverEje(float dx, float dy, CreaNiveles &nivel){
 	}
 	//todo esto para avanzar de a poco y no saltear paredes si va muy rapido
 	
-	if(nivel.Colisiona(hitbox.RectDesplazado(pos,Vector2f(s,0.f)))){
-		vel.x=0.f;
+	if(crea_niveles.Colisiona(m_hitbox.RectanguloDesplazado(m_posicion,Vector2f(s,0.f)))){
+		m_velocidad.x=0.f;
 		choque=true;//devuelve true si choco con un muro solido
 		break;
 	}
-	pos.x+=s;
+	m_posicion.x+=s;
 	restante-=s;
 	}
 	
@@ -71,12 +71,12 @@ bool Entidad::MoverEje(float dx, float dy, CreaNiveles &nivel){
 			s = -1.f;           // falta mucho y es hacia la izquierda/arriba: avanzar -1 px
 		}
 		
-		if(nivel.Colisiona(hitbox.RectDesplazado(pos,Vector2f(0.f,s)))){
-			vel.y=0;
+		if(crea_niveles.Colisiona(m_hitbox.RectanguloDesplazado(m_posicion,Vector2f(0.f,s)))){
+			m_velocidad.y=0;
 			choque=true;
 			break;
 		}
-		pos.y+=s;
+		m_posicion.y+=s;
 		restante-=s;
 		
 	}
@@ -84,6 +84,6 @@ bool Entidad::MoverEje(float dx, float dy, CreaNiveles &nivel){
 }
 
 
-FloatRect Entidad::Rect() const {
-	return hitbox.Rect(pos);
+FloatRect Entidad::Rectangulo() const {
+	return m_hitbox.Rectangulo(m_posicion);
 }
