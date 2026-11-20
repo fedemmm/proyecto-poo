@@ -3,22 +3,31 @@
 #include <SFML/Graphics/RenderWindow.hpp>
 #include <SFML/Graphics/Texture.hpp>
 #include <SFML/Graphics/Sprite.hpp>
+#include "Hitbox.h"
+#include "CreaNiveles.h"
 using namespace sf;
 using namespace std;
 
 class Entidad{
 protected:
+	Hitbox hitbox;
 	Sprite spr;
-	Vector2f vel{50.f,0.f};
+	Vector2f vel{0.f,0.f};
 	Vector2f pos;
 public:
-	Entidad(float x, float y);
+	Entidad(float x, float y, Hitbox hb);
 	virtual ~Entidad() {}
+	
 	void Dibujar(RenderWindow &w);
-	virtual void Actualizar(float dt)=0;
+	virtual void Actualizar(float dt, CreaNiveles &nivel) = 0;
+	
 	Vector2f GetVel();
-	void ModVel(float x,float y);
 	Vector2f GetPos();
+	
+	FloatRect Rect() const;
+	bool EnSuelo(CreaNiveles &nivel) const;
+	bool MoverEje(float dx, float dy, CreaNiveles &nivel);
+	
 };
 
 #endif

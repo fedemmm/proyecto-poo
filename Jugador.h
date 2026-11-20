@@ -28,8 +28,7 @@ public:
 	Jugador(int v,float x,float y);
 	int GetVida();
 	void ModVida(int v);
-	void Actualizar(float dt)override;//aca adentro va la logica de morir, quieto, etc
-	bool EnSuelo();
+	void Actualizar(float dt, CreaNiveles &nivel) override;//aca adentro va la logica de morir, quieto, etc
 };
 
 #endif

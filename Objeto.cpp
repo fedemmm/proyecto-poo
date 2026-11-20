@@ -3,6 +3,8 @@
 using namespace sf;
 using namespace std;
 
+const float TAM = 60.f;//sirve para el metodo colisiona de creaniveles, es el tamaño de cada celda
+
 Objeto::Objeto(string ruta, Vector2f pos) {
 	if (!m_textura.loadFromFile(ruta)) {
 		cout<<"No se pudo cargar la imagen "<<ruta<<endl;
@@ -32,6 +34,12 @@ Objeto& Objeto::operator=(const Objeto& otro) {
 	m_sprite.setTexture(m_textura);    // reapuntar el sprite a nuestra textura
 	return *this;
 }
+
+bool Objeto::EsSolido() {
+	return false;
+}
+
+
 
 void Objeto::Actualizar() {
 	

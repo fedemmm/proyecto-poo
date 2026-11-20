@@ -17,6 +17,9 @@ public:
 	void Dibujar(RenderWindow &w);
 	void ModifPos(Vector2f pos);
 	float LongLado();
+	
+	virtual bool EsSolido();
+	
 private:
 	Texture m_textura; Sprite m_sprite; Vector2f m_pos; float m_lado;
 };

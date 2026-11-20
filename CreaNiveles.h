@@ -6,6 +6,8 @@
 using namespace sf;
 using namespace std;
 
+const float TAM = 60.f; //sirve para el metodo colisiona
+
 class CreaNiveles {
 public:
 	CreaNiveles();
@@ -15,6 +17,9 @@ public:
 	void CargarNivel(int num);
 	void Actualizar();
 	void Dibujar(RenderWindow &w);
+	
+	bool Colisiona(const FloatRect &r);
+	
 private:
 	matrix<Objeto*> elementos;
 };

@@ -11,6 +11,8 @@
 #include <string>
 #include <sstream>
 #include "Moneda.h"
+#include <cmath>
+
 using namespace sf;
 using namespace std;
 
@@ -82,4 +84,34 @@ void CreaNiveles::Dibujar(RenderWindow &w) {
 			elementos[i][j]->Dibujar(w);
 		}
 	}
+}
+
+
+bool CreaNiveles::Colisiona(const FloatRect &r) {
+	int i0 = (int)floor(r.left / TAM);
+	int j0 = (int)floor(r.top / TAM);
+	int i1 = (int)floor((r.left + r.width) / TAM);
+	int j1 = (int)floor((r.top + r.height) / TAM);
+	
+	int ancho = (int)elementos.size(0);
+	int alto  = (int)elementos.size(1);
+	
+	for (int i = i0; i <= i1; i++) {
+		for (int j = j0; j <= j1; j++) {
+			FloatRect celda(i * TAM, j * TAM, TAM, TAM);
+			if (!r.intersects(celda))
+				continue;
+			
+			if (i < 0 || i >= ancho || j < 0 || j >= alto)
+				return true;          // fuera del mapa: se trata como pared
+			
+			Objeto *o = elementos[i][j];
+			if (o == nullptr)
+				return true;          // celda sin cargar: nivel incompleto
+			
+			if (o->EsSolido())
+				return true;
+		}
+	}
+	return false;
 }
