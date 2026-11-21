@@ -7,6 +7,8 @@
 * @version 2016-05-23-a
 * @author Pablo Novara
 **/
+#ifndef MATRIX_H
+#define MATRIX_H
 
 #include <vector>
 #include <stdexcept>
@@ -131,3 +133,4 @@ template<typename T>
 void sort(std::vector<T> &v) {
 	std::sort(v.begin(),v.end());
 }
+#endif

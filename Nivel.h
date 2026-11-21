@@ -15,8 +15,12 @@ public:
 	virtual void Dibujar(RenderWindow &ventana) override;
 private:
 	Fondo m_fondo;
-	Jugador m_jugador;
 	CreaNiveles m_crea_niveles;
+	Jugador m_jugador;
+	static CreaNiveles& CargarYDevolver(CreaNiveles& crea_nivel, int nivel) {
+		crea_nivel.CargarNivel(nivel);
+		return crea_nivel;
+	}
 };
 
 #endif

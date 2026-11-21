@@ -10,7 +10,7 @@ using namespace std;
 class Objeto {
 public:
 	Objeto(string ruta, Vector2f m_posicion);
-	~Objeto();
+	virtual ~Objeto();
 	Objeto(const Objeto& otro);
 	Objeto& operator=(const Objeto& otro);
 	void virtual Actualizar();

@@ -3,7 +3,7 @@
 using namespace std;
 using namespace sf;
 
-Jugador::Jugador(int vida,float x,float y):Entidad(x,y,Hitbox(40.f, 55.f, Vector2f(-8.f, -10.f))){
+Jugador::Jugador(int vida,float x,float y, const CreaNiveles &crea_nivel):Entidad(x,y,Hitbox(40.f, 55.f, Vector2f(-8.f, -10.f)), crea_nivel){
 	m_vida=vida;
 	m_quieto.loadFromFile("Imagenes/Caballero.png");
 	m_sprite.setTexture(m_quieto);
@@ -15,7 +15,7 @@ void Jugador::ModificarVida(int vida){
 	m_vida=vida;
 }
 
-void Jugador::Actualizar(float dt, CreaNiveles &crea_niveles) {
+void Jugador::Actualizar(float dt) {
 	const float velocidad_maxima = 300.f;
 	const float aceleracion = 1000.f;
 	const float gravedad = 1200.f;
@@ -24,7 +24,7 @@ void Jugador::Actualizar(float dt, CreaNiveles &crea_niveles) {
 	
 	
 	// 1. ¿Está apoyado? Se consulta antes de mover nada
-	bool en_suelo = EnSuelo(crea_niveles);
+	bool en_suelo = EnSuelo();
 	
 	// 2. Horizontal (igual que antes)
 	float direccion = 0.f;
@@ -49,6 +49,6 @@ void Jugador::Actualizar(float dt, CreaNiveles &crea_niveles) {
 	}
 
 	// 4. Mover eje por eje
-	MoverEje(m_velocidad.x * dt, 0.f, crea_niveles);
-	MoverEje(0.f, m_velocidad.y * dt, crea_niveles);
+	MoverEje(m_velocidad.x * dt, 0.f);
+	MoverEje(0.f, m_velocidad.y * dt);
 }

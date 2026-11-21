@@ -25,10 +25,10 @@ private:
 	Keyboard::Key Jump= Keyboard::Space;
 	Keyboard::Key Attack= Keyboard::Right;
 public:
-	Jugador(int vida, float x, float y);
+	Jugador(int vida, float x, float y, const CreaNiveles &crea_nivel);
 	int ObtenerVida();
 	void ModificarVida(int vida);
-	void Actualizar(float dt, CreaNiveles &crea_niveles) override;//aca adentro va la logica de morir, quieto, etc
+	void Actualizar(float dt) override;//aca adentro va la logica de morir, quieto, etc
 };
 
 #endif

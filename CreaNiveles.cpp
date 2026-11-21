@@ -86,32 +86,6 @@ void CreaNiveles::Dibujar(RenderWindow &w) {
 	}
 }
 
-
-bool CreaNiveles::Colisiona(const FloatRect &rectangulo) {
-	int i0 = rectangulo.left / tamanio;
-	int j0 = rectangulo.top / tamanio;
-	int i1 = (rectangulo.left + rectangulo.width) / tamanio;
-	int j1 = (rectangulo.top + rectangulo.height) / tamanio;
-	
-	int ancho = elementos.size(0);
-	int alto  = elementos.size(1);
-	
-	for (int i = i0; i <= i1; i++) {
-		for (int j = j0; j <= j1; j++) {
-			FloatRect celda(i * tamanio, j * tamanio, tamanio, tamanio);
-			if (!rectangulo.intersects(celda))
-				continue;
-			
-			if (i < 0 or i >= ancho or j < 0 or j >= alto)
-				return true;          // fuera del mapa: se trata como pared
-			
-			Objeto *objeto = elementos[i][j];
-			if (objeto == nullptr)
-				return true;          // celda sin cargar: nivel incompleto
-			
-			if (objeto->EsSolido())
-				return true;
-		}
-	}
-	return false;
+matrix<Objeto*> CreaNiveles::ObtenerMapa() const {
+	return elementos;
 }

@@ -17,8 +17,8 @@ public:
 	void CargarNivel(int num);
 	void Actualizar();
 	void Dibujar(RenderWindow &w);
+	matrix<Objeto*> ObtenerMapa() const;
 	
-	bool Colisiona(const FloatRect &rectangulo);
 	
 private:
 	matrix<Objeto*> elementos;

@@ -14,19 +14,22 @@ protected:
 	Sprite m_sprite;
 	Vector2f m_velocidad{0.f,0.f};
 	Vector2f m_posicion;
+	const CreaNiveles &m_crea_nivel;
 public:
-	Entidad(float x, float y, Hitbox hitbox);
+	Entidad(float x, float y, Hitbox hitbox, const CreaNiveles &crea_nivel);
 	virtual ~Entidad() {}
 	
 	void Dibujar(RenderWindow &ventana);
-	virtual void Actualizar(float dt, CreaNiveles &crea_niveles) = 0;
+	virtual void Actualizar(float dt) = 0;
 	
 	Vector2f ObtenerVelocidad();
 	Vector2f ObtenerPosicion();
 	
 	FloatRect Rectangulo() const;
-	bool EnSuelo(CreaNiveles &crea_niveles) const;
-	bool MoverEje(float dx, float dy, CreaNiveles &crea_niveles);
+	bool EnSuelo() const;
+	bool MoverEje(float dx, float dy);
+	
+	bool Colisiona(const FloatRect &rectangulo) const;
 	
 };
 

@@ -4,13 +4,14 @@
 #include <SFML/Graphics/Texture.hpp>
 #include <SFML/Graphics/Sprite.hpp>
 #include <cmath>
+#include "matrix"
+#include "Objeto.h"
 using namespace std;
 using namespace sf;
 
-Entidad::Entidad(float x, float y, Hitbox hitbox) : m_hitbox(hitbox), m_posicion(x, y) {
+Entidad::Entidad(float x, float y, Hitbox hitbox, const CreaNiveles &crea_nivel) : m_hitbox(hitbox), m_posicion(x, y), m_crea_nivel(crea_nivel) {
 	m_sprite.setPosition(m_hitbox.PosicionSprite(m_posicion));
 }
-
 
 void Entidad::Dibujar(RenderWindow &ventana){
 	m_sprite.setPosition(m_hitbox.PosicionSprite(m_posicion)) ;//sincronizacion del sprite y la hitbox
@@ -25,13 +26,16 @@ Vector2f Entidad::ObtenerPosicion(){
 	return m_posicion;
 }
 
-
-
-bool Entidad::EnSuelo(CreaNiveles &crea_niveles) const {
-	return crea_niveles.Colisiona(m_hitbox.FranjaDeApoyo(m_posicion));
+FloatRect Entidad::Rectangulo() const {
+	return m_hitbox.Rectangulo(m_posicion);
 }
 
-bool Entidad::MoverEje(float dx, float dy, CreaNiveles &crea_niveles){
+
+bool Entidad::EnSuelo() const {
+	return Colisiona(m_hitbox.FranjaDeApoyo(m_posicion));
+}
+
+bool Entidad::MoverEje(float dx, float dy){
 	
 	bool choque=false;
 	
@@ -49,7 +53,7 @@ bool Entidad::MoverEje(float dx, float dy, CreaNiveles &crea_niveles){
 	}
 	//todo esto para avanzar de a poco y no saltear paredes si va muy rapido
 	
-	if(crea_niveles.Colisiona(m_hitbox.RectanguloDesplazado(m_posicion,Vector2f(s,0.f)))){
+	if(Colisiona(m_hitbox.RectanguloDesplazado(m_posicion,Vector2f(s,0.f)))){
 		m_velocidad.x=0.f;
 		choque=true;//devuelve true si choco con un muro solido
 		break;
@@ -71,7 +75,7 @@ bool Entidad::MoverEje(float dx, float dy, CreaNiveles &crea_niveles){
 			s = -1.f;           // falta mucho y es hacia la izquierda/arriba: avanzar -1 px
 		}
 		
-		if(crea_niveles.Colisiona(m_hitbox.RectanguloDesplazado(m_posicion,Vector2f(0.f,s)))){
+		if(Colisiona(m_hitbox.RectanguloDesplazado(m_posicion,Vector2f(0.f,s)))){
 			m_velocidad.y=0;
 			choque=true;
 			break;
@@ -83,7 +87,32 @@ bool Entidad::MoverEje(float dx, float dy, CreaNiveles &crea_niveles){
 	return choque;
 }
 
-
-FloatRect Entidad::Rectangulo() const {
-	return m_hitbox.Rectangulo(m_posicion);
+bool Entidad::Colisiona(const FloatRect &rectangulo) const {
+	const matrix<Objeto*> &mapa = m_crea_nivel.ObtenerMapa();
+	int ancho = mapa.size(0);
+	int alto = mapa.size(1);
+	
+	int i0 = rectangulo.left / tamanio;
+	int j0 = rectangulo.top / tamanio;
+	int i1 = (rectangulo.left + rectangulo.width) / tamanio;
+	int j1 = (rectangulo.top + rectangulo.height) / tamanio;
+	
+	for (int i = i0; i <= i1; i++) {
+		for (int j = j0; j <= j1; j++) {
+			FloatRect celda(i * tamanio, j * tamanio, tamanio, tamanio);
+			if (!rectangulo.intersects(celda))
+				continue;
+			
+			if (i < 0 or i >= ancho or j < 0 or j >= alto)
+				return true;          // fuera del mapa: se trata como pared
+			
+			Objeto *objeto = mapa[i][j];
+			if (objeto == nullptr)
+				return true;          // celda sin cargar: nivel incompleto
+			
+			if (objeto->EsSolido())
+				return true;
+		}
+	}
+	return false;
 }

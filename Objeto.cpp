@@ -21,6 +21,7 @@ Objeto::Objeto(const Objeto& otro) {
 	m_textura = otro.m_textura;
 	m_sprite = otro.m_sprite;
 	m_posicion = otro.m_posicion;
+	m_posicion = otro.m_posicion;
 	m_sprite.setTexture(m_textura);  // el sprite debe apuntar a NUESTRA textura, no a la de otro
 }
 
