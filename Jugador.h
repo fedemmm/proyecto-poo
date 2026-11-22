@@ -24,11 +24,16 @@ private:
 	Keyboard::Key Left=Keyboard::A;
 	Keyboard::Key Jump= Keyboard::Space;
 	Keyboard::Key Attack= Keyboard::Right;
+	
+	bool m_escalando=false;
+	
 public:
 	Jugador(int vida, float x, float y, const CreaNiveles &crea_nivel);
 	int ObtenerVida();
 	void ModificarVida(int vida);
 	void Actualizar(float dt) override;//aca adentro va la logica de morir, quieto, etc
+	
+	bool TocaEscalera(const FloatRect &rectangulo)const;
 };
 
 #endif

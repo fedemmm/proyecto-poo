@@ -18,6 +18,7 @@ public:
 	void ModificarPosicion(Vector2f posicion);
 	float LongLado();
 	virtual bool EsSolido();
+	virtual bool EsEscalera();
 	
 private:
 	Texture m_textura; Sprite m_sprite; Vector2f m_posicion; float m_lado;

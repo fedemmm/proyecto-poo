@@ -7,6 +7,7 @@ using namespace std;
 class Escalera : public Objeto {
 public:
 	Escalera(Vector2f pos={0,0});
+	bool EsEscalera() override;
 };
 
 #endif

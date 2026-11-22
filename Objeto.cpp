@@ -54,3 +54,7 @@ void Objeto::ModificarPosicion(Vector2f posicion) {
 float Objeto::LongLado() {
 	return m_lado;
 }
+
+bool Objeto::EsEscalera(){
+	return false;
+}
