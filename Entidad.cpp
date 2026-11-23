@@ -35,7 +35,7 @@ FloatRect Entidad::Rectangulo() const {
 
 
 bool Entidad::EnSuelo() const {
-	return TocaObjeto(m_hitbox.FranjaDeApoyo(m_posicion),EsSolido);
+	return TocaObjeto(m_hitbox.FranjaDeApoyo(m_posicion),[](Objeto *o){ return o->EsSolido(); });
 }
 
 bool Entidad::MoverEje(float dx, float dy){
@@ -56,7 +56,7 @@ bool Entidad::MoverEje(float dx, float dy){
 	}
 	//todo esto para avanzar de a poco y no saltear paredes si va muy rapido
 	
-	if(TocaObjeto(m_hitbox.RectanguloDesplazado(m_posicion,Vector2f(s,0.f)),EsSolido)){
+	if(TocaObjeto(m_hitbox.RectanguloDesplazado(m_posicion,Vector2f(s,0.f)),[](Objeto *o){ return o->EsSolido(); })){
 		m_velocidad.x=0.f;
 		choque=true;//devuelve true si choco con un muro solido
 		break;
@@ -78,7 +78,7 @@ bool Entidad::MoverEje(float dx, float dy){
 			s = -1.f;           // falta mucho y es hacia la izquierda/arriba: avanzar -1 px
 		}
 		
-		if(TocaObjeto(m_hitbox.RectanguloDesplazado(m_posicion,Vector2f(0.f,s)),EsSolido)){
+		if(TocaObjeto(m_hitbox.RectanguloDesplazado(m_posicion,Vector2f(0.f,s)),[](Objeto *o){ return o->EsSolido(); })){
 			m_velocidad.y=0;
 			choque=true;
 			break;
@@ -110,6 +110,4 @@ bool Entidad::TocaObjeto(const FloatRect &rectangulo,const function <bool(Objeto
 		}
 	}
 	return false;
-	
-	
 }

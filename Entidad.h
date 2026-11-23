@@ -31,6 +31,7 @@ public:
 	bool MoverEje(float dx, float dy);
 
 	bool TocaObjeto(const FloatRect &rectangulo,const function<bool(Objeto*)> &condicion) const;
+	//TocaObjeto debe recibir una lambda y crear una instancia de objeto y llamar al metodo atravez de ese objeto
 };
 
 #endif

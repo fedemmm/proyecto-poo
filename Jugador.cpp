@@ -1,7 +1,7 @@
 #include "Jugador.h"
 #include "Escalera.h"
 #include "Pinche.h"
-#include <iostream>
+
 using namespace std;
 using namespace sf;
 
@@ -27,9 +27,12 @@ void Jugador::Actualizar(float dt) {
 	const float velocidad_salto = -500.f;
 	const float velocidad_escalera= 300.f;
 	
+	
+	if (m_tiempo_invulnerable > 0.f) m_tiempo_invulnerable -= dt; //hace que baje el tiempo de invulnerabilidad si es que esta en ese estado
+	
 	// 1. ¿Está apoyado? Se consulta antes de mover nada
 	bool en_suelo = EnSuelo();
-	bool en_escalera= TocaObjeto(Rectangulo(),EsEscalera);
+	bool en_escalera= TocaObjeto(Rectangulo(),[](Objeto *o){ return o->EsEscalera(); });
 	
 	// 2. Horizontal (igual que antes)
 
@@ -69,5 +72,12 @@ void Jugador::Actualizar(float dt) {
 	if(!en_escalera)MoverEje(0.f, m_velocidad.y * dt);
 }
 
+
+void Jugador::RecibirDanio(){
+	if (m_tiempo_invulnerable > 0.f) return;
+	
+	SumarVida(-1);
+	m_tiempo_invulnerable = 1.0f;
+}
 
 

@@ -13,6 +13,8 @@ public:
 	Nivel(int nivel);
 	virtual void Actualizar(Juego &juego, float dt) override;
 	virtual void Dibujar(RenderWindow &ventana) override;
+	void VerificarDanio();
+	
 private:
 	Fondo m_fondo;
 	CreaNiveles m_crea_niveles;
