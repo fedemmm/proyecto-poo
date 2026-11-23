@@ -30,10 +30,8 @@ private:
 public:
 	Jugador(int vida, float x, float y, const CreaNiveles &crea_nivel);
 	int ObtenerVida();
-	void ModificarVida(int vida);
+	void SumarVida(int vida);
 	void Actualizar(float dt) override;//aca adentro va la logica de morir, quieto, etc
-	
-	bool TocaEscalera(const FloatRect &rectangulo)const;
 };
 
 #endif

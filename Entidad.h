@@ -5,6 +5,7 @@
 #include <SFML/Graphics/Sprite.hpp>
 #include "Hitbox.h"
 #include "CreaNiveles.h"
+#include <functional>
 using namespace sf;
 using namespace std;
 
@@ -28,9 +29,8 @@ public:
 	FloatRect Rectangulo() const;
 	bool EnSuelo() const;
 	bool MoverEje(float dx, float dy);
-	
-	bool Colisiona(const FloatRect &rectangulo) const;
-	
+
+	bool TocaObjeto(const FloatRect &rectangulo,const function<bool(Objeto*)> &condicion) const;
 };
 
 #endif

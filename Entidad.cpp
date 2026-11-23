@@ -6,6 +6,9 @@
 #include <cmath>
 #include "matrix"
 #include "Objeto.h"
+#include "Escalera.h"
+#include "MuroSolido.h"
+#include <functional>
 using namespace std;
 using namespace sf;
 
@@ -32,7 +35,7 @@ FloatRect Entidad::Rectangulo() const {
 
 
 bool Entidad::EnSuelo() const {
-	return Colisiona(m_hitbox.FranjaDeApoyo(m_posicion));
+	return TocaObjeto(m_hitbox.FranjaDeApoyo(m_posicion),EsSolido);
 }
 
 bool Entidad::MoverEje(float dx, float dy){
@@ -53,7 +56,7 @@ bool Entidad::MoverEje(float dx, float dy){
 	}
 	//todo esto para avanzar de a poco y no saltear paredes si va muy rapido
 	
-	if(Colisiona(m_hitbox.RectanguloDesplazado(m_posicion,Vector2f(s,0.f)))){
+	if(TocaObjeto(m_hitbox.RectanguloDesplazado(m_posicion,Vector2f(s,0.f)),EsSolido)){
 		m_velocidad.x=0.f;
 		choque=true;//devuelve true si choco con un muro solido
 		break;
@@ -75,7 +78,7 @@ bool Entidad::MoverEje(float dx, float dy){
 			s = -1.f;           // falta mucho y es hacia la izquierda/arriba: avanzar -1 px
 		}
 		
-		if(Colisiona(m_hitbox.RectanguloDesplazado(m_posicion,Vector2f(0.f,s)))){
+		if(TocaObjeto(m_hitbox.RectanguloDesplazado(m_posicion,Vector2f(0.f,s)),EsSolido)){
 			m_velocidad.y=0;
 			choque=true;
 			break;
@@ -87,15 +90,13 @@ bool Entidad::MoverEje(float dx, float dy){
 	return choque;
 }
 
-bool Entidad::Colisiona(const FloatRect &rectangulo) const {
+bool Entidad::TocaObjeto(const FloatRect &rectangulo,const function <bool(Objeto*)> &condicion) const{
 	const matrix<Objeto*> &mapa = m_crea_nivel.ObtenerMapa();
-	int ancho = mapa.size(0);
-	int alto = mapa.size(1);
 	
-	int i0 = rectangulo.left / tamanio;
-	int j0 = rectangulo.top / tamanio;
-	int i1 = (rectangulo.left + rectangulo.width) / tamanio;
-	int j1 = (rectangulo.top + rectangulo.height) / tamanio;
+	int i0 = floor (rectangulo.left / tamanio);
+	int j0 = floor (rectangulo.top / tamanio);
+	int i1 = floor ((rectangulo.left + rectangulo.width) / tamanio);
+	int j1 = floor ((rectangulo.top + rectangulo.height) / tamanio);
 	
 	for (int i = i0; i <= i1; i++) {
 		for (int j = j0; j <= j1; j++) {
@@ -103,16 +104,12 @@ bool Entidad::Colisiona(const FloatRect &rectangulo) const {
 			if (!rectangulo.intersects(celda))
 				continue;
 			
-			if (i < 0 or i >= ancho or j < 0 or j >= alto)
-				return true;          // fuera del mapa: se trata como pared
-			
 			Objeto *objeto = mapa[i][j];
-			if (objeto == nullptr)
-				return true;          // celda sin cargar: nivel incompleto
-			
-			if (objeto->EsSolido())
+			if (condicion(objeto))
 				return true;
 		}
 	}
 	return false;
+	
+	
 }

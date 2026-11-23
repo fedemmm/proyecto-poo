@@ -58,3 +58,6 @@ float Objeto::LongLado() {
 bool Objeto::EsEscalera(){
 	return false;
 }
+bool Objeto::EsPinche(){
+	return false;
+}

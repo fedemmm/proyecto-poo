@@ -19,7 +19,7 @@ public:
 	float LongLado();
 	virtual bool EsSolido();
 	virtual bool EsEscalera();
-	
+	virtual bool EsPinche();
 private:
 	Texture m_textura; Sprite m_sprite; Vector2f m_posicion; float m_lado;
 };

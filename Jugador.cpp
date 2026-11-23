@@ -1,11 +1,11 @@
 #include "Jugador.h"
 #include "Escalera.h"
-
+#include "Pinche.h"
 #include <iostream>
 using namespace std;
 using namespace sf;
 
-Jugador::Jugador(int vida,float x,float y, const CreaNiveles &crea_nivel):Entidad(x,y,Hitbox(40.f, 55.f, Vector2f(-8.f, -10.f)), crea_nivel){
+Jugador::Jugador(int vida,float x,float y, const CreaNiveles &crea_nivel):Entidad(x,y,Hitbox(40.f, 55.f, Vector2f(-8.f, -2.f)), crea_nivel){
 	m_vida=vida;
 	m_quieto.loadFromFile("Imagenes/Caballero.png");
 	m_sprite.setTexture(m_quieto);
@@ -13,21 +13,23 @@ Jugador::Jugador(int vida,float x,float y, const CreaNiveles &crea_nivel):Entida
 int Jugador::ObtenerVida(){
 	return m_vida;
 }
-void Jugador::ModificarVida(int vida){
-	m_vida=vida;
+void Jugador::SumarVida(int vida){
+	if(vida<0 and abs(vida)>m_vida){
+		m_vida=0;
+	}else m_vida+=vida;
 }
 
 void Jugador::Actualizar(float dt) {
-	const float velocidad_maxima = 300.f;
-	const float aceleracion = 1000.f;
-	const float gravedad = 1200.f;
-	const float velocidad_caida_maxima = 5000.f;
-	const float velocidad_salto = -400.f;
-	const float velocidad_escalera= 200.f;
+	const float velocidad_maxima = 400.f;
+	const float aceleracion = 1500.f;
+	const float gravedad = 1400.f;
+	const float velocidad_caida_maxima = 6000.f;
+	const float velocidad_salto = -500.f;
+	const float velocidad_escalera= 300.f;
 	
 	// 1. ¿Está apoyado? Se consulta antes de mover nada
 	bool en_suelo = EnSuelo();
-	bool en_escalera= TocaEscalera(Rectangulo());
+	bool en_escalera= TocaObjeto(Rectangulo(),EsEscalera);
 	
 	// 2. Horizontal (igual que antes)
 
@@ -68,32 +70,4 @@ void Jugador::Actualizar(float dt) {
 }
 
 
-bool Jugador::TocaEscalera(const FloatRect &rectangulo)const{
-	const matrix<Objeto*> &mapa = m_crea_nivel.ObtenerMapa();
-	int ancho = mapa.size(0);
-	int alto = mapa.size(1);
-	
-	int i0 = rectangulo.left / tamanio;
-	int j0 = rectangulo.top / tamanio;
-	int i1 = (rectangulo.left + rectangulo.width) / tamanio;
-	int j1 = (rectangulo.top + rectangulo.height) / tamanio;
-	
-	for (int i = i0; i <= i1; i++) {
-		for (int j = j0; j <= j1; j++) {
-			FloatRect celda(i * tamanio, j * tamanio, tamanio, tamanio);
-			if (!rectangulo.intersects(celda))
-				continue;
-			
-			if (i < 0 or i >= ancho or j < 0 or j >= alto)
-				return true;          // fuera del mapa: se trata como pared
-			
-			Objeto *objeto = mapa[i][j];
-			if (objeto == nullptr)
-				return true;          // celda sin cargar: nivel incompleto
-			
-			if (objeto->EsEscalera()) //chequea si el objeto es de tipo escalera
-				return true;
-		}
-	}
-	return false;
-}
+
