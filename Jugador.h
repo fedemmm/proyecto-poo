@@ -27,13 +27,14 @@ private:
 	
 	bool m_escalando=false;
 	float m_tiempo_invulnerable = 0.f;
-	
+
 public:
 	Jugador(int vida, float x, float y, const CreaNiveles &crea_nivel);
 	int ObtenerVida();
 	void SumarVida(int vida);
 	void Actualizar(float dt) override;//aca adentro va la logica de morir, quieto, etc
 	void RecibirDanio();
+	bool EstaVivo();
 };
 
 #endif

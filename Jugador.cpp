@@ -81,3 +81,8 @@ void Jugador::RecibirDanio(){
 }
 
 
+bool Jugador::EstaVivo(){
+	if(m_vida>0) return true;
+	return false;
+}
+
