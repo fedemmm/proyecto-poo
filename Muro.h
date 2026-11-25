@@ -12,6 +12,5 @@ class Muro : public Objeto {
 public:
 	Muro(string ruta, Vector2f m_pos);
 	~Muro();
-	bool virtual EsSolido()=0;
 };
 #endif

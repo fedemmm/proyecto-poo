@@ -3,6 +3,8 @@
 #include "Flecha.h"
 #include "Jugador.h"
 #include <iostream>
+#include "EscenaPerdedor.h"
+#include "Juego.h"
 using namespace sf;
 using namespace std;
 
@@ -22,9 +24,7 @@ void Nivel::Actualizar(Juego &juego, float dt) {
 	
 	
 	if(!m_jugador.EstaVivo()){
-		
-		//aca va la logica de lo que pasa cuando el jugador muere, deberiamos cambiar la escena
-		cout<<"murio";
+		juego.CambiarEscena(new EscenaPerdedor);
 	}
 }
 
