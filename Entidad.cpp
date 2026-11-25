@@ -45,14 +45,14 @@ bool Entidad::MoverEje(float dx, float dy){
 	//eje x primero por prioridad de colisionr
 	float restante=dx;
 	
-	float s;
+	float auxiliar;
 	while(restante!=0){
 	if (fabs(restante) < 1.f) {
-		s = restante;        // si lo que falta es menos de 1 px, dar todo lo que falta
+		auxiliar = restante;        // si lo que falta es menos de 1 px, dar todo lo que falta
 	} else if (restante > 0) {
-		s = 1.f;            // falta mucho y es hacia la derecha/abajo: avanzar +1 px
+		auxiliar = 1.f;            // falta mucho y es hacia la derecha/abajo: avanzar +1 px
 	} else {
-		s = -1.f;           // falta mucho y es hacia la izquierda/arriba: avanzar -1 px
+		auxiliar = -1.f;           // falta mucho y es hacia la izquierda/arriba: avanzar -1 px
 	}
 	//todo esto para avanzar de a poco y no saltear paredes si va muy rapido
 	

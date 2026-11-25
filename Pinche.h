@@ -6,7 +6,7 @@ using namespace std;
 
 class Pinche : public Trampa {
 public:
-	Pinche(char codigo, Vector2f pos={0,0});
+	Pinche(char codigo, Vector2f posicion={0,0});
 	bool EsPinche() override;
 private:
 	static string ElegirImagen(char codigo) {

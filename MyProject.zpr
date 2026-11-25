@@ -79,6 +79,9 @@ cursor=0:0
 path=Pinche.cpp
 cursor=0:0
 [source]
+path=Puerta.cpp
+cursor=0:0
+[source]
 path=Trampa.cpp
 cursor=0:0
 [header]
@@ -142,6 +145,9 @@ cursor=0:0
 path=Pinche.h
 cursor=0:0
 [header]
+path=Puerta.h
+cursor=0:0
+[header]
 path=Trampa.h
 cursor=0:0
 [other]
@@ -155,6 +161,9 @@ path=Leeme.txt
 cursor=0:0
 [other]
 path=matrix
+cursor=0:0
+[other]
+path=MyProject.exe
 cursor=0:0
 [other]
 path=Debug_Win32\CreaMuros.o
@@ -232,28 +241,19 @@ cursor=0:0
 path=Debug_Win32\Posicion.o
 cursor=0:0
 [other]
+path=Debug_Win32\Puerta.o
+cursor=0:0
+[other]
 path=Debug_Win32\Trampa.o
 cursor=0:0
 [other]
 path=Imagenes\Caballero.png
 cursor=0:0
 [other]
-path=Imagenes\descarga (1).jpeg
-cursor=0:0
-[other]
-path=Imagenes\descarga (2).jpeg
-cursor=0:0
-[other]
-path=Imagenes\descarga.jpeg
-cursor=0:0
-[other]
-path=Imagenes\Muro fragil.jpg
+path=Imagenes\fondo_piedra_gris_1920.png
 cursor=0:0
 [other]
 path=Imagenes\Textura escalera.png
-cursor=0:0
-[other]
-path=Imagenes\Textura fondo 2.png
 cursor=0:0
 [other]
 path=Imagenes\Textura fondo escena ganador v2.png
@@ -268,16 +268,31 @@ cursor=0:0
 path=Imagenes\Textura moneda.png
 cursor=0:0
 [other]
-path=Imagenes\Textura muro fragil.png
-cursor=0:0
-[other]
-path=Imagenes\Textura muro muy fragil.png
-cursor=0:0
-[other]
-path=Imagenes\Textura muro.png
-cursor=0:0
-[other]
 path=Imagenes\vacio.png
+cursor=0:0
+[other]
+path=Imagenes\Muros\descarga.jpeg
+cursor=0:0
+[other]
+path=Imagenes\Muros\Muro fragil.jpg
+cursor=0:0
+[other]
+path=Imagenes\Muros\Textura muro fragil gris.png
+cursor=0:0
+[other]
+path=Imagenes\Muros\Textura muro fragil.png
+cursor=0:0
+[other]
+path=Imagenes\Muros\Textura muro gris.png
+cursor=0:0
+[other]
+path=Imagenes\Muros\Textura muro muy fragil gris.png
+cursor=0:0
+[other]
+path=Imagenes\Muros\Textura muro muy fragil.png
+cursor=0:0
+[other]
+path=Imagenes\Muros\Textura muro.png
 cursor=0:0
 [other]
 path=Imagenes\Personaje\adentro_camina_1.png
@@ -359,6 +374,21 @@ path=Imagenes\Pinche\Textura pincho 3 puntas derecha.png
 cursor=0:0
 [other]
 path=Imagenes\Pinche\Textura pincho 3 puntas izquierda.png
+cursor=0:0
+[other]
+path=Imagenes\Pruebas\barril.png
+cursor=0:0
+[other]
+path=Imagenes\Pruebas\cofre.png
+cursor=0:0
+[other]
+path=Imagenes\Pruebas\mesa_jarron.png
+cursor=0:0
+[other]
+path=Imagenes\Pruebas\puerta (1).png
+cursor=0:0
+[other]
+path=Imagenes\Pruebas\puerta.png
 cursor=0:0
 [other]
 path=Niveles\Nivel1.txt

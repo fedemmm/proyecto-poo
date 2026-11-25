@@ -12,6 +12,7 @@
 #include <sstream>
 #include "Moneda.h"
 #include <cmath>
+#include "Puerta.h"
 
 using namespace sf;
 using namespace std;
@@ -37,6 +38,7 @@ Objeto* CreaNiveles::CrearObjeto(char c) {
 	case '<': return new Pinche('<');
 	case '>': return new Pinche('>');
 	case 'M': return new Moneda;
+	case 'P': return new Puerta;
 	}
 }
 

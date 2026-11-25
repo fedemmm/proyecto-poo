@@ -8,7 +8,7 @@
 using namespace sf;
 using namespace std;
 
-Nivel::Nivel(int nivel):m_fondo("Imagenes/Textura fondo.png"),m_jugador(3,200.f,120.f, CargarYDevolver(m_crea_niveles, nivel)) {}
+Nivel::Nivel(int nivel):m_fondo("Imagenes/fondo_piedra_gris_1920.png"),m_jugador(3,200.f,120.f, CargarYDevolver(m_crea_niveles, nivel)) {}
 
 void Nivel::Actualizar(Juego &juego, float dt) {
 	m_crea_niveles.Actualizar();
