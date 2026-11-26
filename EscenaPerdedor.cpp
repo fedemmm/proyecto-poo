@@ -1,6 +1,6 @@
 #include "EscenaPerdedor.h"
 #include "Juego.h"
-#include "Nivel.h"
+#include "EscenaNivel.h"
 
 using namespace sf;
 using namespace std;
@@ -60,7 +60,7 @@ void EscenaPerdedor::Actualizar(Juego &juego, float dt) {
 		} else if (Keyboard::isKeyPressed(m_apretar)) {
 			switch (m_indice_seleccionado) {
 				case 0:
-				juego.CambiarEscena(new Nivel(1));
+				juego.CambiarEscena(new EscenaNivel(1));
 				break;
 			/*	case 1:
 				juego->CambiarEscena(new Nivel(2));
@@ -70,7 +70,7 @@ void EscenaPerdedor::Actualizar(Juego &juego, float dt) {
 				break; */
 			}
 		}
-		m_tiempo_de_navegacion = 0.15;
+		m_tiempo_de_navegacion = 0.3;
 	}
 	ActualizarColoresOpciones();
 }

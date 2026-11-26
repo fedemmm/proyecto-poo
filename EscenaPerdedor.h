@@ -32,7 +32,7 @@ private:
 	string m_etiquetas[2] = {"Reintentar", "Salir"};
 	vector<Text> m_opciones;
 	int m_indice_seleccionado = 0;
-	float m_tiempo_de_navegacion = 0.15;
+	float m_tiempo_de_navegacion = 0.3;
 	Keyboard::Key m_subir = Keyboard::W;
 	Keyboard::Key m_bajar = Keyboard::S;
 	Keyboard::Key m_apretar = Keyboard::Return;

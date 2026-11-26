@@ -1,5 +1,5 @@
-#ifndef NIVEL_H
-#define NIVEL_H
+#ifndef ESCENANIVEL_H
+#define ESCENANIVEL_H
 #include <SFML/Graphics/RenderWindow.hpp>
 #include <vector>
 #include <memory>
@@ -12,9 +12,9 @@
 using namespace sf;
 using namespace std;
 
-class Nivel : public Escena {
+class EscenaNivel : public Escena {
 public:
-	Nivel(int nivel);
+	EscenaNivel(int nivel);
 	virtual void Actualizar(Juego &juego, float dt) override;
 	virtual void Dibujar(RenderWindow &ventana) override;
 	void VerificarDanio();

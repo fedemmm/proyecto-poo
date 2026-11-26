@@ -117,7 +117,7 @@ void EscenaGanador::Actualizar(Juego &juego, float dt) {
 			juego->CambiarEscena(new Menu);
 			break;*/
 		}
-		m_tiempo_de_navegacion = 0.15;
+		m_tiempo_de_navegacion = 0.3;
 	}
 	ActualizarColoresOpciones();
 }

@@ -1,4 +1,4 @@
-#include "Nivel.h"
+#include "EscenaNivel.h"
 #include "Enemigo.h"
 #include "Flecha.h"
 #include "Jugador.h"
@@ -8,7 +8,7 @@
 using namespace sf;
 using namespace std;
 
-Nivel::Nivel(int nivel):m_fondo("Imagenes/fondo_piedra_gris_1920.png"),m_jugador(3,200.f,120.f, CargarYDevolver(m_crea_niveles, nivel)) {
+EscenaNivel::EscenaNivel(int nivel):m_fondo("Imagenes/fondo_piedra_gris_1920.png"),m_jugador(3,200.f,120.f, CargarYDevolver(m_crea_niveles, nivel)) {
 	float p=60.f;//tamaño de cada celda, para ubicar enemigos por celda y no por pixeles
 	
 	m_enemigos.push_back(make_unique<Enemigo>(4*p,8*p, m_crea_niveles));//make_unique hace que sea puntero de tipo unique ptr
@@ -16,7 +16,7 @@ Nivel::Nivel(int nivel):m_fondo("Imagenes/fondo_piedra_gris_1920.png"),m_jugador
 	
 }
 
-void Nivel::Actualizar(Juego &juego, float dt) {
+void EscenaNivel::Actualizar(Juego &juego, float dt) {
 	m_crea_niveles.Actualizar();
 	m_jugador.Actualizar(dt);
 	
@@ -34,7 +34,7 @@ void Nivel::Actualizar(Juego &juego, float dt) {
 	}
 }
 
-void Nivel::Dibujar(RenderWindow &ventana) {
+void EscenaNivel::Dibujar(RenderWindow &ventana) {
 	m_fondo.Dibujar(ventana);
 	m_crea_niveles.Dibujar(ventana);
 	m_jugador.Dibujar(ventana);
@@ -43,7 +43,7 @@ void Nivel::Dibujar(RenderWindow &ventana) {
 	for (unique_ptr<Flecha> &f : m_flechas) f->Dibujar(ventana);
 }
 
-void Nivel::VerificarDanio(){
+void EscenaNivel::VerificarDanio(){
 	FloatRect caja= m_jugador.Rectangulo();
 	
 	for (unique_ptr<Enemigo> &e : m_enemigos) {
@@ -69,7 +69,7 @@ void Nivel::VerificarDanio(){
 }
 
 
-void Nivel::EliminarFlechasInactivas() {
+void EscenaNivel::EliminarFlechasInactivas() {
 	for (vector<unique_ptr<Flecha>>::iterator it = m_flechas.begin(); it != m_flechas.end(); ) {
 		if (!(*it)->Activa())
 			it = m_flechas.erase(it);
@@ -77,7 +77,7 @@ void Nivel::EliminarFlechasInactivas() {
 			++it;
 	}
 }
-void Nivel::EliminarEnemigosMuertos() {
+void EscenaNivel::EliminarEnemigosMuertos() {
 	for (vector<unique_ptr<Enemigo>>::iterator it = m_enemigos.begin(); it != m_enemigos.end(); ) {
 		if (!(*it)->EstaVivo())
 			it = m_enemigos.erase(it);   // unique_ptr libera el enemigo solo
