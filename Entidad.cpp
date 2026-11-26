@@ -40,10 +40,13 @@ bool Entidad::EnSuelo() const {
 
 bool Entidad::MoverEje(float dx, float dy){
 	
+	
+	
 	bool choque=false;
 	
 	//eje x primero por prioridad de colisionr
 	float restante=dx;
+	float s=dx;
 	
 	float auxiliar;
 	while(restante!=0){
@@ -110,4 +113,18 @@ bool Entidad::TocaObjeto(const FloatRect &rectangulo,const function <bool(Objeto
 		}
 	}
 	return false;
+}
+
+
+void Entidad::EspejarSprite(int direccion){
+	
+	
+	if (direccion == 1) {
+		m_sprite.setOrigin(0.f, 0.f);
+	} else {
+		m_sprite.setOrigin(60, 0.f);
+	}
+	m_sprite.setScale(direccion, 1.f);
+	
+	
 }

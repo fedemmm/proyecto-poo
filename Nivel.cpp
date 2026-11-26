@@ -8,7 +8,13 @@
 using namespace sf;
 using namespace std;
 
-Nivel::Nivel(int nivel):m_fondo("Imagenes/fondo_piedra_gris_1920.png"),m_jugador(3,200.f,120.f, CargarYDevolver(m_crea_niveles, nivel)) {}
+Nivel::Nivel(int nivel):m_fondo("Imagenes/fondo_piedra_gris_1920.png"),m_jugador(3,200.f,120.f, CargarYDevolver(m_crea_niveles, nivel)) {
+	float p=60.f;//tamaño de cada celda, para ubicar enemigos por celda y no por pixeles
+	
+	m_enemigos.push_back(make_unique<Enemigo>(4*p,8*p, m_crea_niveles));//make_unique hace que sea puntero de tipo unique ptr
+	m_enemigos.push_back(make_unique<Enemigo>(25*p,2*p , m_crea_niveles));
+	
+}
 
 void Nivel::Actualizar(Juego &juego, float dt) {
 	m_crea_niveles.Actualizar();

@@ -32,6 +32,10 @@ public:
 
 	bool TocaObjeto(const FloatRect &rectangulo,const function<bool(Objeto*)> &condicion) const;
 	//TocaObjeto debe recibir una lambda y crear una instancia de objeto y llamar al metodo atravez de ese objeto
+	
+	void EspejarSprite(int direccion);
+	
 };
+
 
 #endif

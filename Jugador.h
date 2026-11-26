@@ -12,6 +12,7 @@ using namespace sf;
 class Jugador: public Entidad {
 private:
 	int m_vida;
+	float m_direccion=1.f;
 	vector<Texture> m_correr;
 	vector<Texture> m_ataque;
 	vector<Texture> m_subir;

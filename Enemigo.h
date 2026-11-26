@@ -16,8 +16,8 @@ class Enemigo : public Entidad{
 private:
 	vector<Texture> m_mover;
 	Texture m_muerto;
-	int m_direccion; //1 derecha, -1 izquierda
-	bool m_vivo=true;
+	int m_direccion=1; //1 derecha, -1 izquierda
+	bool m_vivo=true;	
 	
 public:
 	Enemigo(float x,float y,const CreaNiveles &crea_nivel);
@@ -26,6 +26,9 @@ public:
 	int VerDireccion();
 	void Morir();
 	bool EstaVivo();
+	
+	bool HayMuroAdelante() const;
+	bool HayPisoAdelante() const;
 };
 
 
