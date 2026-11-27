@@ -16,9 +16,7 @@ public:
 	Vector2f PosicionSprite(Vector2f posicion) const;
 	FloatRect FranjaDeApoyo(Vector2f posicion) const;
 	FloatRect RectanguloDesplazado(Vector2f posicion, Vector2f delta) const;
-	
-	float ObtenerAncho() const;
-	float ObtenerAlto() const;
+
 	Vector2f ObtenerDesplazamiento() const;
 };
 

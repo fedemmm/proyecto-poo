@@ -2,9 +2,9 @@
 #include "Enemigo.h"
 #include "Flecha.h"
 #include "Jugador.h"
-#include <iostream>
 #include "EscenaPerdedor.h"
 #include "Juego.h"
+#include <SFML/Graphics/Rect.hpp>
 using namespace sf;
 using namespace std;
 
@@ -23,12 +23,13 @@ void EscenaNivel::Actualizar(Juego &juego, float dt) {
 	for (unique_ptr<Enemigo> &e : m_enemigos) e->Actualizar(dt);
 	for (unique_ptr<Flecha> &f : m_flechas) f->Actualizar(dt);
 	
+	VerificarAtaque();//verifico si el jugador elimino un enemigo o flecha y luego los elimino para que no le hagan daño innecesario
+	
 	EliminarEnemigosMuertos();
-	EliminarFlechasInactivas();
 	//primero actualizo, luego elimino las flechas y enemigos que ya no deben estar, y despues verifico si el personaje recibe daño
+	EliminarFlechasInactivas();
+	
 	VerificarDanio();
-	
-	
 	if(!m_jugador.EstaVivo()){
 		juego.CambiarEscena(new EscenaPerdedor);
 	}
@@ -41,6 +42,23 @@ void EscenaNivel::Dibujar(RenderWindow &ventana) {
 	
 	for (unique_ptr<Enemigo> &e : m_enemigos) e->Dibujar(ventana);
 	for (unique_ptr<Flecha> &f : m_flechas) f->Dibujar(ventana);
+	
+	
+	// DEBUG: cuerpo en verde, zona de ataque en rojo
+	FloatRect cuerpo = m_jugador.Rectangulo();
+	RectangleShape rc(Vector2f(cuerpo.width, cuerpo.height));
+	rc.setPosition(cuerpo.left, cuerpo.top);
+	rc.setFillColor(Color(0, 255, 0, 80));
+	ventana.draw(rc);
+	
+	if (m_jugador.EstaAtacando()) {
+		FloatRect zona = m_jugador.HitboxAtaque();
+		RectangleShape rz(Vector2f(zona.width, zona.height));
+		rz.setPosition(zona.left, zona.top);
+		rz.setFillColor(Color(255, 0, 0, 120));
+		ventana.draw(rz);
+	}
+	
 }
 
 void EscenaNivel::VerificarDanio(){
@@ -84,4 +102,18 @@ void EscenaNivel::EliminarEnemigosMuertos() {
 		else
 			++it;
 	}
+}
+
+void EscenaNivel::VerificarAtaque(){
+	if(!m_jugador.EstaAtacando()) return;
+	
+	FloatRect hitboxataque= m_jugador.HitboxAtaque();
+	
+	for (unique_ptr<Enemigo> &e : m_enemigos){
+		if(e->Rectangulo().intersects(hitboxataque)) e->Morir();
+	}
+	for (unique_ptr<Flecha> &f : m_flechas){
+		if(f->Rectangulo().intersects(hitboxataque)) f->Desactivar();
+	}
+	
 }

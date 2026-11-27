@@ -18,6 +18,7 @@ public:
 	virtual void Actualizar(Juego &juego, float dt) override;
 	virtual void Dibujar(RenderWindow &ventana) override;
 	void VerificarDanio();
+	void VerificarAtaque();
 	void EliminarEnemigosMuertos();
 	void EliminarFlechasInactivas();
 	

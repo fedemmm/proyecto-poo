@@ -118,7 +118,7 @@ bool Entidad::TocaObjeto(const FloatRect &rectangulo,const function <bool(Objeto
 
 void Entidad::EspejarSprite(int direccion){
 	
-	
+	if(direccion==0) return;
 	if (direccion == 1) {
 		m_sprite.setOrigin(0.f, 0.f);
 	} else {

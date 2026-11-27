@@ -23,13 +23,6 @@ FloatRect Hitbox::RectanguloDesplazado(Vector2f posicion, Vector2f delta) const 
 	return Rect;
 }
 
-float Hitbox::ObtenerAncho() const {
-	return m_ancho;
-}
-
-float Hitbox::ObtenerAlto() const {
-	return m_alto;
-}
 
 Vector2f Hitbox::ObtenerDesplazamiento() const {
 	return m_desplazamiento;

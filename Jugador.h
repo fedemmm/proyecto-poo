@@ -24,11 +24,15 @@ private:
 	Keyboard::Key Down=Keyboard::S;
 	Keyboard::Key Left=Keyboard::A;
 	Keyboard::Key Jump= Keyboard::Space;
-	Keyboard::Key Attack= Keyboard::Right;
+	Keyboard::Key Attack= Keyboard::Left;
 	
 	bool m_escalando=false;
 	float m_tiempo_invulnerable = 0.f;
-
+	
+	bool m_atacando=false;
+	int m_frame_ataque = 0;//indice de que textura se usa de la animacion del ataque
+	float m_tiempo_ataque = 0.f;//empieza desde 0 y cuenta hasta un valor que depende de duracion de frame y la cantidad de frames de la animacion
+	float m_duracion_frame = 0.3;
 public:
 	Jugador(int vida, float x, float y, const CreaNiveles &crea_nivel);
 	int ObtenerVida();
@@ -36,6 +40,13 @@ public:
 	void Actualizar(float dt) override;//aca adentro va la logica de morir, quieto, etc
 	void RecibirDanio();
 	bool EstaVivo();
+	
+	void IniciarAtaque();
+	void ActualizarFrameAtaque(float dt);
+	void TerminarAtaque();
+	bool EstaAtacando();
+	
+	FloatRect HitboxAtaque();
 };
 
 #endif
