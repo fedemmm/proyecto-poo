@@ -114,8 +114,8 @@ bool Jugador::EstaAtacando(){
 FloatRect Jugador::HitboxAtaque(){
 	FloatRect caja= Rectangulo();
 	if(m_direccion== -1){
-		return FloatRect(caja.left-80.f,caja.top,80.f,caja.height);
-	}else return FloatRect(caja.left+caja.width+20.f,caja.top,80.f,caja.height);
+		return FloatRect(caja.left-60.f,caja.top,60.f,caja.height);
+	}else return FloatRect(caja.left+caja.width,caja.top,60.f,caja.height);
 }
 
 void Jugador::IniciarAtaque(){
