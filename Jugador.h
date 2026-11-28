@@ -18,6 +18,7 @@ private:
 	vector<Texture> m_subir;
 	Texture m_quieto;
 	Texture m_muerto;
+	Texture m_salto;
 	
 	Keyboard::Key Up= Keyboard::W;
 	Keyboard::Key Right=Keyboard::D;
@@ -32,7 +33,16 @@ private:
 	bool m_atacando=false;
 	int m_frame_ataque = 0;//indice de que textura se usa de la animacion del ataque
 	float m_tiempo_ataque = 0.f;//empieza desde 0 y cuenta hasta un valor que depende de duracion de frame y la cantidad de frames de la animacion
-	float m_duracion_frame = 0.3;
+	float m_duracion_frame_ataque = 0.07;
+	
+	float m_tiempo_correr= 0.f;
+	int m_frame_correr=0;
+	float m_duracion_frame_correr= 0.10;
+	
+	float m_tiempo_subir=0;
+	int m_frame_subir=0;
+	float m_duracion_frame_subir= 0.15;
+	
 public:
 	Jugador(int vida, float x, float y, const CreaNiveles &crea_nivel);
 	int ObtenerVida();
@@ -45,6 +55,9 @@ public:
 	void ActualizarFrameAtaque(float dt);
 	void TerminarAtaque();
 	bool EstaAtacando();
+	
+	void ActualizarFrameMovimiento(float dt, bool corriendo);
+	void ActualizarFrameEscalar(float dt,bool subiendo);//subiendo es true si esta subiendo o bajando, es diferente de m_escalando porque este solo dice si esta sobre una escalera
 	
 	FloatRect HitboxAtaque();
 };

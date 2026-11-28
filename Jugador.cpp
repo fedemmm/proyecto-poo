@@ -8,12 +8,31 @@ using namespace sf;
 
 Jugador::Jugador(int vida,float x,float y, const CreaNiveles &crea_nivel):Entidad(x,y,Hitbox(40.f, 55.f, Vector2f(-8.f, -2.f)), crea_nivel){
 	m_vida=vida;
-	m_quieto.loadFromFile("Imagenes/Personaje/camina_der_1.png");
+	m_quieto.loadFromFile("Imagenes/Personaje/Quieto/respira_der_1.png");
 	m_sprite.setTexture(m_quieto);
-	m_ataque.resize(2);
-	m_ataque[0].loadFromFile("Imagenes/Personaje/salta_der.png");
-
 	
+	m_salto.loadFromFile("Imagenes/Personaje/salta_der.png");
+	
+	m_ataque.resize(6);
+	m_ataque[0].loadFromFile("Imagenes/Personaje/Atacar/ataque_der_1.png");
+	m_ataque[1].loadFromFile("Imagenes/Personaje/Atacar/ataque_der_2.png");
+	m_ataque[2].loadFromFile("Imagenes/Personaje/Atacar/ataque_der_3.png");
+	m_ataque[3].loadFromFile("Imagenes/Personaje/Atacar/ataque_der_4.png");
+	m_ataque[4].loadFromFile("Imagenes/Personaje/Atacar/ataque_der_5.png");
+	m_ataque[5].loadFromFile("Imagenes/Personaje/Atacar/ataque_der_6.png");
+	
+	
+	m_correr.resize(6);
+	m_correr[0].loadFromFile("Imagenes/Personaje/Correr/correr_der_1.png");
+	m_correr[1].loadFromFile("Imagenes/Personaje/Correr/correr_der_2.png");
+	m_correr[2].loadFromFile("Imagenes/Personaje/Correr/correr_der_3.png");
+	m_correr[3].loadFromFile("Imagenes/Personaje/Correr/correr_der_4.png");
+	m_correr[4].loadFromFile("Imagenes/Personaje/Correr/correr_der_5.png");
+	m_correr[5].loadFromFile("Imagenes/Personaje/Correr/correr_der_6.png");
+	
+	m_subir.resize(2);
+	m_subir[0].loadFromFile("Imagenes/Personaje/Escalar/escala_der_1.png");
+	m_subir[1].loadFromFile("Imagenes/Personaje/Escalar/escala_der_2.png");
 	
 }
 int Jugador::ObtenerVida(){
@@ -31,7 +50,7 @@ void Jugador::Actualizar(float dt) {
 	const float gravedad = 1800.f;
 	const float velocidad_caida_maxima = 7000.f;
 	const float velocidad_salto = -570.f;
-	const float velocidad_escalera= 300.f;
+	const float velocidad_escalera= 200.f;
 	
 	
 	if (m_tiempo_invulnerable > 0.f) m_tiempo_invulnerable -= dt; //hace que baje el tiempo de invulnerabilidad si es que esta en ese estado
@@ -91,6 +110,23 @@ void Jugador::Actualizar(float dt) {
 	if(!aturdido) MoverEje(m_velocidad.x * dt, 0.f);
 	
 	if(!en_escalera) MoverEje(0.f, m_velocidad.y * dt);
+	
+	bool corriendo= direccion!=0 and EnSuelo() and !en_escalera;//si se mueve en el piso y no esta en escalera
+	bool escalando= en_escalera and (Keyboard::isKeyPressed(Up) or Keyboard::isKeyPressed(Down));
+	
+	
+	if(!m_atacando){
+		if(en_escalera) ActualizarFrameEscalar(dt,escalando);
+		
+		if(!EnSuelo() and !en_escalera){
+			m_tiempo_correr = 0.f;
+			m_frame_correr = 0;
+			m_sprite.setTexture(m_salto);//salta y reinicia la animacion de correr
+			EspejarSprite(m_direccion);
+		}else if(!en_escalera){
+		ActualizarFrameMovimiento(dt,corriendo);//solo actualizo el movimiento cuando no esta atacando
+		}
+	}
 }
 
 
@@ -134,12 +170,12 @@ void Jugador::ActualizarFrameAtaque(float dt){
 	
 	m_tiempo_ataque+=dt;
 	
-	if(m_tiempo_ataque>=m_duracion_frame*1){
+	if(m_tiempo_ataque>=m_duracion_frame_ataque*6){
 		TerminarAtaque();
 		return;
 	}
 	
-	m_frame_ataque = m_tiempo_ataque/m_duracion_frame;//frame es el indice actual de la animacion
+	m_frame_ataque = m_tiempo_ataque/m_duracion_frame_ataque;//frame es el indice actual de la animacion
 	
 	m_sprite.setTexture(m_ataque[m_frame_ataque]);//cargo la textura de ese frame
 	EspejarSprite(m_direccion);//por las dudas se gire el personaje
@@ -152,5 +188,46 @@ void Jugador::TerminarAtaque(){
 	m_frame_ataque=0;
 	
 	m_sprite.setTexture(m_quieto);
+	EspejarSprite(m_direccion);
+}
+
+
+void Jugador::ActualizarFrameMovimiento(float dt,bool corriendo){
+	
+	if(!corriendo){
+		m_tiempo_correr=0;
+		m_frame_correr=0;
+		m_sprite.setTexture(m_quieto);
+	}else{
+	
+	m_tiempo_correr+=dt;
+	
+	while (m_tiempo_correr >= m_duracion_frame_correr) {
+		m_tiempo_correr -= m_duracion_frame_correr;
+		m_frame_correr = (m_frame_correr + 1) % m_correr.size();
+	}
+	//usamos while para que solo avanze un cuadro si tiene el tiempo necesario para hacerlo
+	m_sprite.setTexture(m_correr[m_frame_correr]);
+	
+	}
+	
+	EspejarSprite(m_direccion);
+}
+
+void Jugador::ActualizarFrameEscalar(float dt,bool subiendo){
+	
+	if(!subiendo){
+		m_tiempo_subir=0;
+		m_frame_subir=0;
+	}else{
+		
+		m_tiempo_subir+=dt;
+		
+		while (m_tiempo_subir >= m_duracion_frame_subir) {
+			m_tiempo_subir -= m_duracion_frame_subir;
+			m_frame_subir = (m_frame_subir + 1) % m_subir.size();
+		}
+		m_sprite.setTexture(m_subir[m_frame_subir]);
+	}
 	EspejarSprite(m_direccion);
 }

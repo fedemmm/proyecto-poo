@@ -44,20 +44,9 @@ void EscenaNivel::Dibujar(RenderWindow &ventana) {
 	for (unique_ptr<Flecha> &f : m_flechas) f->Dibujar(ventana);
 	
 	
-	// DEBUG: cuerpo en verde, zona de ataque en rojo
-	FloatRect cuerpo = m_jugador.Rectangulo();
-	RectangleShape rc(Vector2f(cuerpo.width, cuerpo.height));
-	rc.setPosition(cuerpo.left, cuerpo.top);
-	rc.setFillColor(Color(0, 255, 0, 80));
-	ventana.draw(rc);
+
+	//hitbox de ataque roja para ver q ande bien nomas
 	
-	if (m_jugador.EstaAtacando()) {
-		FloatRect zona = m_jugador.HitboxAtaque();
-		RectangleShape rz(Vector2f(zona.width, zona.height));
-		rz.setPosition(zona.left, zona.top);
-		rz.setFillColor(Color(255, 0, 0, 120));
-		ventana.draw(rz);
-	}
 	
 }
 
