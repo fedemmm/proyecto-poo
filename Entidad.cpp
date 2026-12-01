@@ -117,14 +117,34 @@ bool Entidad::TocaObjeto(const FloatRect &rectangulo,const function <bool(Objeto
 
 
 void Entidad::EspejarSprite(int direccion){
-	
 	if(direccion==0) return;
 	if (direccion == 1) {
 		m_sprite.setOrigin(0.f, 0.f);
 	} else {
-		m_sprite.setOrigin(60, 0.f);
+		m_sprite.setOrigin(60.f, 0.f); // ancho de referencia del cuerpo
 	}
 	m_sprite.setScale(direccion, 1.f);
-	
-	
 }
+
+
+void Entidad::ActualizarFrameMovimiento(float dt,bool corriendo){
+	
+	if(!corriendo){
+		m_tiempo_correr=0;
+		m_frame_correr=0;
+	}else{
+		
+		m_tiempo_correr+=dt;
+		
+		while (m_tiempo_correr >= m_duracion_frame_correr) {
+			m_tiempo_correr -= m_duracion_frame_correr;
+			m_frame_correr = (m_frame_correr + 1) % m_correr.size();
+		}
+		//usamos while para que solo avanze un cuadro si tiene el tiempo necesario para hacerlo
+		m_sprite.setTexture(m_correr[m_frame_correr],true);
+		
+	}
+	
+	EspejarSprite(m_direccion);
+}
+

@@ -6,10 +6,17 @@
 using namespace std;
 using namespace sf;
 
+//todos los metodos actualizar frame usan setTexture(textura,true), el bool true indica que debe utilizar una textura de diferente
+//tamaño en pixeles, sirve para las animaciones, lo indico claude por un bug que recortaba los pngs de las animaciones
+
 Jugador::Jugador(int vida,float x,float y, const CreaNiveles &crea_nivel):Entidad(x,y,Hitbox(40.f, 55.f, Vector2f(-8.f, -2.f)), crea_nivel){
 	m_vida=vida;
-	m_quieto.loadFromFile("Imagenes/Personaje/Quieto/respira_der_1.png");
-	m_sprite.setTexture(m_quieto);
+	
+	m_quieto.resize(4);
+	m_quieto[0].loadFromFile("Imagenes/Personaje/Quieto/respira_der_1.png");
+	m_quieto[1].loadFromFile("Imagenes/Personaje/Quieto/respira_der_2.png");
+	m_quieto[2].loadFromFile("Imagenes/Personaje/Quieto/respira_der_3.png");
+	m_quieto[3].loadFromFile("Imagenes/Personaje/Quieto/respira_der_4.png");
 	
 	m_salto.loadFromFile("Imagenes/Personaje/salta_der.png");
 	
@@ -34,6 +41,10 @@ Jugador::Jugador(int vida,float x,float y, const CreaNiveles &crea_nivel):Entida
 	m_subir[0].loadFromFile("Imagenes/Personaje/Escalar/escala_der_1.png");
 	m_subir[1].loadFromFile("Imagenes/Personaje/Escalar/escala_der_2.png");
 	
+	m_aturdido.resize(3);
+	m_aturdido[0].loadFromFile("Imagenes/Personaje/Aturdido/aturdido_1.png");
+	m_aturdido[1].loadFromFile("Imagenes/Personaje/Aturdido/aturdido_2.png");
+	m_aturdido[2].loadFromFile("Imagenes/Personaje/Aturdido/aturdido_3.png");
 }
 int Jugador::ObtenerVida(){
 	return m_vida;
@@ -52,11 +63,11 @@ void Jugador::Actualizar(float dt) {
 	const float velocidad_salto = -570.f;
 	const float velocidad_escalera= 200.f;
 	
-	
 	if (m_tiempo_invulnerable > 0.f) m_tiempo_invulnerable -= dt; //hace que baje el tiempo de invulnerabilidad si es que esta en ese estado
 	bool aturdido= m_tiempo_invulnerable>0.f;
+	ActualizarFrameStun(dt,aturdido);
 	
-	if(m_atacando) ActualizarFrameAtaque(dt);
+	if(m_atacando and !aturdido) ActualizarFrameAtaque(dt);
 	
 	
 	bool en_suelo = EnSuelo();
@@ -66,7 +77,6 @@ void Jugador::Actualizar(float dt) {
 	int direccion=0;//uso una variable auxiliar para que se guarde la ultima direccion si no se mueve
 	
 	if(!aturdido){
-		
 	if (Keyboard::isKeyPressed(Right)){ 
 		direccion = 1;
 		m_direccion=direccion;
@@ -85,29 +95,39 @@ void Jugador::Actualizar(float dt) {
 		m_velocidad.x += direccion * aceleracion * dt;
 		if (m_velocidad.x >  velocidad_maxima) m_velocidad.x = velocidad_maxima;
 		if (m_velocidad.x < -velocidad_maxima) m_velocidad.x = -velocidad_maxima;
+		
+	} else if (aturdido) {
+		if (en_suelo and m_velocidad.y >= 0.f) {
+			m_velocidad.x = 0.f;
+		} else {
+			m_velocidad.x = -m_direccion * 250.f;
+		}
 	} else {
 		m_velocidad.x = 0.f;
 	}
-	//  salto o gravedad
 	
 	if (en_suelo and !en_escalera) {
 		if (m_velocidad.y > 0.f) m_velocidad.y = 0.f;// apoyado: no acumular caída
-		if (Keyboard::isKeyPressed(Jump) and !aturdido) m_velocidad.y = velocidad_salto;
+		if (Keyboard::isKeyPressed(Jump) and !aturdido){
+			m_velocidad.y = velocidad_salto;
+		}
 	}else if((en_suelo and en_escalera) or en_escalera){
 		
 		if(Keyboard::isKeyPressed(Up) and !aturdido){
 			MoverEje(0.f,-velocidad_escalera * dt);
+			
 		}
 		if(Keyboard::isKeyPressed(Down) and !aturdido){
 			MoverEje(0.f,velocidad_escalera * dt);
+			
 		}
 		m_velocidad.y=0; //reseteo la velocidad en y porque sino se acumula al caer de una escalera y volver a la misma escalera
 	}else{
 		m_velocidad.y += gravedad * dt;
 		if (m_velocidad.y > velocidad_caida_maxima) m_velocidad.y = velocidad_caida_maxima;
 	}
-	// 4. Mover eje por eje
-	if(!aturdido) MoverEje(m_velocidad.x * dt, 0.f);
+	
+	MoverEje(m_velocidad.x * dt, 0.f);
 	
 	if(!en_escalera) MoverEje(0.f, m_velocidad.y * dt);
 	
@@ -115,7 +135,7 @@ void Jugador::Actualizar(float dt) {
 	bool escalando= en_escalera and (Keyboard::isKeyPressed(Up) or Keyboard::isKeyPressed(Down));
 	
 	
-	if(!m_atacando){
+	if(!m_atacando and !aturdido){
 		if(en_escalera) ActualizarFrameEscalar(dt,escalando);
 		
 		if(!EnSuelo() and !en_escalera){
@@ -124,9 +144,13 @@ void Jugador::Actualizar(float dt) {
 			m_sprite.setTexture(m_salto);//salta y reinicia la animacion de correr
 			EspejarSprite(m_direccion);
 		}else if(!en_escalera){
-		ActualizarFrameMovimiento(dt,corriendo);//solo actualizo el movimiento cuando no esta atacando
+		Entidad::ActualizarFrameMovimiento(dt,corriendo);//solo actualizo el movimiento cuando no esta atacando
 		}
 	}
+	if(!en_escalera and !m_atacando and EnSuelo() and !aturdido and !corriendo){
+		m_inmovil=true;
+	}else m_inmovil=false;
+	ActualizarFrameQuieto(dt,m_inmovil);
 }
 
 
@@ -134,8 +158,10 @@ void Jugador::RecibirDanio(){
 	if (m_tiempo_invulnerable > 0.f) return;
 	
 	SumarVida(-1);
-	m_tiempo_invulnerable = 1.0f;
+	m_tiempo_invulnerable = 3.f;
 	TerminarAtaque();
+	m_velocidad.y= -650.f;//knockback hacia arriba
+	m_velocidad.x= -m_direccion * 250.f;//knockback eje x
 }
 
 
@@ -150,8 +176,8 @@ bool Jugador::EstaAtacando(){
 FloatRect Jugador::HitboxAtaque(){
 	FloatRect caja= Rectangulo();
 	if(m_direccion== -1){
-		return FloatRect(caja.left-60.f,caja.top,60.f,caja.height);
-	}else return FloatRect(caja.left+caja.width,caja.top,60.f,caja.height);
+		return FloatRect(caja.left-50.f,caja.top,50.f,caja.height);
+	}else return FloatRect(caja.left+caja.width,caja.top,50.f,caja.height);
 }
 
 void Jugador::IniciarAtaque(){
@@ -162,7 +188,7 @@ void Jugador::IniciarAtaque(){
 	m_tiempo_ataque=0.f;
 	m_frame_ataque=0;
 	
-	m_sprite.setTexture(m_ataque[0]);//como inicia el ataque pongo el primer frame
+	m_sprite.setTexture(m_ataque[0],true);//como inicia el ataque pongo el primer frame
 	EspejarSprite(m_direccion);//lo apunto hacia donde se dirija el jugador
 }
 
@@ -177,7 +203,7 @@ void Jugador::ActualizarFrameAtaque(float dt){
 	
 	m_frame_ataque = m_tiempo_ataque/m_duracion_frame_ataque;//frame es el indice actual de la animacion
 	
-	m_sprite.setTexture(m_ataque[m_frame_ataque]);//cargo la textura de ese frame
+	m_sprite.setTexture(m_ataque[m_frame_ataque],true);//cargo la textura de ese frame
 	EspejarSprite(m_direccion);//por las dudas se gire el personaje
 }
 
@@ -187,32 +213,10 @@ void Jugador::TerminarAtaque(){
 	m_tiempo_ataque=0.f;
 	m_frame_ataque=0;
 	
-	m_sprite.setTexture(m_quieto);
 	EspejarSprite(m_direccion);
 }
 
 
-void Jugador::ActualizarFrameMovimiento(float dt,bool corriendo){
-	
-	if(!corriendo){
-		m_tiempo_correr=0;
-		m_frame_correr=0;
-		m_sprite.setTexture(m_quieto);
-	}else{
-	
-	m_tiempo_correr+=dt;
-	
-	while (m_tiempo_correr >= m_duracion_frame_correr) {
-		m_tiempo_correr -= m_duracion_frame_correr;
-		m_frame_correr = (m_frame_correr + 1) % m_correr.size();
-	}
-	//usamos while para que solo avanze un cuadro si tiene el tiempo necesario para hacerlo
-	m_sprite.setTexture(m_correr[m_frame_correr]);
-	
-	}
-	
-	EspejarSprite(m_direccion);
-}
 
 void Jugador::ActualizarFrameEscalar(float dt,bool subiendo){
 	
@@ -227,7 +231,43 @@ void Jugador::ActualizarFrameEscalar(float dt,bool subiendo){
 			m_tiempo_subir -= m_duracion_frame_subir;
 			m_frame_subir = (m_frame_subir + 1) % m_subir.size();
 		}
-		m_sprite.setTexture(m_subir[m_frame_subir]);
+		m_sprite.setTexture(m_subir[m_frame_subir],true);
+	}
+	EspejarSprite(m_direccion);
+}
+
+
+void Jugador::ActualizarFrameStun(float dt,bool aturdido){
+	
+	if(!aturdido){
+		m_tiempo_stun = 0;
+		m_frame_stun = 0;
+	}else{
+		
+		m_tiempo_stun += dt;
+		
+		while (m_tiempo_stun >= m_duracion_frame_stun) {
+			m_tiempo_stun -= m_duracion_frame_stun;
+			m_frame_stun = (m_frame_stun + 1) % m_aturdido.size();
+		}
+		m_sprite.setTexture(m_aturdido[m_frame_stun], true);
+	}
+	EspejarSprite(m_direccion);
+}
+
+void Jugador::ActualizarFrameQuieto(float dt,bool inmovil){
+	
+	if(!inmovil){
+		m_tiempo_quieto = 0.f;
+		m_frame_quieto = 0;
+	}else{
+		m_tiempo_quieto += dt;
+		
+		while (m_tiempo_quieto >= m_duracion_frame_quieto) {
+			m_tiempo_quieto -= m_duracion_frame_quieto;
+			m_frame_quieto = (m_frame_quieto + 1) % m_quieto.size();
+		}
+		m_sprite.setTexture(m_quieto[m_frame_quieto], true);
 	}
 	EspejarSprite(m_direccion);
 }

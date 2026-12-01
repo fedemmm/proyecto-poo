@@ -6,9 +6,15 @@ using namespace sf;
 
 Enemigo::Enemigo(float x,float y,const CreaNiveles &crea_nivel):Entidad(x,y,Hitbox(40.f, 55.f, Vector2f(-8.f, -2.f)), crea_nivel){
 	
-	m_muerto.loadFromFile("Imagenes/Enemigo/EnemigoMuerto.png");
-	m_sprite.setTexture(m_muerto);
+	m_direccion=1;
 	
+	m_correr.resize(6);
+	m_correr[0].loadFromFile("Imagenes/Enemigo/Correr/correr_der_1.png");
+	m_correr[1].loadFromFile("Imagenes/Enemigo/Correr/correr_der_2.png");
+	m_correr[2].loadFromFile("Imagenes/Enemigo/Correr/correr_der_3.png");
+	m_correr[3].loadFromFile("Imagenes/Enemigo/Correr/correr_der_4.png");
+	m_correr[4].loadFromFile("Imagenes/Enemigo/Correr/correr_der_5.png");
+	m_correr[5].loadFromFile("Imagenes/Enemigo/Correr/correr_der_6.png");
 }
 
 
@@ -37,6 +43,7 @@ void Enemigo::Actualizar(float dt){
 		m_direccion= -m_direccion;
 	}
 	
+	ActualizarFrameMovimiento(dt,true);
 	
 	MoverEje(m_direccion * m_velocidad.x * dt,0.f);//velocidad fija segun la direccion del enemigo
 	MoverEje(0.f, m_velocidad.y * dt);

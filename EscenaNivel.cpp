@@ -46,7 +46,15 @@ void EscenaNivel::Dibujar(RenderWindow &ventana) {
 	
 
 	//hitbox de ataque roja para ver q ande bien nomas
-	
+	if (m_jugador.EstaAtacando()) {
+		FloatRect caja = m_jugador.HitboxAtaque();
+		RectangleShape rect(Vector2f(caja.width, caja.height));
+		rect.setPosition(caja.left, caja.top);
+		rect.setFillColor(Color::Transparent);
+		rect.setOutlineColor(Color::Red);
+		rect.setOutlineThickness(1.f);
+		ventana.draw(rect);
+	}
 	
 }
 

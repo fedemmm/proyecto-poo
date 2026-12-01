@@ -14,9 +14,6 @@ using namespace sf;
 class Enemigo : public Entidad{
 	
 private:
-	vector<Texture> m_mover;
-	Texture m_muerto;
-	int m_direccion=1; //1 derecha, -1 izquierda
 	bool m_vivo=true;	
 	
 public:
