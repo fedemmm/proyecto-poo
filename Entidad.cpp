@@ -140,7 +140,7 @@ void Entidad::ActualizarFrameMovimiento(float dt,bool corriendo){
 			m_tiempo_correr -= m_duracion_frame_correr;
 			m_frame_correr = (m_frame_correr + 1) % m_correr.size();
 		}
-		//usamos while para que solo avanze un cuadro si tiene el tiempo necesario para hacerlo
+		//usamos while para que solo avance un cuadro si tiene el tiempo necesario para hacerlo
 		m_sprite.setTexture(m_correr[m_frame_correr],true);
 		
 	}

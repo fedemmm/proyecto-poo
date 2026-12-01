@@ -9,12 +9,12 @@ Enemigo::Enemigo(float x,float y,const CreaNiveles &crea_nivel):Entidad(x,y,Hitb
 	m_direccion=1;
 	
 	m_correr.resize(6);
-	m_correr[0].loadFromFile("Imagenes/Enemigo/Correr/correr_der_1.png");
-	m_correr[1].loadFromFile("Imagenes/Enemigo/Correr/correr_der_2.png");
-	m_correr[2].loadFromFile("Imagenes/Enemigo/Correr/correr_der_3.png");
-	m_correr[3].loadFromFile("Imagenes/Enemigo/Correr/correr_der_4.png");
-	m_correr[4].loadFromFile("Imagenes/Enemigo/Correr/correr_der_5.png");
-	m_correr[5].loadFromFile("Imagenes/Enemigo/Correr/correr_der_6.png");
+	m_correr[0].loadFromFile("Imagenes/Enemigo/esqueleto_caminar_01.png");
+	m_correr[1].loadFromFile("Imagenes/Enemigo/esqueleto_caminar_02.png");
+	m_correr[2].loadFromFile("Imagenes/Enemigo/esqueleto_caminar_03.png");
+	m_correr[3].loadFromFile("Imagenes/Enemigo/esqueleto_caminar_04.png");
+	m_correr[4].loadFromFile("Imagenes/Enemigo/esqueleto_caminar_05.png");
+	m_correr[5].loadFromFile("Imagenes/Enemigo/esqueleto_caminar_06.png");
 }
 
 
