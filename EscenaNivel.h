@@ -1,6 +1,5 @@
 #ifndef ESCENANIVEL_H
 #define ESCENANIVEL_H
-#include <SFML/Graphics/RenderWindow.hpp>
 #include <vector>
 #include <memory>
 #include "Escena.h"
@@ -14,7 +13,7 @@ using namespace std;
 
 class EscenaNivel : public Escena {
 public:
-	EscenaNivel(int nivel);
+	EscenaNivel(int partida, int nivel);
 	virtual void Actualizar(Juego &juego, float dt) override;
 	virtual void Dibujar(RenderWindow &ventana) override;
 	void VerificarDanio();
@@ -23,6 +22,9 @@ public:
 	void EliminarFlechasInactivas();
 	
 private:
+	int m_partida;
+	int m_nivel;
+	
 	Fondo m_fondo;
 	CreaNiveles m_crea_niveles;
 	Jugador m_jugador;

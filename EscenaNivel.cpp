@@ -8,7 +8,7 @@
 using namespace sf;
 using namespace std;
 
-EscenaNivel::EscenaNivel(int nivel):m_fondo("Imagenes/fondo_piedra_gris_1920.png"),m_jugador(3,200.f,120.f, CargarYDevolver(m_crea_niveles, nivel)) {
+EscenaNivel::EscenaNivel(int partida, int nivel):m_fondo("Imagenes/fondo_piedra_gris_1920.png"),m_jugador(3,200.f,120.f, CargarYDevolver(m_crea_niveles, nivel)),m_partida(partida),m_nivel(nivel) {
 	float p=60.f;//tamaño de cada celda, para ubicar enemigos por celda y no por pixeles
 	
 	m_enemigos.push_back(make_unique<Enemigo>(4*p,8*p, m_crea_niveles));//make_unique hace que sea puntero de tipo unique ptr
@@ -28,10 +28,10 @@ void EscenaNivel::Actualizar(Juego &juego, float dt) {
 	EliminarEnemigosMuertos();
 	//primero actualizo, luego elimino las flechas y enemigos que ya no deben estar, y despues verifico si el personaje recibe daño
 	EliminarFlechasInactivas();
-	
+	// FALTA LA DECLARACION DE LA LLAMADA A ESCENAGANADOR CUANDO SE LLEGA A LA PUERTA DE SALIDA
 	VerificarDanio();
 	if(!m_jugador.EstaVivo()){
-		juego.CambiarEscena(new EscenaPerdedor);
+		juego.CambiarEscena(new EscenaPerdedor(m_partida, m_nivel));
 	}
 }
 
