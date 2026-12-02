@@ -20,10 +20,12 @@ public:
 	void VerificarAtaque();
 	void EliminarEnemigosMuertos();
 	void EliminarFlechasInactivas();
-	
+	void RecolectarMoneda();
 private:
 	int m_partida;
 	int m_nivel;
+	float m_tiempo_nivel=0.f;
+	int m_monedas=0;
 	
 	Fondo m_fondo;
 	CreaNiveles m_crea_niveles;
@@ -39,6 +41,7 @@ private:
 		crea_nivel.CargarNivel(nivel);
 		return crea_nivel;
 	}
+	bool m_ya_golpeo_muro = false;//para que no rompa el muro en un solo ataque
 };
 
 #endif

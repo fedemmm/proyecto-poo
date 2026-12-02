@@ -20,6 +20,12 @@ public:
 	virtual bool EsSolido();
 	virtual bool EsEscalera();
 	virtual bool EsPinche();
+	virtual bool EsPuerta();
+	virtual bool EsFragil();
+	virtual bool EsMoneda();
+	virtual bool RecibirGolpe(); //devuelve true si el objeto se tiene que romper
+	void CambiarTextura(string ruta);
+	
 private:
 	Texture m_textura; Sprite m_sprite; Vector2f m_posicion; float m_lado;
 };

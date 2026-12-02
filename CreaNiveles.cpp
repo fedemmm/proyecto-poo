@@ -91,3 +91,11 @@ void CreaNiveles::Dibujar(RenderWindow &w) {
 matrix<Objeto*> CreaNiveles::ObtenerMapa() const {
 	return elementos;
 }
+
+Objeto* CreaNiveles::ObtenerObjeto(int i, int j){
+	return elementos[i][j];
+}
+void CreaNiveles::VaciarCelda(int i, int j){
+	delete elementos[i][j];
+	ColocarObjeto(i, j, new MuroVacio); //ColocarObjeto lo posiciona y lo guarda en la matriz
+}

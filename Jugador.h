@@ -17,6 +17,7 @@ private:
 	vector<Texture> m_subir;
 	vector<Texture> m_aturdido;
 	vector<Texture> m_quieto;
+	vector<Texture> m_entrar;
 	Texture m_muerto;
 	Texture m_salto;
 	
@@ -26,6 +27,8 @@ private:
 	Keyboard::Key Left=Keyboard::A;
 	Keyboard::Key Jump= Keyboard::Space;
 	Keyboard::Key Attack= Keyboard::Left;
+	Keyboard::Key Interact= Keyboard::E;
+	
 	
 	bool m_escalando=false;
 	float m_tiempo_invulnerable = 0.f;
@@ -49,6 +52,13 @@ private:
 	int m_frame_subir=0;
 	float m_duracion_frame_subir= 0.15;
 	
+	float m_tiempo_total_entrar=0.f;
+	float m_tiempo_entrar=0;
+	int m_frame_entrar=0;
+	float m_duracion_frame_entrar= 0.2;
+	bool m_entro_puerta = false;
+	bool m_entrando = false;
+	bool m_interact_anterior= false; // estado de la tecla en el frame pasado, para detectar el flanco
 	
 public:
 	Jugador(int vida, float x, float y, const CreaNiveles &crea_nivel);
@@ -68,6 +78,9 @@ public:
 	
 	void ActualizarFrameStun(float dt,bool aturdido);
 	void ActualizarFrameQuieto(float dt,bool inmovil);
+	
+	bool EntrarPuerta(float dt);
+	bool TerminoEntrarPuerta();
 	
 	FloatRect HitboxAtaque();
 };

@@ -61,3 +61,21 @@ bool Objeto::EsEscalera(){
 bool Objeto::EsPinche(){
 	return false;
 }
+bool Objeto::EsPuerta(){
+	return false;
+}
+bool Objeto::EsFragil(){
+	return false;
+}
+bool Objeto::EsMoneda(){
+	return false;
+}
+bool Objeto::RecibirGolpe(){
+	return false;
+}
+
+void Objeto::CambiarTextura(string ruta){
+	m_textura.loadFromFile(ruta);
+	m_sprite.setTexture(m_textura);
+	return;
+}

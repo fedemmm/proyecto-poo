@@ -3,6 +3,7 @@
 #include "Pinche.h"
 #include <SFML/Graphics/Rect.hpp>
 
+
 using namespace std;
 using namespace sf;
 
@@ -45,6 +46,10 @@ Jugador::Jugador(int vida,float x,float y, const CreaNiveles &crea_nivel):Entida
 	m_aturdido[0].loadFromFile("Imagenes/Personaje/Aturdido/aturdido_1.png");
 	m_aturdido[1].loadFromFile("Imagenes/Personaje/Aturdido/aturdido_2.png");
 	m_aturdido[2].loadFromFile("Imagenes/Personaje/Aturdido/aturdido_3.png");
+	
+	m_entrar.resize(2);
+	m_entrar[0].loadFromFile("Imagenes/Personaje/Caminar adentro/adentro_camina_1.png");
+	m_entrar[1].loadFromFile("Imagenes/Personaje/Caminar adentro/adentro_camina_2.png");
 }
 int Jugador::ObtenerVida(){
 	return m_vida;
@@ -66,6 +71,8 @@ void Jugador::Actualizar(float dt) {
 	if (m_tiempo_invulnerable > 0.f) m_tiempo_invulnerable -= dt; //hace que baje el tiempo de invulnerabilidad si es que esta en ese estado
 	bool aturdido= m_tiempo_invulnerable>0.f;
 	ActualizarFrameStun(dt,aturdido);
+	
+	if(EntrarPuerta(dt)) return;
 	
 	if(m_atacando and !aturdido) ActualizarFrameAtaque(dt);
 	
@@ -270,4 +277,39 @@ void Jugador::ActualizarFrameQuieto(float dt,bool inmovil){
 		m_sprite.setTexture(m_quieto[m_frame_quieto], true);
 	}
 	EspejarSprite(m_direccion);
+}
+
+bool Jugador::EntrarPuerta(float dt){
+	
+	bool tocando_puerta = TocaObjeto(Rectangulo(), [](Objeto *o){ return o->EsPuerta(); });
+	bool tecla_presionada = Keyboard::isKeyPressed(Interact);
+	
+	bool inicio_interaccion = tecla_presionada and !m_interact_anterior; //flanco de subida
+	m_interact_anterior = tecla_presionada;
+	//solucion de claude para no tener que dejar la tecla E presionada durante la animacion
+	
+	if(!m_entrando){
+		if(tocando_puerta and inicio_interaccion){
+			m_entrando = true; //a partir de acá ya no importa si soltás la tecla
+			m_tiempo_entrar = 0.f;
+			m_frame_entrar = 0;
+		} else {
+			return false;
+		}
+	}
+		m_tiempo_total_entrar+=dt;
+	m_tiempo_entrar += dt;
+	while(m_tiempo_entrar >= m_duracion_frame_entrar){
+		m_tiempo_entrar -= m_duracion_frame_entrar;
+		m_frame_entrar = (m_frame_entrar + 1) % m_entrar.size();
+	}
+	
+	m_sprite.setTexture(m_entrar[m_frame_entrar], true);
+	
+	if(m_tiempo_total_entrar >= 2.f) m_entro_puerta = true;
+	
+	return true;
+}
+bool Jugador::TerminoEntrarPuerta(){
+	return m_entro_puerta;
 }

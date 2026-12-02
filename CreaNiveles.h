@@ -19,6 +19,8 @@ public:
 	void Dibujar(RenderWindow &w);
 	matrix<Objeto*> ObtenerMapa() const;
 	
+	Objeto* ObtenerObjeto(int i, int j);
+	void VaciarCelda(int i, int j);
 	
 private:
 	matrix<Objeto*> elementos;
