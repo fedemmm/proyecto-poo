@@ -46,21 +46,20 @@ void EscenaConfirmarBorrado::Actualizar(Juego &juego, float dt) {
 	ActualizarFondoYPersonaje(dt);
 	bool cambio_de_escena = ActualizarSeleccionDeOpciones(true);
 	if (cambio_de_escena) {
-		switch (m_indice_seleccionado) {
-		case 0:
+		if (m_indice_seleccionado == 0) {
 			vector<string> informacion;
 			string linea;
 			ifstream lectura("Partidas/Partida " + to_string(m_partida) + ".txt");
-			if (lectura.is_open()) {
+			if (!lectura.is_open()) {
 				throw runtime_error("No se pudo abrir el archivo Partida " + to_string(m_partida) + ".txt");
 			}
 			while(getline(lectura, linea)) {
 				informacion.push_back(linea);
 			}
 			lectura.close();
-			size_t pos_completado = linea.find("completado=");
-			size_t pos_monedas = linea.find("monedas=");
-			size_t pos_tiempo = linea.find("tiempo=");
+			size_t pos_completado = informacion[0].find("completado=");
+			size_t pos_monedas = informacion[0].find("monedas=");
+			size_t pos_tiempo = informacion[0].find("tiempo=");
 			for (size_t i=0; i<informacion.size(); i++) {
 				informacion[i].replace(pos_completado + 11, 1, "0");
 				informacion[i].replace(pos_monedas + 8, 1, "0");
@@ -68,14 +67,13 @@ void EscenaConfirmarBorrado::Actualizar(Juego &juego, float dt) {
 				informacion[i].insert(pos_tiempo + 7, "0");
 			}
 			ofstream escritura("Partidas/Partida " + to_string(m_partida) + ".txt");
-			if (lectura.is_open()) {
+			if (!escritura.is_open()) {
 				throw runtime_error("No se pudo abrir el archivo Partida " + to_string(m_partida) + ".txt");
 			}
 			for(size_t i=0; i<informacion.size(); i++) {
 				escritura<<informacion[i]<<endl;
 			}
 			escritura.close();
-			return;
 		}
 		juego.CambiarEscena(new EscenaCargarPartida);
 	}

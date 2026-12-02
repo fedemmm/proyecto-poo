@@ -4,6 +4,7 @@
 #include <iomanip>
 #include "EscenaMenuSecundario.h"
 #include "EscenaMenuPrincipal.h"
+#include "EscenaConfirmarPartida.h"
 using namespace sf;
 using namespace std;
 
@@ -97,13 +98,13 @@ void EscenaCargarPartida::Actualizar(Juego &juego, float dt) {
 	if (cambio_de_escena) {
 		switch (m_indice_seleccionado) {
 		case 0:
-			juego.CambiarEscena(new EscenaMenuSecundario(1));
+			juego.CambiarEscena(new EscenaConfirmarPartida(1));
 			return;
 		case 1:
-			juego.CambiarEscena(new EscenaMenuSecundario(2));
+			juego.CambiarEscena(new EscenaConfirmarPartida(2));
 			return;
 		case 2:
-			juego.CambiarEscena(new EscenaMenuSecundario(3));
+			juego.CambiarEscena(new EscenaConfirmarPartida(3));
 			return;
 		case 3:
 			juego.CambiarEscena(new EscenaMenuPrincipal());
