@@ -1,5 +1,5 @@
-#ifndef MURO_H
-#define MURO_H
+#ifndef OBJETOMURO_H
+#define OBJETOMURO_H
 #include <SFML/Graphics/RenderWindow.hpp>
 #include <SFML/Graphics/Texture.hpp>
 #include <SFML/Graphics/Sprite.hpp>
@@ -8,9 +8,9 @@
 using namespace sf;
 using namespace std;
 
-class Muro : public Objeto {
+class ObjetoMuro : public Objeto {
 public:
-	Muro(string ruta, Vector2f m_pos);
-	~Muro();
+	ObjetoMuro(string ruta, Vector2f m_pos);
+	~ObjetoMuro();
 };
 #endif

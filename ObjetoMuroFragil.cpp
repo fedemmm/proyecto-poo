@@ -1,16 +1,16 @@
-#include "MuroFragil.h"
+#include "ObjetoMuroFragil.h"
 using namespace sf;
 using namespace std;
 
-MuroFragil::MuroFragil(Vector2f pos):Muro("Imagenes/Muros/Textura muro fragil gris.png", pos) {}
-bool MuroFragil::EsSolido() {
+ObjetoMuroFragil::ObjetoMuroFragil(Vector2f pos) : ObjetoMuro("Imagenes/Muros/Textura muro fragil gris.png", pos) {}
+bool ObjetoMuroFragil::EsSolido() {
 	return true;
 }
 
-bool MuroFragil::EsFragil(){
+bool ObjetoMuroFragil::EsFragil(){
 	return true;
 }
-bool MuroFragil::RecibirGolpe(){
+bool ObjetoMuroFragil::RecibirGolpe(){
 	
 	m_golpes++;
 	if(m_golpes == 1){

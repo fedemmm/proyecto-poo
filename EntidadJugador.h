@@ -1,5 +1,5 @@
-#ifndef JUGADOR_H
-#define JUGADOR_H
+#ifndef ENTIDADJUGADOR_H
+#define ENTIDADJUGADOR_H
 #include "Entidad.h"
 #include <SFML/Graphics/RenderWindow.hpp>
 #include <SFML/Graphics/Texture.hpp>
@@ -9,7 +9,7 @@
 using namespace std;
 using namespace sf;
 
-class Jugador: public Entidad {
+class EntidadJugador: public Entidad {
 private:
 	int m_vida;
 	float m_direccion=1.f;
@@ -61,7 +61,7 @@ private:
 	bool m_interact_anterior= false; // estado de la tecla en el frame pasado, para detectar el flanco
 	
 public:
-	Jugador(int vida, float x, float y, const CreaNiveles &crea_nivel);
+	EntidadJugador(int vida, float x, float y, const CreaNiveles &crea_nivel);
 	int ObtenerVida();
 	void SumarVida(int vida);
 	void Actualizar(float dt) override;//aca adentro va la logica de morir, quieto, etc

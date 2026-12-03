@@ -6,8 +6,8 @@
 #include <cmath>
 #include "matrix"
 #include "Objeto.h"
-#include "Escalera.h"
-#include "MuroSolido.h"
+#include "ObjetoEscalera.h"
+#include "ObjetoMuroSolido.h"
 #include <functional>
 using namespace std;
 using namespace sf;

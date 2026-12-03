@@ -1,5 +1,5 @@
-#include "Jugador.h"
-#include "Escalera.h"
+#include "EntidadJugador.h"
+#include "ObjetoEscalera.h"
 #include "Pinche.h"
 #include <SFML/Graphics/Rect.hpp>
 
@@ -10,7 +10,7 @@ using namespace sf;
 //todos los metodos actualizar frame usan setTexture(textura,true), el bool true indica que debe utilizar una textura de diferente
 //tamaño en pixeles, sirve para las animaciones, lo indico claude por un bug que recortaba los pngs de las animaciones
 
-Jugador::Jugador(int vida,float x,float y, const CreaNiveles &crea_nivel):Entidad(x,y,Hitbox(40.f, 55.f, Vector2f(-8.f, -2.f)), crea_nivel){
+EntidadJugador::EntidadJugador(int vida,float x,float y, const CreaNiveles &crea_nivel):Entidad(x,y,Hitbox(40.f, 55.f, Vector2f(-8.f, -2.f)), crea_nivel){
 	m_vida=vida;
 	
 	m_quieto.resize(4);
@@ -51,16 +51,16 @@ Jugador::Jugador(int vida,float x,float y, const CreaNiveles &crea_nivel):Entida
 	m_entrar[0].loadFromFile("Imagenes/Personaje/Caminar adentro/adentro_camina_1.png");
 	m_entrar[1].loadFromFile("Imagenes/Personaje/Caminar adentro/adentro_camina_2.png");
 }
-int Jugador::ObtenerVida(){
+int EntidadJugador::ObtenerVida(){
 	return m_vida;
 }
-void Jugador::SumarVida(int vida){
+void EntidadJugador::SumarVida(int vida){
 	if(vida<0 and abs(vida)>m_vida){
 		m_vida=0;
 	}else m_vida+=vida;
 }
 
-void Jugador::Actualizar(float dt) {
+void EntidadJugador::Actualizar(float dt) {
 	const float velocidad_maxima = 300.f;
 	const float aceleracion = 6000.f;
 	const float gravedad = 1800.f;
@@ -161,7 +161,7 @@ void Jugador::Actualizar(float dt) {
 }
 
 
-void Jugador::RecibirDanio(){
+void EntidadJugador::RecibirDanio(){
 	if (m_tiempo_invulnerable > 0.f) return;
 	
 	SumarVida(-1);
@@ -172,22 +172,22 @@ void Jugador::RecibirDanio(){
 }
 
 
-bool Jugador::EstaVivo(){
+bool EntidadJugador::EstaVivo(){
 	if(m_vida>0) return true;
 	return false;
 }
-bool Jugador::EstaAtacando(){
+bool EntidadJugador::EstaAtacando(){
 	return m_atacando;
 }
 
-FloatRect Jugador::HitboxAtaque(){
+FloatRect EntidadJugador::HitboxAtaque(){
 	FloatRect caja= Rectangulo();
 	if(m_direccion== -1){
 		return FloatRect(caja.left-50.f,caja.top,50.f,caja.height);
 	}else return FloatRect(caja.left+caja.width,caja.top,50.f,caja.height);
 }
 
-void Jugador::IniciarAtaque(){
+void EntidadJugador::IniciarAtaque(){
 	
 	if(m_atacando) return;
 	m_atacando=true;
@@ -199,7 +199,7 @@ void Jugador::IniciarAtaque(){
 	EspejarSprite(m_direccion);//lo apunto hacia donde se dirija el jugador
 }
 
-void Jugador::ActualizarFrameAtaque(float dt){
+void EntidadJugador::ActualizarFrameAtaque(float dt){
 	
 	m_tiempo_ataque+=dt;
 	
@@ -214,7 +214,7 @@ void Jugador::ActualizarFrameAtaque(float dt){
 	EspejarSprite(m_direccion);//por las dudas se gire el personaje
 }
 
-void Jugador::TerminarAtaque(){
+void EntidadJugador::TerminarAtaque(){
 	if(!m_atacando) return;
 	m_atacando=false;
 	m_tiempo_ataque=0.f;
@@ -225,7 +225,7 @@ void Jugador::TerminarAtaque(){
 
 
 
-void Jugador::ActualizarFrameEscalar(float dt,bool subiendo){
+void EntidadJugador::ActualizarFrameEscalar(float dt,bool subiendo){
 	
 	if(!subiendo){
 		m_tiempo_subir=0;
@@ -244,7 +244,7 @@ void Jugador::ActualizarFrameEscalar(float dt,bool subiendo){
 }
 
 
-void Jugador::ActualizarFrameStun(float dt,bool aturdido){
+void EntidadJugador::ActualizarFrameStun(float dt,bool aturdido){
 	
 	if(!aturdido){
 		m_tiempo_stun = 0;
@@ -262,7 +262,7 @@ void Jugador::ActualizarFrameStun(float dt,bool aturdido){
 	EspejarSprite(m_direccion);
 }
 
-void Jugador::ActualizarFrameQuieto(float dt,bool inmovil){
+void EntidadJugador::ActualizarFrameQuieto(float dt,bool inmovil){
 	
 	if(!inmovil){
 		m_tiempo_quieto = 0.f;
@@ -279,7 +279,7 @@ void Jugador::ActualizarFrameQuieto(float dt,bool inmovil){
 	EspejarSprite(m_direccion);
 }
 
-bool Jugador::EntrarPuerta(float dt){
+bool EntidadJugador::EntrarPuerta(float dt){
 	
 	bool tocando_puerta = TocaObjeto(Rectangulo(), [](Objeto *o){ return o->EsPuerta(); });
 	bool tecla_presionada = Keyboard::isKeyPressed(Interact);
@@ -310,6 +310,6 @@ bool Jugador::EntrarPuerta(float dt){
 	
 	return true;
 }
-bool Jugador::TerminoEntrarPuerta(){
+bool EntidadJugador::TerminoEntrarPuerta(){
 	return m_entro_puerta;
 }

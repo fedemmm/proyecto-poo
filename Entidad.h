@@ -10,7 +10,7 @@
 using namespace sf;
 using namespace std;
 
-class Entidad{
+class Entidad {
 protected:
 	Hitbox m_hitbox;
 	Sprite m_sprite;

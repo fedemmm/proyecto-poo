@@ -1,10 +1,10 @@
-#include "Enemigo.h"
+#include "EntidadEnemigo.h"
 #include <iostream>
 using namespace std;
 using namespace sf;
 
 
-Enemigo::Enemigo(float x,float y,const CreaNiveles &crea_nivel):Entidad(x,y,Hitbox(40.f, 55.f, Vector2f(-8.f, -2.f)), crea_nivel){
+EntidadEnemigo::EntidadEnemigo(float x,float y,const CreaNiveles &crea_nivel):Entidad(x,y,Hitbox(40.f, 55.f, Vector2f(-8.f, -2.f)), crea_nivel){
 	
 	m_direccion=1;
 	
@@ -18,11 +18,11 @@ Enemigo::Enemigo(float x,float y,const CreaNiveles &crea_nivel):Entidad(x,y,Hitb
 }
 
 
-int Enemigo::VerDireccion(){
+int EntidadEnemigo::VerDireccion(){
 	return m_direccion;
 }
 
-void Enemigo::Actualizar(float dt){
+void EntidadEnemigo::Actualizar(float dt){
 	m_velocidad.x=75.f;
 	const float gravedad = 1400.f;
 	const float velocidad_caida_maxima = 6000.f;
@@ -49,9 +49,9 @@ void Enemigo::Actualizar(float dt){
 	MoverEje(0.f, m_velocidad.y * dt);
 }
 
-void Enemigo::Morir(){
+void EntidadEnemigo::Morir(){
 	m_vivo=false;
 }
-bool Enemigo::EstaVivo(){
+bool EntidadEnemigo::EstaVivo(){
 	return m_vivo;
 }

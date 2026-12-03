@@ -36,15 +36,19 @@ EscenaMenuPrincipal::EscenaMenuPrincipal() {
 	for (int i=1; i<4; i++) {
 		string linea;
 		stringstream ruta;
-		ruta<<"Partidas guardadas/Partida "<<i<<".txt";
+		ruta<<"Partidas/Partida "<<i<<".txt";
 		ifstream lectura(ruta.str());
 		getline(lectura, linea);
 		size_t pos_completado = linea.find("completado=");
-		if (linea[pos_completado + 11] - '0' == 1) partidas_iniciadas++;
+		if (linea[pos_completado + 11] - '0' == 1) {
+			partidas_iniciadas++;
+		}
 		lectura.close();
 	}
 	m_nueva_partida_habilitada = !(partidas_iniciadas == 3);
-	if (!m_nueva_partida_habilitada) m_indice_seleccionado = 1;
+	if (!m_nueva_partida_habilitada) {
+		m_indice_seleccionado = 1;
+	}
 }
 
 void EscenaMenuPrincipal::Actualizar(Juego &juego, float dt) {
@@ -97,8 +101,4 @@ void EscenaMenuPrincipal::ActualizarColoresOpciones() {
 			m_opciones[i].setFillColor(Color::White);
 		}
 	}
-}
-
-bool EscenaMenuPrincipal::EsSeleccionable(int posible_indice) {
-	return !(posible_indice == 0) or m_nueva_partida_habilitada;
 }

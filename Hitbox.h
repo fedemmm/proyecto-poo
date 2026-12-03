@@ -5,7 +5,7 @@
 using namespace sf;
 using namespace std;
 
-class Hitbox{
+class Hitbox {
 private:
 	float m_alto, m_ancho;
 	Vector2f m_desplazamiento;

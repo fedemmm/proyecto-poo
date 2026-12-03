@@ -1,12 +1,12 @@
-#ifndef MUROFRAGIL_H
-#define MUROFRAGIL_H
-#include "Muro.h"
+#ifndef OBJETOMUROFRAGIL_H
+#define OBJETOMUROFRAGIL_H
+#include "ObjetoMuro.h"
 using namespace sf;
 using namespace std;
 
-class MuroFragil : public Muro {
+class ObjetoMuroFragil : public ObjetoMuro {
 public:
-	MuroFragil(Vector2f pos={0,0});
+	ObjetoMuroFragil(Vector2f pos={0,0});
 	bool EsSolido() override;
 	bool EsFragil() override;
 	bool RecibirGolpe() override;

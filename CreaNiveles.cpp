@@ -1,18 +1,18 @@
 #include "CreaNiveles.h"
-#include "MuroSolido.h"
-#include "MuroFragil.h"
-#include "MuroVacio.h"
-#include "Muro.h"
-#include "Escalera.h"
-#include "Pinche.h"
+#include "ObjetoMuroSolido.h"
+#include "ObjetoMuroFragil.h"
+#include "ObjetoMuroVacio.h"
+#include "ObjetoMuro.h"
+#include "ObjetoEscalera.h"
+#include "ObjetoTrampaPinche.h"
 #include <fstream>
 #include <iostream>
 #include <vector>
 #include <string>
 #include <sstream>
-#include "Moneda.h"
+#include "ObjetoMoneda.h"
 #include <cmath>
-#include "Puerta.h"
+#include "ObjetoPuerta.h"
 
 using namespace sf;
 using namespace std;
@@ -29,16 +29,16 @@ CreaNiveles::~CreaNiveles() {
 
 Objeto* CreaNiveles::CrearObjeto(char c) {
 	switch (c) {
-	case '#': return new MuroSolido;
-	case 'F': return new MuroFragil;
-	case '.': return new MuroVacio;
-	case 'E': return new Escalera;
-	case '^': return new Pinche('^');
-	case 'v': return new Pinche('v');
-	case '<': return new Pinche('<');
-	case '>': return new Pinche('>');
-	case 'M': return new Moneda;
-	case 'P': return new Puerta;
+	case '#': return new ObjetoMuroSolido;
+	case 'F': return new ObjetoMuroFragil;
+	case '.': return new ObjetoMuroVacio;
+	case 'E': return new ObjetoEscalera;
+	case '^': return new ObjetoTrampaPinche('^');
+	case 'v': return new ObjetoTrampaPinche('v');
+	case '<': return new ObjetoTrampaPinche('<');
+	case '>': return new ObjetoTrampaPinche('>');
+	case 'M': return new ObjetoMoneda;
+	case 'P': return new ObjetoPuerta;
 	}
 }
 
@@ -97,5 +97,5 @@ Objeto* CreaNiveles::ObtenerObjeto(int i, int j){
 }
 void CreaNiveles::VaciarCelda(int i, int j){
 	delete elementos[i][j];
-	ColocarObjeto(i, j, new MuroVacio); //ColocarObjeto lo posiciona y lo guarda en la matriz
+	ColocarObjeto(i, j, new ObjetoMuroVacio); //ColocarObjeto lo posiciona y lo guarda en la matriz
 }

@@ -1,6 +1,5 @@
-#ifndef ENEMIGO_H
-#define ENEMIGO_H
-
+#ifndef ENTIDADENEMIGO_H
+#define ENTIDADENEMIGO_H
 #include "Entidad.h"
 #include "Hitbox.h"
 #include <SFML/Graphics/RenderWindow.hpp>
@@ -11,14 +10,14 @@
 using namespace std;
 using namespace sf;
 
-class Enemigo : public Entidad{
+class EntidadEnemigo : public Entidad {
 	
 private:
 	bool m_vivo=true;	
 	
 public:
-	Enemigo(float x,float y,const CreaNiveles &crea_nivel);
-	virtual ~Enemigo(){}
+	EntidadEnemigo(float x,float y,const CreaNiveles &crea_nivel);
+	virtual ~EntidadEnemigo(){}
 	void Actualizar(float dt) override;
 	int VerDireccion();
 	void Morir();

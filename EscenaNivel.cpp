@@ -1,7 +1,7 @@
 #include "EscenaNivel.h"
-#include "Enemigo.h"
-#include "Flecha.h"
-#include "Jugador.h"
+#include "EntidadEnemigo.h"
+#include "EntidadFlecha.h"
+#include "EntidadJugador.h"
 #include "EscenaPerdedor.h"
 #include "EscenaGanador.h"
 #include "Juego.h"
@@ -13,8 +13,27 @@ using namespace std;
 EscenaNivel::EscenaNivel(int partida, int nivel):m_fondo("Imagenes/fondo_piedra_gris_1920.png"),m_jugador(3,200.f,120.f, CargarYDevolver(m_crea_niveles, nivel)),m_partida(partida),m_nivel(nivel) {
 	float p=60.f;//tamaño de cada celda, para ubicar enemigos por celda y no por pixeles
 	
-	m_enemigos.push_back(make_unique<Enemigo>(4*p,8*p, m_crea_niveles));//make_unique hace que sea puntero de tipo unique ptr
-	m_enemigos.push_back(make_unique<Enemigo>(25*p,2*p , m_crea_niveles));
+	m_enemigos.push_back(make_unique<EntidadEnemigo>(4*p,8*p, m_crea_niveles));//make_unique hace que sea puntero de tipo unique ptr
+	m_enemigos.push_back(make_unique<EntidadEnemigo>(25*p,2*p , m_crea_niveles));
+	
+	// Carga de datos de vida y monedas
+	m_textura_vida_llena.loadFromFile("Imagenes/corazon.png");
+	m_textura_vida_vacia.loadFromFile("Imagenes/corazon_vacio.png");
+	m_textura_moneda_llena.loadFromFile("Imagenes/moneda.png");
+	m_textura_moneda_vacia.loadFromFile("Imagenes/moneda_vacia.png");
+	for (int i=0; i<3; i++) {
+		Sprite sprite_vida;
+		sprite_vida.setTexture(m_textura_vida_llena);
+		sprite_vida.setPosition(20 + 50 * i, 20);
+		sprite_vida.setScale(0.15, 0.15);
+		m_sprites_vidas.push_back(sprite_vida);
+		
+		Sprite sprite_moneda;
+		sprite_moneda.setTexture(m_textura_moneda_vacia);
+		sprite_moneda.setPosition(20 + 50 * i, 70);
+		sprite_moneda.setScale(0.15, 0.15);
+		m_sprites_monedas.push_back(sprite_moneda);
+	}
 	
 }
 
@@ -22,8 +41,8 @@ void EscenaNivel::Actualizar(Juego &juego, float dt) {
 	m_crea_niveles.Actualizar();
 	m_jugador.Actualizar(dt);
 	m_tiempo_nivel+=dt;
-	for (unique_ptr<Enemigo> &e : m_enemigos) e->Actualizar(dt);
-	for (unique_ptr<Flecha> &f : m_flechas) f->Actualizar(dt);
+	for (unique_ptr<EntidadEnemigo> &e : m_enemigos) e->Actualizar(dt);
+	for (unique_ptr<EntidadFlecha> &f : m_flechas) f->Actualizar(dt);
 	
 	VerificarAtaque();//verifico si el jugador elimino un enemigo o flecha y luego los elimino para que no le hagan daño innecesario
 	RecolectarMoneda();
@@ -39,6 +58,14 @@ void EscenaNivel::Actualizar(Juego &juego, float dt) {
 	if(!m_jugador.EstaVivo()){
 		juego.CambiarEscena(new EscenaPerdedor(m_partida, m_nivel));
 	}
+	
+	//Actualizacion de datos de vida y monedas
+	for (int i = m_jugador.ObtenerVida(); i<m_sprites_vidas.size(); i++) {
+		m_sprites_vidas[i].setTexture(m_textura_vida_vacia);
+	}
+	for (int i = m_monedas; i>0; i--) {
+		m_sprites_monedas[i-1].setTexture(m_textura_moneda_llena);
+	}
 }
 
 void EscenaNivel::Dibujar(RenderWindow &ventana) {
@@ -46,22 +73,29 @@ void EscenaNivel::Dibujar(RenderWindow &ventana) {
 	m_crea_niveles.Dibujar(ventana);
 	m_jugador.Dibujar(ventana);
 	
-	for (unique_ptr<Enemigo> &e : m_enemigos) e->Dibujar(ventana);
-	for (unique_ptr<Flecha> &f : m_flechas) f->Dibujar(ventana);
+	for (unique_ptr<EntidadEnemigo> &e : m_enemigos) e->Dibujar(ventana);
+	for (unique_ptr<EntidadFlecha> &f : m_flechas) f->Dibujar(ventana);
 	
+	//Dibujar de los datos de vida y monedas
+	for (int i=0; i<m_sprites_vidas.size(); i++) {
+		ventana.draw(m_sprites_vidas[i]);
+	}
+	for (int i=0; i<m_sprites_monedas.size(); i++) {
+		ventana.draw(m_sprites_monedas[i]);
+	}
 }
 
 void EscenaNivel::VerificarDanio(){
 	FloatRect caja= m_jugador.Rectangulo();
 	
-	for (unique_ptr<Enemigo> &e : m_enemigos) {
+	for (unique_ptr<EntidadEnemigo> &e : m_enemigos) {
 		if (e->EstaVivo() and e->Rectangulo().intersects(caja)) {
 			m_jugador.RecibirDanio();
 			return;
 		}
 	}
 	
-	for (unique_ptr<Flecha> &f : m_flechas) {
+	for (unique_ptr<EntidadFlecha> &f : m_flechas) {
 		if (f->Activa() && f->Rectangulo().intersects(caja)) {
 			m_jugador.RecibirDanio();
 			f->Desactivar();
@@ -78,7 +112,7 @@ void EscenaNivel::VerificarDanio(){
 
 
 void EscenaNivel::EliminarFlechasInactivas() {
-	for (vector<unique_ptr<Flecha>>::iterator it = m_flechas.begin(); it != m_flechas.end(); ) {
+	for (vector<unique_ptr<EntidadFlecha>>::iterator it = m_flechas.begin(); it != m_flechas.end(); ) {
 		if (!(*it)->Activa())
 			it = m_flechas.erase(it);
 		else
@@ -86,7 +120,7 @@ void EscenaNivel::EliminarFlechasInactivas() {
 	}
 }
 void EscenaNivel::EliminarEnemigosMuertos() {
-	for (vector<unique_ptr<Enemigo>>::iterator it = m_enemigos.begin(); it != m_enemigos.end(); ) {
+	for (vector<unique_ptr<EntidadEnemigo>>::iterator it = m_enemigos.begin(); it != m_enemigos.end(); ) {
 		if (!(*it)->EstaVivo())
 			it = m_enemigos.erase(it);   // unique_ptr libera el enemigo solo
 		else
@@ -104,10 +138,10 @@ void EscenaNivel::VerificarAtaque(){
 	
 	matrix<Objeto*> mapa= m_crea_niveles.ObtenerMapa();
 	
-	for (unique_ptr<Enemigo> &e : m_enemigos){
+	for (unique_ptr<EntidadEnemigo> &e : m_enemigos){
 		if(e->Rectangulo().intersects(hitboxataque)) e->Morir();
 	}
-	for (unique_ptr<Flecha> &f : m_flechas){
+	for (unique_ptr<EntidadFlecha> &f : m_flechas){
 		if(f->Rectangulo().intersects(hitboxataque)) f->Desactivar();
 	}
 	
