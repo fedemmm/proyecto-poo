@@ -5,10 +5,17 @@
 using namespace sf;
 using namespace std;
 
-EscenaConfirmarBorrado::EscenaConfirmarBorrado(int partida) : m_partida(partida) {
+EscenaConfirmarBorrado::EscenaConfirmarBorrado(bool es_ingles, int partida) : m_es_ingles(es_ingles), m_partida(partida) {
 	// Constructores
 	ConstructorFondoYPersonaje("Imagenes/Escenas/EscenaCargarPartida ", 5);
-	vector<string> etiquetas = {"Confirmar", "Volver"};
+	vector<string> etiquetas;
+	if (m_es_ingles) {
+		etiquetas.push_back("Confirm");
+		etiquetas.push_back("Back");
+	} else {
+		etiquetas.push_back("Confirmar");
+		etiquetas.push_back("Volver");
+	}
 	ConstructorTextoTituloYOpciones(etiquetas);
 	// Fondo
 	m_sprite_fondo.setPosition(-300,-125);
@@ -25,7 +32,11 @@ EscenaConfirmarBorrado::EscenaConfirmarBorrado(int partida) : m_partida(partida)
 	m_panel.setPosition(960-165, 665);
 	// Mensaje
 	stringstream mensaje;
-	mensaje<<"Seguro que quieres borrar la partida "<<m_partida<<"?";
+	if (m_es_ingles) {
+		mensaje<<"Are you sure you want to delete game "<<m_partida<<"?";
+	} else {
+		mensaje<<"Seguro que quieres borrar la partida "<<m_partida<<"?";
+	}
 	m_mensaje.setFont(m_fuente_opciones);
 	m_mensaje.setString(mensaje.str());
 	m_mensaje.setCharacterSize(40);
@@ -75,7 +86,7 @@ void EscenaConfirmarBorrado::Actualizar(Juego &juego, float dt) {
 			}
 			escritura.close();
 		}
-		juego.CambiarEscena(new EscenaCargarPartida);
+		juego.CambiarEscena(new EscenaCargarPartida(m_es_ingles));
 	}
 	ActualizarColoresOpciones();
 }

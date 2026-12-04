@@ -4,13 +4,25 @@
 #include "EscenaNivel.h"
 #include "EscenaCargarPartida.h"
 #include "EscenaInicio.h"
+#include "EscenaOpciones.h"
 using namespace sf;
 using namespace std;
 
-EscenaMenuPrincipal::EscenaMenuPrincipal() {
+EscenaMenuPrincipal::EscenaMenuPrincipal(bool es_ingles) : m_es_ingles(es_ingles) {
 	// Constructor
 	ConstructorFondoYPersonaje("Imagenes/Escenas/EscenaMenuPrincipal ", 1);
-	vector<string> etiquetas = {"Nueva partida", "Cargar partida", "Salir"};
+	vector<string> etiquetas;
+	if (m_es_ingles) {
+		etiquetas.push_back("New game");
+		etiquetas.push_back("load game");
+		etiquetas.push_back("Options");
+		etiquetas.push_back("Exit");
+	} else {
+		etiquetas.push_back("Nueva partida");
+		etiquetas.push_back("Cargar partida");
+		etiquetas.push_back("Opciones");
+		etiquetas.push_back("Salir");
+	}
 	ConstructorTextoTituloYOpciones(etiquetas);
 	// Fondo
 	m_sprite_fondo.setPosition(0,-125);
@@ -29,7 +41,7 @@ EscenaMenuPrincipal::EscenaMenuPrincipal() {
 	}
 	// Panel
 	ConstructorPanel();
-	m_panel.setSize(Vector2f{400, 300});
+	m_panel.setSize(Vector2f{400, 400});
 	m_panel.setPosition(960-200, 520);
 	// Comprobar si las 3 partidas ya están iniciadas
 	int partidas_iniciadas = 0;
@@ -69,16 +81,19 @@ void EscenaMenuPrincipal::Actualizar(Juego &juego, float dt) {
 				size_t pos_completado = linea.find("completado=");
 				lectura.close();
 				if (linea[pos_completado + 11] - '0' == 0) {
-					juego.CambiarEscena(new EscenaNivel(i, 1));
+					juego.CambiarEscena(new EscenaNivel(m_es_ingles, i, 1));
 					break;
 				}
 			}
 			return;
 		case 1:
-			juego.CambiarEscena(new EscenaCargarPartida);
+			juego.CambiarEscena(new EscenaCargarPartida(m_es_ingles));
 			return;
 		case 2:
-			juego.CambiarEscena(new EscenaInicio);
+			juego.CambiarEscena(new EscenaOpciones(m_es_ingles));
+			return;
+		case 3:
+			juego.CambiarEscena(new EscenaInicio(m_es_ingles));
 			return;
 		}
 	}

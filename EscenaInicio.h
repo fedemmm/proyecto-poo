@@ -6,9 +6,11 @@ using namespace std;
 
 class EscenaInicio : public Escena {
 public:
-	EscenaInicio();
+	EscenaInicio(bool es_ingles);
 	void Actualizar(Juego &juego, float dt);
 	void Dibujar(RenderWindow &ventana);
+private:
+	bool m_es_ingles;
 };
 
 #endif

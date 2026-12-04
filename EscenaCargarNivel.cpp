@@ -8,10 +8,21 @@
 using namespace sf;
 using namespace std;
 
-EscenaCargarNivel::EscenaCargarNivel(int partida) : m_partida(partida) {
+EscenaCargarNivel::EscenaCargarNivel(bool es_ingles, int partida) : m_es_ingles(es_ingles), m_partida(partida) {
 	// Constructores
 	ConstructorFondoYPersonaje("Imagenes/Escenas/EscenaCargarNivel ", 6);
-	vector<string> etiquetas = {"Nivel 1", "Nivel 2", "Nivel 3", "Salir"};
+	vector<string> etiquetas;
+	if (m_es_ingles) {
+		etiquetas.push_back("Level 1");
+		etiquetas.push_back("Level 2");
+		etiquetas.push_back("Level 3");
+		etiquetas.push_back("Exit");
+	} else {
+		etiquetas.push_back("Nivel 1");
+		etiquetas.push_back("Nivel 2");
+		etiquetas.push_back("Nivel 3");
+		etiquetas.push_back("Salir");
+	}
 	ConstructorTextoTituloYOpciones(etiquetas);
 	// Fondo
 	m_sprite_fondo.setPosition(-250,-150);
@@ -74,14 +85,22 @@ EscenaCargarNivel::EscenaCargarNivel(int partida) : m_partida(partida) {
 			monedas.setFillColor(Color::White);
 			monedas.setOutlineColor(Color::Black);
 			monedas.setOutlineThickness(1.5);
-			monedas.setString("Monedas: " + to_string(m_datos[i].monedas) + " / 3");
+			if (m_es_ingles) {
+				monedas.setString("Coins: " + to_string(m_datos[i].monedas) + " / 3");
+			} else {
+				monedas.setString("Monedas: " + to_string(m_datos[i].monedas) + " / 3");
+			}			
 			monedas.setPosition(centro_x - monedas.getLocalBounds().width / 2.f, y_base);
 			m_informacion.push_back(monedas);
 			
 			int minutos = (int)(m_datos[i].tiempo / 60.f);
 			float segs = fmod(m_datos[i].tiempo, 60.f);
 			stringstream mensaje_tiempo;
-			mensaje_tiempo<<"Tiempo: "<<setfill('0')<<setw(2)<<minutos<<":"<<setw(5)<<fixed<<setprecision(2)<<segs;
+			if (m_es_ingles) {
+				mensaje_tiempo<<"Time: "<<setfill('0')<<setw(2)<<minutos<<":"<<setw(5)<<fixed<<setprecision(2)<<segs;
+			} else {
+				mensaje_tiempo<<"Tiempo: "<<setfill('0')<<setw(2)<<minutos<<":"<<setw(5)<<fixed<<setprecision(2)<<segs;
+			}
 			Text tiempo;
 			tiempo.setFont(m_fuente_opciones);
 			tiempo.setCharacterSize(36);
@@ -99,9 +118,13 @@ EscenaCargarNivel::EscenaCargarNivel(int partida) : m_partida(partida) {
 			informacion.setCharacterSize(28);
 			informacion.setFillColor(Color::White);
 			informacion.setOutlineThickness(1);
-			if (desbloqueado) {
+			if (desbloqueado and m_es_ingles) {
+				informacion.setString("New");
+			} else if (desbloqueado and !m_es_ingles) {
 				informacion.setString("Nuevo");
-			} else {
+			} else if (!desbloqueado and m_es_ingles) {
+				informacion.setString("Locked");
+			} else if (!desbloqueado and !m_es_ingles) {
 				informacion.setString("Bloqueado");
 			}
 			informacion.setPosition(centro_x - informacion.getLocalBounds().width / 2.f, y_base);
@@ -117,16 +140,16 @@ void EscenaCargarNivel::Actualizar(Juego &juego, float dt) {
 	if (cambio_de_escena) {
 		switch (m_indice_seleccionado) {
 		case 0:
-			juego.CambiarEscena(new EscenaNivel(m_partida, 1));
+			juego.CambiarEscena(new EscenaNivel(m_es_ingles, m_partida, 1));
 			return;
 		case 1:
-			juego.CambiarEscena(new EscenaNivel(m_partida, 2));
+			juego.CambiarEscena(new EscenaNivel(m_es_ingles, m_partida, 2));
 			return;
 		case 2:
-			juego.CambiarEscena(new EscenaNivel(m_partida, 3));
+			juego.CambiarEscena(new EscenaNivel(m_es_ingles, m_partida, 3));
 			return;
 		case 3:
-			juego.CambiarEscena(new EscenaMenuSecundario(m_partida));
+			juego.CambiarEscena(new EscenaMenuSecundario(m_es_ingles, m_partida));
 			return;
 		}
 	}

@@ -4,10 +4,15 @@
 using namespace sf;
 using namespace std;
 
-EscenaInicio::EscenaInicio() {
+EscenaInicio::EscenaInicio(bool es_ingles) : m_es_ingles(es_ingles) {
 	// Constructores
 	ConstructorFondoYPersonaje("Imagenes/Escenas/EscenaInicio ", 1);
-	vector<string> etiquetas = {"Comenzar"};
+	vector<string> etiquetas;
+	if (m_es_ingles) {
+		etiquetas.push_back("Start");
+	} else {
+		etiquetas.push_back("Comenzar");
+	}
 	ConstructorTextoTituloYOpciones(etiquetas);
 	// Fondo
 	m_sprite_fondo.setPosition(0,-125);
@@ -28,7 +33,7 @@ void EscenaInicio::Actualizar(Juego &juego, float dt) {
 	ActualizarFondoYPersonaje(dt);
 	bool cambio_de_escena = ActualizarSeleccionDeOpciones(true);
 	if (cambio_de_escena) {
-		juego.CambiarEscena(new EscenaMenuPrincipal);
+		juego.CambiarEscena(new EscenaMenuPrincipal(m_es_ingles));
 	}
 	ActualizarColoresOpciones();
 }

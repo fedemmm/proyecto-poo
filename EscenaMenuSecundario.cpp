@@ -5,10 +5,17 @@
 using namespace sf;
 using namespace std;
 
-EscenaMenuSecundario::EscenaMenuSecundario(int partida) : m_partida(partida) {
+EscenaMenuSecundario::EscenaMenuSecundario(bool es_ingles, int partida) : m_es_ingles(es_ingles), m_partida(partida) {
 	// Constructores
 	ConstructorFondoYPersonaje("Imagenes/Escenas/EscenaMenuSecundario ", 1);
-	vector<string> etiquetas = {"Cargar nivel", "Salir"};
+	vector<string> etiquetas;
+	if (m_es_ingles) {
+		etiquetas.push_back("Load level");
+		etiquetas.push_back("Exit");
+	} else {
+		etiquetas.push_back("Cargar nivel");
+		etiquetas.push_back("Salir");
+	}
 	ConstructorTextoTituloYOpciones(etiquetas);
 	// Fondo
 	m_sprite_fondo.setPosition(0,0);
@@ -38,10 +45,10 @@ void EscenaMenuSecundario::Actualizar(Juego &juego, float dt) {
 	if (cambio_de_escena) {
 		switch (m_indice_seleccionado) {
 		case 0:
-			juego.CambiarEscena(new EscenaCargarNivel(m_partida));
+			juego.CambiarEscena(new EscenaCargarNivel(m_es_ingles, m_partida));
 			return;
 		case 1:
-			juego.CambiarEscena(new EscenaMenuPrincipal);
+			juego.CambiarEscena(new EscenaMenuPrincipal(m_es_ingles));
 			return;
 		}
 	}

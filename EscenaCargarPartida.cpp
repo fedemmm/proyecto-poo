@@ -8,10 +8,21 @@
 using namespace sf;
 using namespace std;
 
-EscenaCargarPartida::EscenaCargarPartida() {
+EscenaCargarPartida::EscenaCargarPartida(bool es_ingles) : m_es_ingles(es_ingles) {
 	// Constructores
 	ConstructorFondoYPersonaje("Imagenes/Escenas/EscenaCargarPartida ", 5);
-	vector<string> etiquetas = {"Partida 1", "Partida 2", "Partida 3", "Volver"};
+	vector<string> etiquetas;
+	if (m_es_ingles) {
+		etiquetas.push_back("Game 1");
+		etiquetas.push_back("Game 2");
+		etiquetas.push_back("Game 3");
+		etiquetas.push_back("Back");
+	} else {
+		etiquetas.push_back("Partida 1");
+		etiquetas.push_back("Partida 2");
+		etiquetas.push_back("Partida 3");
+		etiquetas.push_back("Volver");
+	}
 	ConstructorTextoTituloYOpciones(etiquetas);
 	// Fondo
 	m_sprite_fondo.setPosition(-300,-125);
@@ -70,7 +81,11 @@ EscenaCargarPartida::EscenaCargarPartida() {
 		informacion.setFont(m_fuente_opciones);
 		informacion.setOutlineColor(Color::Black);
 		if (!nivel1_completado) {
-			informacion.setString("vacio");
+			if (m_es_ingles) {
+				informacion.setString("empty");
+			} else {
+				informacion.setString("vacio");
+			}
 			informacion.setCharacterSize(32);
 			informacion.setFillColor(Color::White);
 			informacion.setOutlineThickness(1.5);
@@ -98,16 +113,16 @@ void EscenaCargarPartida::Actualizar(Juego &juego, float dt) {
 	if (cambio_de_escena) {
 		switch (m_indice_seleccionado) {
 		case 0:
-			juego.CambiarEscena(new EscenaConfirmarPartida(1));
+			juego.CambiarEscena(new EscenaConfirmarPartida(m_es_ingles, 1));
 			return;
 		case 1:
-			juego.CambiarEscena(new EscenaConfirmarPartida(2));
+			juego.CambiarEscena(new EscenaConfirmarPartida(m_es_ingles, 2));
 			return;
 		case 2:
-			juego.CambiarEscena(new EscenaConfirmarPartida(3));
+			juego.CambiarEscena(new EscenaConfirmarPartida(m_es_ingles, 3));
 			return;
 		case 3:
-			juego.CambiarEscena(new EscenaMenuPrincipal());
+			juego.CambiarEscena(new EscenaMenuPrincipal(m_es_ingles));
 			return;
 		}
 	}

@@ -6,10 +6,19 @@
 using namespace sf;
 using namespace std;
 
-EscenaConfirmarPartida::EscenaConfirmarPartida(int partida) : m_partida(partida) {
+EscenaConfirmarPartida::EscenaConfirmarPartida(bool es_ingles, int partida) : m_es_ingles(es_ingles), m_partida(partida) {
 	// Constructor
 	ConstructorFondoYPersonaje("Imagenes/Escenas/EscenaCargarPartida ", 5);
-	vector<string> etiquetas = {"Confirmar partida", "Borrar partida", "Volver"};
+	vector<string> etiquetas;
+	if (m_es_ingles) {
+		etiquetas.push_back("Confirm game");
+		etiquetas.push_back("Delete game");
+		etiquetas.push_back("Back");
+	} else {
+		etiquetas.push_back("Confirmar partida");
+		etiquetas.push_back("Borrar partida");
+		etiquetas.push_back("Volver");
+	}
 	ConstructorTextoTituloYOpciones(etiquetas);
 	// Fondo
 	m_sprite_fondo.setPosition(-300,-125);
@@ -26,7 +35,11 @@ EscenaConfirmarPartida::EscenaConfirmarPartida(int partida) : m_partida(partida)
 	m_panel.setPosition(960-250, 610);
 	// Mensaje
 	stringstream mensaje;
-	mensaje<<"Partida "<<m_partida;
+	if (m_es_ingles) {
+		mensaje<<"Game "<<m_partida;
+	} else {
+		mensaje<<"Partida "<<m_partida;
+	}
 	m_mensaje.setFont(m_fuente_opciones);
 	m_mensaje.setString(mensaje.str());
 	m_mensaje.setCharacterSize(50);
@@ -49,13 +62,13 @@ void EscenaConfirmarPartida::Actualizar(Juego &juego, float dt) {
 	if (cambio_de_escena) {
 		switch (m_indice_seleccionado) {
 		case 0:
-			juego.CambiarEscena(new EscenaMenuSecundario(m_partida));
+			juego.CambiarEscena(new EscenaMenuSecundario(m_es_ingles, m_partida));
 			return;
 		case 1:
-			juego.CambiarEscena(new EscenaConfirmarBorrado(m_partida));
+			juego.CambiarEscena(new EscenaConfirmarBorrado(m_es_ingles, m_partida));
 			return;
 		case 2:
-			juego.CambiarEscena(new EscenaCargarPartida);
+			juego.CambiarEscena(new EscenaCargarPartida(m_es_ingles));
 			return;
 		}
 	}

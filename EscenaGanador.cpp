@@ -11,9 +11,18 @@
 using namespace sf;
 using namespace std;
 
-EscenaGanador::EscenaGanador(int partida, int nivel, int monedas, float tiempo) : m_partida(partida), m_nivel(nivel) {
+EscenaGanador::EscenaGanador(bool es_ingles, int partida, int nivel, int monedas, float tiempo) : m_es_ingles(es_ingles), m_partida(partida), m_nivel(nivel) {
 	// Constructores
-	vector<string> etiquetas = {"Volver a jugar", "Siguiente nivel", "Salir"};
+	vector<string> etiquetas;
+	if (m_es_ingles) {
+		etiquetas.push_back("Play again");
+		etiquetas.push_back("Next level");
+		etiquetas.push_back("Exit");
+	} else {
+		etiquetas.push_back("Volver a jugar");
+		etiquetas.push_back("Siguiente nivel");
+		etiquetas.push_back("Salir");
+	}
 	ConstructorTextoTituloYOpciones(etiquetas);
 	//Carga de fondo
 	m_textura_fondo_ganador.loadFromFile("Imagenes/Textura fondo escena ganador v2.png");
@@ -33,7 +42,11 @@ EscenaGanador::EscenaGanador(int partida, int nivel, int monedas, float tiempo) 
 	m_sprite_personaje_ganador.setScale(6,6);
 	// Mensaje
 	m_mensaje_ganador.setFont(m_fuente_opciones);
-	m_mensaje_ganador.setString("Nivel superado");
+	if (m_es_ingles) {
+		m_mensaje_ganador.setString("Level cleared");
+	} else {
+		m_mensaje_ganador.setString("Nivel superado");
+	}
 	m_mensaje_ganador.setCharacterSize(48);
 	m_mensaje_ganador.setFillColor(Color::White);
 	m_mensaje_ganador.setOutlineColor(Color::Black);
@@ -80,13 +93,21 @@ EscenaGanador::EscenaGanador(int partida, int nivel, int monedas, float tiempo) 
 			m_iconos_moneda[i].setOutlineColor(Color(100, 100, 100));
 		}
 	}
-	m_texto_monedas.setString("Monedas: " + to_string(monedas) + " / 3");
+	if (m_es_ingles) {
+		m_texto_monedas.setString("Coins: " + to_string(monedas) + " / 3");
+	} else {
+		m_texto_monedas.setString("Monedas: " + to_string(monedas) + " / 3");
+	}
 	CentrarEnPanel(m_texto_monedas, 430);
 	// Formato mm:ss.cc
 	int minutos = tiempo / 60;
 	float segs  = fmod(tiempo, 60.f);
 	stringstream mensaje_tiempo;
-	mensaje_tiempo<<"Tiempo: "<<setfill('0')<<setw(2)<<minutos<<":"<<setw(5)<<fixed<<setprecision(2)<<segs;
+	if (m_es_ingles) {
+		mensaje_tiempo<<"Time: "<<setfill('0')<<setw(2)<<minutos<<":"<<setw(5)<<fixed<<setprecision(2)<<segs;
+	} else {
+		mensaje_tiempo<<"Tiempo: "<<setfill('0')<<setw(2)<<minutos<<":"<<setw(5)<<fixed<<setprecision(2)<<segs;
+	}
 	m_texto_tiempo.setString(mensaje_tiempo.str());
 	CentrarEnPanel(m_texto_tiempo, 350);
 	for (size_t i = 0; i < m_opciones.size(); i++) {
@@ -149,13 +170,13 @@ void EscenaGanador::Actualizar(Juego &juego, float dt) {
 	if (cambio_de_escena) {
 		switch (m_indice_seleccionado) {
 		case 0:
-			juego.CambiarEscena(new EscenaNivel(m_partida, m_nivel));
+			juego.CambiarEscena(new EscenaNivel(m_es_ingles, m_partida, m_nivel));
 			return;
 		case 1:
-			juego.CambiarEscena(new EscenaNivel(m_partida, m_nivel + 1));
+			juego.CambiarEscena(new EscenaNivel(m_es_ingles, m_partida, m_nivel + 1));
 			return;
 		case 2:
-			juego.CambiarEscena(new EscenaCargarNivel(m_partida));
+			juego.CambiarEscena(new EscenaCargarNivel(m_es_ingles, m_partida));
 			return;
 		}
 	}

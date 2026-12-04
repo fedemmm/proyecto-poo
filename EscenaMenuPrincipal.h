@@ -6,12 +6,13 @@ using namespace std;
 
 class EscenaMenuPrincipal : public Escena {
 public:
-	EscenaMenuPrincipal();
+	EscenaMenuPrincipal(bool es_ingles);
 	void Actualizar(Juego &juego, float dt) override;
 	void Dibujar(RenderWindow &ventana) override;
 private:
 	void ActualizarColoresOpciones() override;
 	bool m_nueva_partida_habilitada;
+	bool m_es_ingles;
 };
 
 #endif

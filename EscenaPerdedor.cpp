@@ -5,9 +5,16 @@
 using namespace sf;
 using namespace std;
 
-EscenaPerdedor::EscenaPerdedor(int partida, int nivel) : m_partida(partida), m_nivel(nivel) {
+EscenaPerdedor::EscenaPerdedor(bool es_ingles, int partida, int nivel) : m_es_ingles(es_ingles), m_partida(partida), m_nivel(nivel) {
 	// Constructores
-	vector<string> etiquetas = {"Reintentar", "Salir"};
+	vector<string> etiquetas;
+	if (m_es_ingles) {
+		etiquetas.push_back("Retry");
+		etiquetas.push_back("Exit");
+	} else {
+		etiquetas.push_back("Reintentar");
+		etiquetas.push_back("Salir");
+	}
 	ConstructorTextoTituloYOpciones(etiquetas);
 	// Carga de fondo
 	m_textura_fondo_perdedor.loadFromFile("Imagenes/Textura fondo escena perdedor.png");
@@ -20,7 +27,11 @@ EscenaPerdedor::EscenaPerdedor(int partida, int nivel) : m_partida(partida), m_n
 	m_sprite_personaje_perdedor.setScale(-6,6);
 	// Titulo
 	m_mensaje_perdedor.setFont(m_fuente_opciones);
-	m_mensaje_perdedor.setString("Derrota");
+	if (m_es_ingles) {
+		m_mensaje_perdedor.setString("Defeat");
+	} else {
+		m_mensaje_perdedor.setString("Derrota");
+	}
 	m_mensaje_perdedor.setCharacterSize(48);
 	m_mensaje_perdedor.setFillColor(Color::White);
 	m_mensaje_perdedor.setOutlineColor(Color::Black);
@@ -48,10 +59,10 @@ void EscenaPerdedor::Actualizar(Juego &juego, float dt) {
 	if (cambio_de_escena) {
 		switch (m_indice_seleccionado) {
 		case 0:
-			juego.CambiarEscena(new EscenaNivel(m_partida, m_nivel));
+			juego.CambiarEscena(new EscenaNivel(m_es_ingles, m_partida, m_nivel));
 			return;
 		case 1:
-			juego.CambiarEscena(new EscenaCargarNivel(m_partida));
+			juego.CambiarEscena(new EscenaCargarNivel(m_es_ingles, m_partida));
 			return;
 		}
 	}
