@@ -5,6 +5,7 @@
 #include <SFML/Graphics/Texture.hpp>
 #include <SFML/Graphics/Sprite.hpp>
 #include <SFML/Window/Keyboard.hpp>
+#include <SFML/Audio.hpp>
 #include <vector>
 using namespace std;
 using namespace sf;
@@ -60,6 +61,12 @@ private:
 	bool m_entrando = false;
 	bool m_interact_anterior= false; // estado de la tecla en el frame pasado, para detectar el flanco
 	
+	SoundBuffer bufAtaque;
+	Sound sonidoAtaque;
+	SoundBuffer bufCorrer;
+	Sound sonidoCorrer;
+	bool corriendoAnterior = false;
+	
 public:
 	EntidadJugador(int vida, float x, float y, const CreaNiveles &crea_nivel);
 	int ObtenerVida();
@@ -83,6 +90,8 @@ public:
 	bool TerminoEntrarPuerta();
 	
 	FloatRect HitboxAtaque();
+	
+	void ActualizarSonidoCorrer(bool estaCorriendo);
 };
 
 #endif

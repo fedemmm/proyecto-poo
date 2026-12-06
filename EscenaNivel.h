@@ -8,6 +8,7 @@
 #include "CreaNiveles.h"
 #include "EntidadEnemigo.h"
 #include "EntidadFlecha.h"
+#include <SFML/Audio.hpp>
 using namespace sf;
 using namespace std;
 
@@ -49,6 +50,10 @@ private:
 		return crea_nivel;
 	}
 	bool m_ya_golpeo_muro = false;//para que no rompa el muro en un solo ataque
+	
+	//audio
+	SoundBuffer	 bufMoneda;
+	Sound sonidoMoneda;
 };
 
 #endif

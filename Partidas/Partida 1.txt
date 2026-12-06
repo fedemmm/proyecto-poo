@@ -1,3 +1,3 @@
-nivel=1 completado=1 monedas=1 tiempo=6.901743
+nivel=1 completado=1 monedas=1 tiempo=18.383778
 nivel=2 completado=0 monedas=0 tiempo=0
 nivel=3 completado=0 monedas=0 tiempo=0

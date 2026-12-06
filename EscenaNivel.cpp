@@ -21,6 +21,11 @@ EscenaNivel::EscenaNivel(bool es_ingles, int partida, int nivel):m_fondo("Imagen
 	m_textura_vida_vacia.loadFromFile("Imagenes/corazon_vacio.png");
 	m_textura_moneda_llena.loadFromFile("Imagenes/moneda.png");
 	m_textura_moneda_vacia.loadFromFile("Imagenes/moneda_vacia.png");
+	//carga de audio
+	bufMoneda.loadFromFile("Audio/Moneda.wav");
+	sonidoMoneda.setBuffer(bufMoneda);
+	
+	
 	for (int i=0; i<3; i++) {
 		Sprite sprite_vida;
 		sprite_vida.setTexture(m_textura_vida_llena);
@@ -52,7 +57,7 @@ void EscenaNivel::Actualizar(Juego &juego, float dt) {
 	EliminarFlechasInactivas();
 	
 	if(m_jugador.TerminoEntrarPuerta()){
-		juego.CambiarEscena(new EscenaGanador(m_es_ingles, m_partida, m_nivel, 1, m_tiempo_nivel));
+		juego.CambiarEscena(new EscenaGanador(m_es_ingles, m_partida, m_nivel, m_monedas, m_tiempo_nivel));
 	}
 	VerificarDanio();
 	if(!m_jugador.EstaVivo()){
@@ -171,6 +176,7 @@ void EscenaNivel::RecolectarMoneda(){
 			FloatRect celda(i*tamanio+20.f, j*tamanio+20.f, 20.f, 20.f);
 			if(celda.intersects(m_jugador.Rectangulo())){
 				m_monedas++;
+				sonidoMoneda.play();
 				m_crea_niveles.VaciarCelda(i, j);
 				return;
 			}

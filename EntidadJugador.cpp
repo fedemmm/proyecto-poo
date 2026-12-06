@@ -1,6 +1,6 @@
 #include "EntidadJugador.h"
 #include "ObjetoEscalera.h"
-#include "Pinche.h"
+#include "ObjetoTrampaPinche.h"
 #include <SFML/Graphics/Rect.hpp>
 
 
@@ -50,6 +50,13 @@ EntidadJugador::EntidadJugador(int vida,float x,float y, const CreaNiveles &crea
 	m_entrar.resize(2);
 	m_entrar[0].loadFromFile("Imagenes/Personaje/Caminar adentro/adentro_camina_1.png");
 	m_entrar[1].loadFromFile("Imagenes/Personaje/Caminar adentro/adentro_camina_2.png");
+	
+	//audio
+	bufAtaque.loadFromFile("Audio/Personaje/Ataque.wav");
+	sonidoAtaque.setBuffer(bufAtaque);
+	bufCorrer.loadFromFile("Audio/Personaje/Correr.wav");
+	sonidoCorrer.setBuffer(bufCorrer);
+	sonidoCorrer.setLoop(true);
 }
 int EntidadJugador::ObtenerVida(){
 	return m_vida;
@@ -138,9 +145,10 @@ void EntidadJugador::Actualizar(float dt) {
 	
 	if(!en_escalera) MoverEje(0.f, m_velocidad.y * dt);
 	
-	bool corriendo= direccion!=0 and EnSuelo() and !en_escalera;//si se mueve en el piso y no esta en escalera
+	bool corriendo= direccion!=0 and EnSuelo() and !en_escalera;//si se mueve en el piso y no esta en escaler
 	bool escalando= en_escalera and (Keyboard::isKeyPressed(Up) or Keyboard::isKeyPressed(Down));
 	
+	ActualizarSonidoCorrer(corriendo and !m_atacando and !aturdido and !escalando);
 	
 	if(!m_atacando and !aturdido){
 		if(en_escalera) ActualizarFrameEscalar(dt,escalando);
@@ -191,6 +199,7 @@ void EntidadJugador::IniciarAtaque(){
 	
 	if(m_atacando) return;
 	m_atacando=true;
+	sonidoAtaque.play();
 	
 	m_tiempo_ataque=0.f;
 	m_frame_ataque=0;
@@ -312,4 +321,13 @@ bool EntidadJugador::EntrarPuerta(float dt){
 }
 bool EntidadJugador::TerminoEntrarPuerta(){
 	return m_entro_puerta;
+}
+
+void EntidadJugador::ActualizarSonidoCorrer(bool estaCorriendo){
+	if (estaCorriendo and !corriendoAnterior) {
+		sonidoCorrer.play();
+	} else if (!estaCorriendo and corriendoAnterior) {
+		sonidoCorrer.stop();
+	}
+	corriendoAnterior = estaCorriendo;
 }
