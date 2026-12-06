@@ -10,7 +10,7 @@
 using namespace sf;
 using namespace std;
 
-EscenaNivel::EscenaNivel(bool es_ingles, int partida, int nivel):m_fondo("Imagenes/fondo_piedra_gris_1920.png"),m_jugador(3,200.f,120.f, CargarYDevolver(m_crea_niveles, nivel)),m_es_ingles(es_ingles),m_partida(partida),m_nivel(nivel) {
+EscenaNivel::EscenaNivel(bool es_ingles, int partida, int nivel): m_fondo("Imagenes/fondo_piedra_gris_1920.png"),m_jugador(3,200.f,120.f, CargarYDevolver(m_crea_niveles, nivel)),m_es_ingles(es_ingles),m_partida(partida),m_nivel(nivel) {
 	float p=60.f;//tamaño de cada celda, para ubicar enemigos por celda y no por pixeles
 	
 	m_enemigos.push_back(make_unique<EntidadEnemigo>(4*p,8*p, m_crea_niveles));//make_unique hace que sea puntero de tipo unique ptr
@@ -43,6 +43,12 @@ EscenaNivel::EscenaNivel(bool es_ingles, int partida, int nivel):m_fondo("Imagen
 }
 
 void EscenaNivel::Actualizar(Juego &juego, float dt) {
+	// Musica
+	if (!m_musica_iniciada) {
+		juego.ObtenerMusica().Reproducir("Audio/Escenas/EscenaNivel.ogg", 100);
+		m_musica_iniciada = true;
+	}
+	
 	m_crea_niveles.Actualizar();
 	m_jugador.Actualizar(dt);
 	m_tiempo_nivel+=dt;

@@ -40,3 +40,7 @@ void Juego::Jugar() {
 void Juego::CambiarEscena(Escena *nueva_escena) {
 	m_proximo = nueva_escena;
 }
+
+Musica& Juego::ObtenerMusica() {
+	return m_musica;
+}

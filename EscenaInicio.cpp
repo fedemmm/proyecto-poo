@@ -30,6 +30,12 @@ EscenaInicio::EscenaInicio(bool es_ingles) : m_es_ingles(es_ingles) {
 }
 
 void EscenaInicio::Actualizar(Juego &juego, float dt) {
+	// Musica
+	if (!m_musica_iniciada) {
+		juego.ObtenerMusica().Reproducir("Audio/Escenas/EscenaGenerica.ogg", 100);
+		m_musica_iniciada = true;
+	}
+	
 	ActualizarFondoYPersonaje(dt);
 	bool cambio_de_escena = ActualizarSeleccionDeOpciones(true);
 	if (cambio_de_escena) {

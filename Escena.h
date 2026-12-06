@@ -7,6 +7,7 @@
 #include <SFML/Graphics/Text.hpp>
 #include <SFML/Window/Keyboard.hpp>
 #include "Juego.h"
+#include "Musica.h"
 using namespace sf;
 using namespace std;
 
@@ -60,6 +61,8 @@ protected:
 	bool m_izquierda_presionada;
 	bool m_derecha_presionada;
 	bool m_apretar_presionada;
+	// Musica
+	bool m_musica_iniciada = false;
 };
 
 #endif
