@@ -11,6 +11,7 @@ public:
 	void Dibujar(RenderWindow &ventana) override;
 private:
 	void ActualizarColoresOpciones() override;
+	bool EsSeleccionable(int posible_indice) override;
 	bool m_nueva_partida_habilitada;
 	bool m_es_ingles;
 };

@@ -44,10 +44,8 @@ EscenaNivel::EscenaNivel(bool es_ingles, int partida, int nivel): m_fondo("Image
 
 void EscenaNivel::Actualizar(Juego &juego, float dt) {
 	// Musica
-	if (!m_musica_iniciada) {
-		juego.ObtenerMusica().Reproducir("Audio/Escenas/EscenaNivel.ogg", 100);
-		m_musica_iniciada = true;
-	}
+	ActualizarMusica(juego, "Audio/Escenas/EscenaNivel.ogg");
+	
 	
 	m_crea_niveles.Actualizar();
 	m_jugador.Actualizar(dt);

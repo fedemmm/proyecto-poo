@@ -135,6 +135,9 @@ EscenaCargarNivel::EscenaCargarNivel(bool es_ingles, int partida) : m_es_ingles(
 }
 
 void EscenaCargarNivel::Actualizar(Juego &juego, float dt) {
+	// Musica
+	ActualizarMusica(juego, "Audio/Escenas/EscenaGenerica.ogg");
+	
 	ActualizarFondoYPersonaje(dt);
 	bool cambio_de_escena = ActualizarSeleccionDeOpciones(false);
 	if (cambio_de_escena) {

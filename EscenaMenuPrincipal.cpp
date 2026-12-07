@@ -64,6 +64,9 @@ EscenaMenuPrincipal::EscenaMenuPrincipal(bool es_ingles) : m_es_ingles(es_ingles
 }
 
 void EscenaMenuPrincipal::Actualizar(Juego &juego, float dt) {
+	// Musica
+	ActualizarMusica(juego, "Audio/Escenas/EscenaGenerica.ogg");
+	
 	ActualizarFondoYPersonaje(dt);
 	bool cambio_de_escena = ActualizarSeleccionDeOpciones(true);
 	if (cambio_de_escena) {
@@ -116,4 +119,11 @@ void EscenaMenuPrincipal::ActualizarColoresOpciones() {
 			m_opciones[i].setFillColor(Color::White);
 		}
 	}
+}
+
+bool EscenaMenuPrincipal::EsSeleccionable(int posible_indice) {
+	if (!m_nueva_partida_habilitada and posible_indice == 0) {
+		return false;
+	}
+	return true;
 }

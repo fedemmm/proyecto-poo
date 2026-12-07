@@ -151,6 +151,16 @@ void Escena::ConstructorPanel() {
 	m_panel.setOutlineThickness(5);
 }
 
+void Escena::ActualizarMusica(Juego &juego, string ruta) {
+	if (juego.ObtenerMusica().ObtenerPistaActual() == ruta) {
+		m_musica_iniciada = true;
+	}
+	if (!m_musica_iniciada) {
+		juego.ObtenerMusica().Reproducir(ruta, 100);
+		m_musica_iniciada = true;
+	}
+}
+
 bool Escena::EsSeleccionable(int posible_indice) {return true;}
 
 void Escena::ActualizarColoresOpciones() {

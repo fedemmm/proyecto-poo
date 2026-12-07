@@ -155,6 +155,9 @@ EscenaGanador::EscenaGanador(bool es_ingles, int partida, int nivel, int monedas
 }
 
 void EscenaGanador::Actualizar(Juego &juego, float dt) {
+	// Musica
+	ActualizarMusica(juego, "Audio/Escenas/EscenaGenerica.ogg");
+	
 	// Fondo: avanza y se envuelve con fmod
 	float ancho_textura = m_textura_fondo_ganador.getSize().x;
 	m_desplazamiento = fmod(m_desplazamiento + m_velocidad_fondo * dt, ancho_textura);

@@ -57,6 +57,9 @@ EscenaConfirmarPartida::EscenaConfirmarPartida(bool es_ingles, int partida) : m_
 }
 
 void EscenaConfirmarPartida::Actualizar(Juego &juego, float dt) {
+	// Musica
+	ActualizarMusica(juego, "Audio/Escenas/EscenaGenerica.ogg");
+	
 	ActualizarFondoYPersonaje(dt);
 	bool cambio_de_escena = ActualizarSeleccionDeOpciones(true);
 	if (cambio_de_escena) {

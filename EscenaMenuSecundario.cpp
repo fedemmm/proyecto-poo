@@ -40,6 +40,9 @@ EscenaMenuSecundario::EscenaMenuSecundario(bool es_ingles, int partida) : m_es_i
 }
 
 void EscenaMenuSecundario::Actualizar(Juego &juego, float dt) {
+	// Musica
+	ActualizarMusica(juego, "Audio/Escenas/EscenaGenerica.ogg");
+	
 	ActualizarFondoYPersonaje(dt);
 	bool cambio_de_escena = ActualizarSeleccionDeOpciones(true);
 	if (cambio_de_escena) {

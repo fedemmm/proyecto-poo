@@ -26,6 +26,7 @@ protected:
 	void DibujarTextoTituloYOpciones(RenderWindow &ventana);
 	bool ActualizarSeleccionDeOpciones(bool vertical);
 	void ConstructorPanel();
+	void ActualizarMusica(Juego &juego, string ruta);
 	virtual bool EsSeleccionable(int posible_indice);
 	virtual void ActualizarColoresOpciones();
 	
