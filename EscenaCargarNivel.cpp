@@ -8,7 +8,7 @@
 using namespace sf;
 using namespace std;
 
-EscenaCargarNivel::EscenaCargarNivel(bool es_ingles, int partida) : m_es_ingles(es_ingles), m_partida(partida) {
+EscenaCargarNivel::EscenaCargarNivel(int partida) : m_partida(partida) {
 	// Constructores
 	ConstructorFondoYPersonaje("Imagenes/Escenas/EscenaCargarNivel ", 6);
 	vector<string> etiquetas;
@@ -92,7 +92,6 @@ EscenaCargarNivel::EscenaCargarNivel(bool es_ingles, int partida) : m_es_ingles(
 			}			
 			monedas.setPosition(centro_x - monedas.getLocalBounds().width / 2.f, y_base);
 			m_informacion.push_back(monedas);
-			
 			int minutos = (int)(m_datos[i].tiempo / 60.f);
 			float segs = fmod(m_datos[i].tiempo, 60.f);
 			stringstream mensaje_tiempo;
@@ -143,16 +142,16 @@ void EscenaCargarNivel::Actualizar(Juego &juego, float dt) {
 	if (cambio_de_escena) {
 		switch (m_indice_seleccionado) {
 		case 0:
-			juego.CambiarEscena(new EscenaNivel(m_es_ingles, m_partida, 1));
+			juego.CambiarEscena(new EscenaNivel(m_partida, 1));
 			return;
 		case 1:
-			juego.CambiarEscena(new EscenaNivel(m_es_ingles, m_partida, 2));
+			juego.CambiarEscena(new EscenaNivel(m_partida, 2));
 			return;
 		case 2:
-			juego.CambiarEscena(new EscenaNivel(m_es_ingles, m_partida, 3));
+			juego.CambiarEscena(new EscenaNivel(m_partida, 3));
 			return;
 		case 3:
-			juego.CambiarEscena(new EscenaMenuSecundario(m_es_ingles, m_partida));
+			juego.CambiarEscena(new EscenaMenuSecundario(m_partida));
 			return;
 		}
 	}

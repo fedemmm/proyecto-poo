@@ -68,7 +68,7 @@ private:
 	bool corriendoAnterior = false;
 	
 public:
-	EntidadJugador(int vida, float x, float y, const CreaNiveles &crea_nivel);
+	EntidadJugador(int vida, float x, float y, const CreaNiveles &crea_nivel, float volumen_juego);
 	int ObtenerVida();
 	void SumarVida(int vida);
 	void Actualizar(float dt) override;//aca adentro va la logica de morir, quieto, etc

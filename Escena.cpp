@@ -1,9 +1,27 @@
 #include "Escena.h"
 #include <sstream>
+#include <fstream>
 using namespace sf;
 using namespace std;
 
 Escena::Escena() {
+	// Idioma
+	ifstream lectura("Opciones/Opciones.txt");
+	if (!lectura.is_open()) {
+		throw runtime_error("No se pudo abrir el archivo Opciones.txt");
+	}
+	string linea;
+	getline(lectura, linea);
+	size_t pos_idioma = linea.find("idioma_ingles=");
+	m_es_ingles = stoi(linea.substr(pos_idioma + 14));
+	// Musica
+	getline(lectura, linea);
+	size_t pos_vol_musica = linea.find("volumen_musica=");
+	m_volumen_musica = stof(linea.substr(pos_vol_musica + 15));
+	getline(lectura, linea);
+	size_t pos_vol_juego = linea.find("volumen_juego=");
+	m_volumen_juego = stof(linea.substr(pos_vol_juego + 14));
+	lectura.close();
 	// Para evitar pasar rapido de escenas al tocar Enter
 	m_subir_presionada = Keyboard::isKeyPressed(m_subir);
 	m_bajar_presionada = Keyboard::isKeyPressed(m_bajar);
@@ -152,11 +170,14 @@ void Escena::ConstructorPanel() {
 }
 
 void Escena::ActualizarMusica(Juego &juego, string ruta) {
-	if (juego.ObtenerMusica().ObtenerPistaActual() == ruta) {
+	if (juego.ObtenerMusica().ObtenerPistaActual() == ruta and juego.ObtenerMusica().ObtenerVolumen() == m_volumen_musica) {
+		m_musica_iniciada = true;
+	} else if (juego.ObtenerMusica().ObtenerPistaActual() == ruta and juego.ObtenerMusica().ObtenerVolumen() != m_volumen_musica) {
+		juego.ObtenerMusica().CambiarVolumen(m_volumen_musica);
 		m_musica_iniciada = true;
 	}
 	if (!m_musica_iniciada) {
-		juego.ObtenerMusica().Reproducir(ruta, 100);
+		juego.ObtenerMusica().Reproducir(ruta, m_volumen_musica);
 		m_musica_iniciada = true;
 	}
 }

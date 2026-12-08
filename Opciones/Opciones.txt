@@ -1,0 +1,3 @@
+idioma_ingles=0
+volumen_musica=100
+volumen_juego=100

@@ -5,7 +5,7 @@
 using namespace sf;
 using namespace std;
 
-EscenaMenuSecundario::EscenaMenuSecundario(bool es_ingles, int partida) : m_es_ingles(es_ingles), m_partida(partida) {
+EscenaMenuSecundario::EscenaMenuSecundario(int partida) : m_partida(partida) {
 	// Constructores
 	ConstructorFondoYPersonaje("Imagenes/Escenas/EscenaMenuSecundario ", 1);
 	vector<string> etiquetas;
@@ -48,10 +48,10 @@ void EscenaMenuSecundario::Actualizar(Juego &juego, float dt) {
 	if (cambio_de_escena) {
 		switch (m_indice_seleccionado) {
 		case 0:
-			juego.CambiarEscena(new EscenaCargarNivel(m_es_ingles, m_partida));
+			juego.CambiarEscena(new EscenaCargarNivel(m_partida));
 			return;
 		case 1:
-			juego.CambiarEscena(new EscenaMenuPrincipal(m_es_ingles));
+			juego.CambiarEscena(new EscenaMenuPrincipal);
 			return;
 		}
 	}

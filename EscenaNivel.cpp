@@ -10,7 +10,7 @@
 using namespace sf;
 using namespace std;
 
-EscenaNivel::EscenaNivel(bool es_ingles, int partida, int nivel): m_fondo("Imagenes/fondo_piedra_gris_1920.png"),m_jugador(3,200.f,120.f, CargarYDevolver(m_crea_niveles, nivel)),m_es_ingles(es_ingles),m_partida(partida),m_nivel(nivel) {
+EscenaNivel::EscenaNivel(int partida, int nivel): m_fondo("Imagenes/fondo_piedra_gris_1920.png"),m_jugador(3,200.f,120.f, CargarYDevolver(m_crea_niveles, nivel), m_volumen_juego),m_partida(partida),m_nivel(nivel) {
 	float p=60.f;//tamaño de cada celda, para ubicar enemigos por celda y no por pixeles
 	
 	m_enemigos.push_back(make_unique<EntidadEnemigo>(4*p,8*p, m_crea_niveles));//make_unique hace que sea puntero de tipo unique ptr
@@ -61,11 +61,11 @@ void EscenaNivel::Actualizar(Juego &juego, float dt) {
 	EliminarFlechasInactivas();
 	
 	if(m_jugador.TerminoEntrarPuerta()){
-		juego.CambiarEscena(new EscenaGanador(m_es_ingles, m_partida, m_nivel, m_monedas, m_tiempo_nivel));
+		juego.CambiarEscena(new EscenaGanador(m_partida, m_nivel, m_monedas, m_tiempo_nivel));
 	}
 	VerificarDanio();
 	if(!m_jugador.EstaVivo()){
-		juego.CambiarEscena(new EscenaPerdedor(m_es_ingles, m_partida, m_nivel));
+		juego.CambiarEscena(new EscenaPerdedor(m_partida, m_nivel));
 	}
 	
 	//Actualizacion de datos de vida y monedas

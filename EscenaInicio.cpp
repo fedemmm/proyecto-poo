@@ -4,7 +4,7 @@
 using namespace sf;
 using namespace std;
 
-EscenaInicio::EscenaInicio(bool es_ingles) : m_es_ingles(es_ingles) {
+EscenaInicio::EscenaInicio() {
 	// Constructores
 	ConstructorFondoYPersonaje("Imagenes/Escenas/EscenaInicio ", 1);
 	vector<string> etiquetas;
@@ -36,7 +36,7 @@ void EscenaInicio::Actualizar(Juego &juego, float dt) {
 	ActualizarFondoYPersonaje(dt);
 	bool cambio_de_escena = ActualizarSeleccionDeOpciones(true);
 	if (cambio_de_escena) {
-		juego.CambiarEscena(new EscenaMenuPrincipal(m_es_ingles));
+		juego.CambiarEscena(new EscenaMenuPrincipal);
 	}
 	ActualizarColoresOpciones();
 }

@@ -64,6 +64,10 @@ protected:
 	bool m_apretar_presionada;
 	// Musica
 	bool m_musica_iniciada = false;
+	float m_volumen_musica;
+	float m_volumen_juego;
+	// Idioma
+	bool m_es_ingles;
 };
 
 #endif

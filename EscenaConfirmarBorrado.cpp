@@ -5,7 +5,7 @@
 using namespace sf;
 using namespace std;
 
-EscenaConfirmarBorrado::EscenaConfirmarBorrado(bool es_ingles, int partida) : m_es_ingles(es_ingles), m_partida(partida) {
+EscenaConfirmarBorrado::EscenaConfirmarBorrado(int partida) : m_partida(partida) {
 	// Constructores
 	ConstructorFondoYPersonaje("Imagenes/Escenas/EscenaCargarPartida ", 5);
 	vector<string> etiquetas;
@@ -89,7 +89,7 @@ void EscenaConfirmarBorrado::Actualizar(Juego &juego, float dt) {
 			}
 			escritura.close();
 		}
-		juego.CambiarEscena(new EscenaCargarPartida(m_es_ingles));
+		juego.CambiarEscena(new EscenaCargarPartida);
 	}
 	ActualizarColoresOpciones();
 }

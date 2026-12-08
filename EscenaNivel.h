@@ -14,7 +14,7 @@ using namespace std;
 
 class EscenaNivel : public Escena {
 public:
-	EscenaNivel(bool es_ingles, int partida, int nivel);
+	EscenaNivel(int partida, int nivel);
 	virtual void Actualizar(Juego &juego, float dt) override;
 	virtual void Dibujar(RenderWindow &ventana) override;
 	void VerificarDanio();
@@ -23,7 +23,6 @@ public:
 	void EliminarFlechasInactivas();
 	void RecolectarMoneda();
 private:
-	bool m_es_ingles;
 	int m_partida;
 	int m_nivel;
 	

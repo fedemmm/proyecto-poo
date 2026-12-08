@@ -8,7 +8,7 @@
 using namespace sf;
 using namespace std;
 
-EscenaMenuPrincipal::EscenaMenuPrincipal(bool es_ingles) : m_es_ingles(es_ingles) {
+EscenaMenuPrincipal::EscenaMenuPrincipal() {
 	// Constructor
 	ConstructorFondoYPersonaje("Imagenes/Escenas/EscenaMenuPrincipal ", 1);
 	vector<string> etiquetas;
@@ -84,19 +84,19 @@ void EscenaMenuPrincipal::Actualizar(Juego &juego, float dt) {
 				size_t pos_completado = linea.find("completado=");
 				lectura.close();
 				if (linea[pos_completado + 11] - '0' == 0) {
-					juego.CambiarEscena(new EscenaNivel(m_es_ingles, i, 1));
+					juego.CambiarEscena(new EscenaNivel(i, 1));
 					break;
 				}
 			}
 			return;
 		case 1:
-			juego.CambiarEscena(new EscenaCargarPartida(m_es_ingles));
+			juego.CambiarEscena(new EscenaCargarPartida);
 			return;
 		case 2:
-			juego.CambiarEscena(new EscenaOpciones(m_es_ingles));
+			juego.CambiarEscena(new EscenaOpciones);
 			return;
 		case 3:
-			juego.CambiarEscena(new EscenaInicio(m_es_ingles));
+			juego.CambiarEscena(new EscenaInicio);
 			return;
 		}
 	}

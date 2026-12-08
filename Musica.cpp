@@ -10,6 +10,14 @@ void Musica::Reproducir(string ruta, float volumen) {
 	m_pista_actual = ruta;
 }
 
-string Musica::ObtenerPistaActual () {
+string Musica::ObtenerPistaActual() {
 	return m_pista_actual;
+}
+
+void Musica::CambiarVolumen(float volumen) {
+	m_cancion.setVolume(volumen);
+}
+
+float Musica::ObtenerVolumen() {
+	return m_cancion.getVolume();
 }

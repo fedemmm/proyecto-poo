@@ -6,11 +6,10 @@ using namespace std;
 
 class EscenaPerdedor : public Escena {
 public:
-	EscenaPerdedor(bool es_ingles, int partida, int nivel);
+	EscenaPerdedor(int partida, int nivel);
 	void Actualizar(Juego &juego, float dt) override;
 	void Dibujar(RenderWindow &ventana) override;
 private:
-	bool m_es_ingles;
 	int m_partida;
 	int m_nivel;
 	

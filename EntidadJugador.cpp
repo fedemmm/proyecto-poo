@@ -10,7 +10,7 @@ using namespace sf;
 //todos los metodos actualizar frame usan setTexture(textura,true), el bool true indica que debe utilizar una textura de diferente
 //tamaño en pixeles, sirve para las animaciones, lo indico claude por un bug que recortaba los pngs de las animaciones
 
-EntidadJugador::EntidadJugador(int vida,float x,float y, const CreaNiveles &crea_nivel):Entidad(x,y,Hitbox(40.f, 55.f, Vector2f(-8.f, -2.f)), crea_nivel){
+EntidadJugador::EntidadJugador(int vida,float x,float y, const CreaNiveles &crea_nivel, float volumen_juego):Entidad(x,y,Hitbox(40.f, 55.f, Vector2f(-8.f, -2.f)), crea_nivel){
 	m_vida=vida;
 	
 	m_quieto.resize(4);
@@ -54,8 +54,11 @@ EntidadJugador::EntidadJugador(int vida,float x,float y, const CreaNiveles &crea
 	//audio
 	bufAtaque.loadFromFile("Audio/Personaje/Ataque.wav");
 	sonidoAtaque.setBuffer(bufAtaque);
+	sonidoAtaque.setVolume(volumen_juego);
+
 	bufCorrer.loadFromFile("Audio/Personaje/Correr.wav");
 	sonidoCorrer.setBuffer(bufCorrer);
+	sonidoCorrer.setVolume(volumen_juego);
 	sonidoCorrer.setLoop(true);
 }
 int EntidadJugador::ObtenerVida(){
@@ -167,7 +170,6 @@ void EntidadJugador::Actualizar(float dt) {
 	}else m_inmovil=false;
 	ActualizarFrameQuieto(dt,m_inmovil);
 }
-
 
 void EntidadJugador::RecibirDanio(){
 	if (m_tiempo_invulnerable > 0.f) return;

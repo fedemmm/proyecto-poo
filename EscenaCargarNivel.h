@@ -6,13 +6,12 @@ using namespace std;
 
 class EscenaCargarNivel : public Escena {
 public:
-	EscenaCargarNivel(bool es_ingles, int partida);
+	EscenaCargarNivel(int partida);
 	void Actualizar(Juego &juego, float dt) override;
 	void Dibujar(RenderWindow &ventana) override;
 private:
 	bool EsSeleccionable(int posible_indice) override;
 	void ActualizarColoresOpciones() override;
-	bool m_es_ingles;
 	int m_partida;
 	// Datos de la partida
 	struct Datos {

@@ -6,7 +6,7 @@
 using namespace sf;
 using namespace std;
 
-EscenaConfirmarPartida::EscenaConfirmarPartida(bool es_ingles, int partida) : m_es_ingles(es_ingles), m_partida(partida) {
+EscenaConfirmarPartida::EscenaConfirmarPartida(int partida) : m_partida(partida) {
 	// Constructor
 	ConstructorFondoYPersonaje("Imagenes/Escenas/EscenaCargarPartida ", 5);
 	vector<string> etiquetas;
@@ -65,13 +65,13 @@ void EscenaConfirmarPartida::Actualizar(Juego &juego, float dt) {
 	if (cambio_de_escena) {
 		switch (m_indice_seleccionado) {
 		case 0:
-			juego.CambiarEscena(new EscenaMenuSecundario(m_es_ingles, m_partida));
+			juego.CambiarEscena(new EscenaMenuSecundario(m_partida));
 			return;
 		case 1:
-			juego.CambiarEscena(new EscenaConfirmarBorrado(m_es_ingles, m_partida));
+			juego.CambiarEscena(new EscenaConfirmarBorrado(m_partida));
 			return;
 		case 2:
-			juego.CambiarEscena(new EscenaCargarPartida(m_es_ingles));
+			juego.CambiarEscena(new EscenaCargarPartida);
 			return;
 		}
 	}

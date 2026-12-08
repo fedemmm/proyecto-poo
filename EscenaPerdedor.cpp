@@ -5,7 +5,7 @@
 using namespace sf;
 using namespace std;
 
-EscenaPerdedor::EscenaPerdedor(bool es_ingles, int partida, int nivel) : m_es_ingles(es_ingles), m_partida(partida), m_nivel(nivel) {
+EscenaPerdedor::EscenaPerdedor(int partida, int nivel) : m_partida(partida), m_nivel(nivel) {
 	// Constructores
 	vector<string> etiquetas;
 	if (m_es_ingles) {
@@ -59,10 +59,10 @@ void EscenaPerdedor::Actualizar(Juego &juego, float dt) {
 	if (cambio_de_escena) {
 		switch (m_indice_seleccionado) {
 		case 0:
-			juego.CambiarEscena(new EscenaNivel(m_es_ingles, m_partida, m_nivel));
+			juego.CambiarEscena(new EscenaNivel(m_partida, m_nivel));
 			return;
 		case 1:
-			juego.CambiarEscena(new EscenaCargarNivel(m_es_ingles, m_partida));
+			juego.CambiarEscena(new EscenaCargarNivel(m_partida));
 			return;
 		}
 	}

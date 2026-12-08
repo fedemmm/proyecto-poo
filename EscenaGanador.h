@@ -7,11 +7,10 @@ using namespace std;
 
 class EscenaGanador : public Escena {
 public:
-	EscenaGanador(bool es_ingles, int partida, int nivel, int monedas, float tiempo);
+	EscenaGanador(int partida, int nivel, int monedas, float tiempo);
 	void Actualizar(Juego &juego, float dt) override;
 	void Dibujar(RenderWindow &ventana) override;
 private:
-	bool m_es_ingles;
 	int m_partida;
 	int m_nivel;
 	void CentrarEnPanel(Text &texto, float y);
