@@ -24,6 +24,7 @@ EscenaNivel::EscenaNivel(int partida, int nivel): m_fondo("Imagenes/fondo_piedra
 	//carga de audio
 	bufMoneda.loadFromFile("Audio/Moneda.wav");
 	sonidoMoneda.setBuffer(bufMoneda);
+	sonidoMoneda.setVolume(m_volumen_juego);
 	
 	
 	for (int i=0; i<3; i++) {
