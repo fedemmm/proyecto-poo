@@ -23,6 +23,9 @@ private:
 	// Panel derecho
 	RectangleShape m_panel;
 	Text m_mensaje_perdedor;
+	// Sonido
+	SoundBuffer m_buf_derrota;
+	Sound m_sonido_derrota;
 };
 
 #endif

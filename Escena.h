@@ -6,6 +6,8 @@
 #include <SFML/Graphics/Font.hpp>
 #include <SFML/Graphics/Text.hpp>
 #include <SFML/Window/Keyboard.hpp>
+#include <SFML/Audio/SoundBuffer.hpp>
+#include <SFML/Audio/Sound.hpp>
 #include "Juego.h"
 #include "Musica.h"
 using namespace sf;
@@ -26,7 +28,7 @@ protected:
 	void DibujarTextoTituloYOpciones(RenderWindow &ventana);
 	bool ActualizarSeleccionDeOpciones(bool vertical);
 	void ConstructorPanel();
-	void ActualizarMusica(Juego &juego, string ruta);
+	void ActualizarMusica(Juego &juego, string ruta, float amplificador=1);
 	virtual bool EsSeleccionable(int posible_indice);
 	virtual void ActualizarColoresOpciones();
 	

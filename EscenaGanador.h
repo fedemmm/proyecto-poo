@@ -31,5 +31,8 @@ private:
 	Text m_texto_monedas;
 	Text m_texto_tiempo;
 	vector<CircleShape> m_iconos_moneda;
+	// Sonido
+	SoundBuffer m_buf_victoria;
+	Sound m_sonido_victoria;
 };
 #endif

@@ -7,9 +7,11 @@
 #include "Juego.h"
 #include <SFML/Graphics/Rect.hpp>
 #include "matrix"
+#include <sstream>
+#include <cmath>
+#include <iomanip>
 using namespace sf;
 using namespace std;
-
 EscenaNivel::EscenaNivel(int partida, int nivel): m_fondo("Imagenes/fondo_piedra_gris_1920.png"),m_jugador(3,200.f,120.f, CargarYDevolver(m_crea_niveles, nivel), m_volumen_juego),m_partida(partida),m_nivel(nivel) {
 	float p=60.f;//tamaño de cada celda, para ubicar enemigos por celda y no por pixeles
 	
@@ -21,6 +23,13 @@ EscenaNivel::EscenaNivel(int partida, int nivel): m_fondo("Imagenes/fondo_piedra
 	m_textura_vida_vacia.loadFromFile("Imagenes/corazon_vacio.png");
 	m_textura_moneda_llena.loadFromFile("Imagenes/moneda.png");
 	m_textura_moneda_vacia.loadFromFile("Imagenes/moneda_vacia.png");
+	// Dato del tiempo
+	m_texto_tiempo.setFont(m_fuente_opciones);
+	m_texto_tiempo.setCharacterSize(40);
+	m_texto_tiempo.setFillColor(Color::White);
+	m_texto_tiempo.setOutlineColor(Color::Black);
+	m_texto_tiempo.setOutlineThickness(2);
+	m_texto_tiempo.setPosition(885,70);
 	//carga de audio
 	bufMoneda.loadFromFile("Audio/Moneda.wav");
 	sonidoMoneda.setBuffer(bufMoneda);
@@ -50,7 +59,14 @@ void EscenaNivel::Actualizar(Juego &juego, float dt) {
 	
 	m_crea_niveles.Actualizar();
 	m_jugador.Actualizar(dt);
+	// Actualizar tiempo
 	m_tiempo_nivel+=dt;
+	int minutos = m_tiempo_nivel / 60;
+	int segs  = trunc(fmod(m_tiempo_nivel, 60.f));
+	stringstream mensaje_tiempo;
+	mensaje_tiempo<<setfill('0')<<setw(2)<<minutos<<":"<<setw(2)<<fixed<<setprecision(2)<<segs;
+	m_texto_tiempo.setString(mensaje_tiempo.str());
+	
 	for (unique_ptr<EntidadEnemigo> &e : m_enemigos) e->Actualizar(dt);
 	for (unique_ptr<EntidadFlecha> &f : m_flechas) f->Actualizar(dt);
 	
@@ -85,7 +101,8 @@ void EscenaNivel::Dibujar(RenderWindow &ventana) {
 	
 	for (unique_ptr<EntidadEnemigo> &e : m_enemigos) e->Dibujar(ventana);
 	for (unique_ptr<EntidadFlecha> &f : m_flechas) f->Dibujar(ventana);
-	
+	//Dibujar dato de tiempo
+	ventana.draw(m_texto_tiempo);
 	//Dibujar de los datos de vida y monedas
 	for (int i=0; i<m_sprites_vidas.size(); i++) {
 		ventana.draw(m_sprites_vidas[i]);

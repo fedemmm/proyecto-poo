@@ -4,7 +4,7 @@
 using namespace sf;
 using namespace std;
 
-Juego::Juego(Escena *escena):m_ventana(VideoMode(1920,1080),"Ejemplo de SFML"),m_escena(escena) {
+Juego::Juego(Escena *escena):m_ventana(VideoMode(1920,1080),"Spedungeons"),m_escena(escena) {
 	m_ventana.setFramerateLimit(60);
 }
 

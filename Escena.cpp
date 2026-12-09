@@ -5,6 +5,9 @@ using namespace sf;
 using namespace std;
 
 Escena::Escena() {
+	// Fuentes
+	m_fuente_titulo.loadFromFile("Pixelmax-Regular.otf");
+	m_fuente_opciones.loadFromFile("Fuente retro.ttf");
 	// Idioma
 	ifstream lectura("Opciones/Opciones.txt");
 	if (!lectura.is_open()) {
@@ -169,15 +172,15 @@ void Escena::ConstructorPanel() {
 	m_panel.setOutlineThickness(5);
 }
 
-void Escena::ActualizarMusica(Juego &juego, string ruta) {
+void Escena::ActualizarMusica(Juego &juego, string ruta, float amplificador) {
 	if (juego.ObtenerMusica().ObtenerPistaActual() == ruta and juego.ObtenerMusica().ObtenerVolumen() == m_volumen_musica) {
 		m_musica_iniciada = true;
 	} else if (juego.ObtenerMusica().ObtenerPistaActual() == ruta and juego.ObtenerMusica().ObtenerVolumen() != m_volumen_musica) {
-		juego.ObtenerMusica().CambiarVolumen(m_volumen_musica);
+		juego.ObtenerMusica().CambiarVolumen(m_volumen_musica * amplificador);
 		m_musica_iniciada = true;
 	}
 	if (!m_musica_iniciada) {
-		juego.ObtenerMusica().Reproducir(ruta, m_volumen_musica);
+		juego.ObtenerMusica().Reproducir(ruta, m_volumen_musica * amplificador);
 		m_musica_iniciada = true;
 	}
 }

@@ -28,6 +28,7 @@ private:
 	
 	//Datos a mostrar
 	float m_tiempo_nivel=0.f;
+	Text m_texto_tiempo;
 	int m_monedas=0;
 	Texture m_textura_vida_llena, m_textura_vida_vacia;
 	Texture m_textura_moneda_llena, m_textura_moneda_vacia;

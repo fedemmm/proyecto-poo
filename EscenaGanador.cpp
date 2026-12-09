@@ -152,11 +152,16 @@ EscenaGanador::EscenaGanador(int partida, int nivel, int monedas, float tiempo) 
 		escritura<<informacion[i]<<endl;
 	}
 	escritura.close();
+	// Sonido
+	m_buf_victoria.loadFromFile("Audio/Escenas/Sonido de victoria.ogg");
+	m_sonido_victoria.setBuffer(m_buf_victoria);
+	m_sonido_victoria.setVolume(m_volumen_musica);
+	m_sonido_victoria.play();
 }
 
 void EscenaGanador::Actualizar(Juego &juego, float dt) {
 	// Musica
-	ActualizarMusica(juego, "Audio/Escenas/EscenaGenerica.ogg");
+	ActualizarMusica(juego, "Audio/Escenas/Cancion de victoria.ogg", 0.7);
 	
 	// Fondo: avanza y se envuelve con fmod
 	float ancho_textura = m_textura_fondo_ganador.getSize().x;

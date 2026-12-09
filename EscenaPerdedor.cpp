@@ -52,9 +52,17 @@ EscenaPerdedor::EscenaPerdedor(int partida, int nivel) : m_partida(partida), m_n
 		CentrarEnPanel(m_opciones[i], 575.f + i * 80.f);
 	}
 	ActualizarColoresOpciones();
+	// Sonido
+	m_buf_derrota.loadFromFile("Audio/Escenas/Sonido de derrota.ogg");
+	m_sonido_derrota.setBuffer(m_buf_derrota);
+	m_sonido_derrota.setVolume(m_volumen_musica);
+	m_sonido_derrota.play();
 }
 
 void EscenaPerdedor::Actualizar(Juego &juego, float dt) {
+	// Musica
+	ActualizarMusica(juego, "Audio/Escenas/Cancion de derrota.ogg", 0.3);
+	
 	bool cambio_de_escena = ActualizarSeleccionDeOpciones(true);
 	if (cambio_de_escena) {
 		switch (m_indice_seleccionado) {
