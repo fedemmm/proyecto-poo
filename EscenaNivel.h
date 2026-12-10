@@ -37,18 +37,13 @@ private:
 	
 	Fondo m_fondo;
 	CreaNiveles m_crea_niveles;
-	EntidadJugador m_jugador;
+	unique_ptr<EntidadJugador> m_jugador; //En este caso se usa el unique_ptr para no perder el sonido de las acciones del personaje al pasarse por copia en el constructor de EscenaNivel
 	
 	vector<unique_ptr<EntidadFlecha>> m_flechas;//se suman al vector cada vez que una trampa se dispara y se eliminan cuando se desactiva la flecha
 	vector<unique_ptr<EntidadEnemigo>> m_enemigos;//aparecen en el constructor y se eliminan cuando muere
 	//deben ser punteros porque sino al modificarel vector los sprites de cada elemento se quedan apuntando a un elemento viejo(ya que los sprites apuntan a una textura)
 	//unique_ptr nos facilita el delete de los enemigos y flechas, ya que con punteros normales tendriamos que modificar el destructor y hacer el delete a mano de los elementos
 	
-	
-	static CreaNiveles& CargarYDevolver(CreaNiveles& crea_nivel, int nivel) {
-		crea_nivel.CargarNivel(nivel);
-		return crea_nivel;
-	}
 	bool m_ya_golpeo_muro = false;//para que no rompa el muro en un solo ataque
 	
 	//audio

@@ -12,11 +12,25 @@
 #include <iomanip>
 using namespace sf;
 using namespace std;
-EscenaNivel::EscenaNivel(int partida, int nivel): m_fondo("Imagenes/fondo_piedra_gris_1920.png"),m_jugador(3,200.f,120.f, CargarYDevolver(m_crea_niveles, nivel), m_volumen_juego),m_partida(partida),m_nivel(nivel) {
+EscenaNivel::EscenaNivel(int partida, int nivel): m_fondo("Imagenes/fondo_piedra_gris_1920.png"), m_partida(partida), m_nivel(nivel) {
 	float p=60.f;//tamaño de cada celda, para ubicar enemigos por celda y no por pixeles
-	
-	m_enemigos.push_back(make_unique<EntidadEnemigo>(4*p,8*p, m_crea_niveles));//make_unique hace que sea puntero de tipo unique ptr
-	m_enemigos.push_back(make_unique<EntidadEnemigo>(25*p,2*p , m_crea_niveles));
+	switch (m_nivel) {
+	case 1: {
+		m_crea_niveles.CargarNivel(1);
+		m_jugador = make_unique<EntidadJugador>(3,200.f,120.f, m_crea_niveles, m_volumen_juego);
+		m_enemigos.push_back(make_unique<EntidadEnemigo>(4*p,8*p, m_crea_niveles));//make_unique hace que sea puntero de tipo unique ptr
+		m_enemigos.push_back(make_unique<EntidadEnemigo>(25*p,2*p , m_crea_niveles));
+		break;
+	}
+	case 2: {
+		m_crea_niveles.CargarNivel(2);
+		m_jugador = make_unique<EntidadJugador>(3,150.f,960.f, m_crea_niveles, m_volumen_juego);
+		m_enemigos.push_back(make_unique<EntidadEnemigo>(17*p,3*p, m_crea_niveles));//make_unique hace que sea puntero de tipo unique ptr
+		m_enemigos.push_back(make_unique<EntidadEnemigo>(24*p,13*p , m_crea_niveles));
+		m_enemigos.push_back(make_unique<EntidadEnemigo>(20*p,16*p , m_crea_niveles));
+		break;
+	}
+	}
 	
 	// Carga de datos de vida y monedas
 	m_textura_vida_llena.loadFromFile("Imagenes/corazon.png");
@@ -58,7 +72,7 @@ void EscenaNivel::Actualizar(Juego &juego, float dt) {
 	
 	
 	m_crea_niveles.Actualizar();
-	m_jugador.Actualizar(dt);
+	m_jugador->Actualizar(dt);
 	// Actualizar tiempo
 	m_tiempo_nivel+=dt;
 	int minutos = m_tiempo_nivel / 60;
@@ -77,16 +91,16 @@ void EscenaNivel::Actualizar(Juego &juego, float dt) {
 	//primero actualizo, luego elimino las flechas y enemigos que ya no deben estar, y despues verifico si el personaje recibe daño
 	EliminarFlechasInactivas();
 	
-	if(m_jugador.TerminoEntrarPuerta()){
+	if(m_jugador->TerminoEntrarPuerta()){
 		juego.CambiarEscena(new EscenaGanador(m_partida, m_nivel, m_monedas, m_tiempo_nivel));
 	}
 	VerificarDanio();
-	if(!m_jugador.EstaVivo()){
+	if(!m_jugador->EstaVivo()){
 		juego.CambiarEscena(new EscenaPerdedor(m_partida, m_nivel));
 	}
 	
 	//Actualizacion de datos de vida y monedas
-	for (int i = m_jugador.ObtenerVida(); i<m_sprites_vidas.size(); i++) {
+	for (int i = m_jugador->ObtenerVida(); i<m_sprites_vidas.size(); i++) {
 		m_sprites_vidas[i].setTexture(m_textura_vida_vacia);
 	}
 	for (int i = m_monedas; i>0; i--) {
@@ -97,7 +111,7 @@ void EscenaNivel::Actualizar(Juego &juego, float dt) {
 void EscenaNivel::Dibujar(RenderWindow &ventana) {
 	m_fondo.Dibujar(ventana);
 	m_crea_niveles.Dibujar(ventana);
-	m_jugador.Dibujar(ventana);
+	m_jugador->Dibujar(ventana);
 	
 	for (unique_ptr<EntidadEnemigo> &e : m_enemigos) e->Dibujar(ventana);
 	for (unique_ptr<EntidadFlecha> &f : m_flechas) f->Dibujar(ventana);
@@ -113,25 +127,25 @@ void EscenaNivel::Dibujar(RenderWindow &ventana) {
 }
 
 void EscenaNivel::VerificarDanio(){
-	FloatRect caja= m_jugador.Rectangulo();
+	FloatRect caja= m_jugador->Rectangulo();
 	
 	for (unique_ptr<EntidadEnemigo> &e : m_enemigos) {
 		if (e->EstaVivo() and e->Rectangulo().intersects(caja)) {
-			m_jugador.RecibirDanio();
+			m_jugador->RecibirDanio();
 			return;
 		}
 	}
 	
 	for (unique_ptr<EntidadFlecha> &f : m_flechas) {
 		if (f->Activa() && f->Rectangulo().intersects(caja)) {
-			m_jugador.RecibirDanio();
+			m_jugador->RecibirDanio();
 			f->Desactivar();
 			return;
 		}
 	}
 	
-	if(m_jugador.TocaObjeto(caja, [](Objeto *o){ return o && o->EsPinche(); })) {
-		m_jugador.RecibirDanio();
+	if(m_jugador->TocaObjeto(caja, [](Objeto *o){ return o && o->EsPinche(); })) {
+		m_jugador->RecibirDanio();
 	}
 	
 	//verifica si el personaje recibe algun daño y si recibe de cualquier fuente sale del bucle ya que no podria recibir de otra fuente
@@ -156,14 +170,14 @@ void EscenaNivel::EliminarEnemigosMuertos() {
 }
 
 void EscenaNivel::VerificarAtaque(){
-	if(!m_jugador.EstaAtacando()) {
+	if(!m_jugador->EstaAtacando()) {
 		m_ya_golpeo_muro=false;
 		return;
 	}
 	
-	FloatRect hitboxataque= m_jugador.HitboxAtaque();
+	FloatRect hitboxataque = m_jugador->HitboxAtaque();
 	
-	matrix<Objeto*> mapa= m_crea_niveles.ObtenerMapa();
+	matrix<Objeto*> mapa = m_crea_niveles.ObtenerMapa();
 	
 	for (unique_ptr<EntidadEnemigo> &e : m_enemigos){
 		if(e->Rectangulo().intersects(hitboxataque)) e->Morir();
@@ -196,7 +210,7 @@ void EscenaNivel::RecolectarMoneda(){
 			if(!o->EsMoneda()) continue;
 			
 			FloatRect celda(i*tamanio+20.f, j*tamanio+20.f, 20.f, 20.f);
-			if(celda.intersects(m_jugador.Rectangulo())){
+			if(celda.intersects(m_jugador->Rectangulo())){
 				m_monedas++;
 				sonidoMoneda.play();
 				m_crea_niveles.VaciarCelda(i, j);
