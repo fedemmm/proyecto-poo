@@ -1,18 +1,4 @@
 #include "CreaNiveles.h"
-#include "ObjetoMuroSolido.h"
-#include "ObjetoMuroFragil.h"
-#include "ObjetoMuroVacio.h"
-#include "ObjetoMuro.h"
-#include "ObjetoEscalera.h"
-#include "ObjetoTrampaPinche.h"
-#include <fstream>
-#include <iostream>
-#include <vector>
-#include <string>
-#include <sstream>
-#include "ObjetoMoneda.h"
-#include <cmath>
-#include "ObjetoPuerta.h"
 
 using namespace sf;
 using namespace std;

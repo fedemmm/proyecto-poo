@@ -12,7 +12,7 @@ using namespace sf;
 
 EntidadJugador::EntidadJugador(int vida,float x,float y, const CreaNiveles &crea_nivel, float volumen_juego):Entidad(x,y,Hitbox(40.f, 55.f, Vector2f(-8.f, -2.f)), crea_nivel){
 	m_vida=vida;
-	
+
 	m_quieto.resize(4);
 	m_quieto[0].loadFromFile("Imagenes/Personaje/Quieto/respira_der_1.png");
 	m_quieto[1].loadFromFile("Imagenes/Personaje/Quieto/respira_der_2.png");

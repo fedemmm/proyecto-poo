@@ -1,12 +1,27 @@
 #ifndef CREANIVELES_H
 #define CREANIVELES_H
 #include <SFML/Graphics/RenderWindow.hpp>
+#include <fstream>
+#include <iostream>
+#include <vector>
+#include <string>
+#include <sstream>
+#include <cmath>
 #include "matrix"
 #include "Objeto.h"
+#include "ObjetoMuroSolido.h"
+#include "ObjetoMuroFragil.h"
+#include "ObjetoMuroVacio.h"
+#include "ObjetoMuro.h"
+#include "ObjetoEscalera.h"
+#include "ObjetoTrampaPinche.h"
+#include "ObjetoMoneda.h"
+#include "ObjetoPuerta.h"
+
 using namespace sf;
 using namespace std;
 
-const float tamanio = 60.f; //sirve para el metodo colisiona
+const float tamanio = 60.f; // Se utiliza para el metodo colisiona
 
 class CreaNiveles {
 public:
