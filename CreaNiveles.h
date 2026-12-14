@@ -17,6 +17,7 @@
 #include "ObjetoTrampaPinche.h"
 #include "ObjetoMoneda.h"
 #include "ObjetoPuerta.h"
+#include "ObjetoTrampaFlechas.h"
 
 using namespace sf;
 using namespace std;
@@ -30,7 +31,7 @@ public:
 	Objeto* CrearObjeto(char c);
 	void ColocarObjeto(int i, int j, Objeto* m);
 	void CargarNivel(int num);
-	void Actualizar();
+	void Actualizar(float dt);
 	void Dibujar(RenderWindow &w);
 	matrix<Objeto*> ObtenerMapa() const;
 	

@@ -2,10 +2,14 @@
 
 
 EntidadFlecha::EntidadFlecha(float x, float y, float direccion, const CreaNiveles &crea_nivel)
-	: Entidad(x, y, Hitbox(16.f, 4.f, Vector2f(0.f, 0.f)), crea_nivel),
+	: Entidad(x, y, Hitbox(40.f, 20.f, Vector2f(-5.f, 0.f)), crea_nivel),
 	m_direccion(direccion) {
 	m_textura.loadFromFile("Imagenes/Flecha.png");
 	m_sprite.setTexture(m_textura);
+	if (m_direccion < 0) {
+		m_sprite.setOrigin(50.f, 0.f);
+		m_sprite.setScale(-1.f, 1.f);
+	}
 }
 
 void EntidadFlecha::Actualizar(float dt) {

@@ -38,7 +38,7 @@ bool Objeto::EsSolido() {
 	return false;
 }
 
-void Objeto::Actualizar() {
+void Objeto::Actualizar(float dt) {
 	
 }
 
@@ -73,7 +73,9 @@ bool Objeto::EsMoneda(){
 bool Objeto::RecibirGolpe(){
 	return false;
 }
-
+bool Objeto::EsTrampaFlechas(){
+	return false; 
+}
 void Objeto::CambiarTextura(string ruta){
 	m_textura.loadFromFile(ruta);
 	m_sprite.setTexture(m_textura);

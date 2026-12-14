@@ -53,6 +53,9 @@ private:
 	void EliminarEnemigosMuertos();
 	void EliminarFlechasInactivas();
 	void RecolectarMoneda();
+	//basicamente revisa si hay muros solidos entre el jugador y una trampa de su misma fila
+	bool HayLineaDeVision(int colTrampa, int fila, int direccion, int colJugador);
+	void DispararTrampas();
 };
 
 #endif

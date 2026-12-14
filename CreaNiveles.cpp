@@ -25,6 +25,8 @@ Objeto* CreaNiveles::CrearObjeto(char c) {
 	case '>': return new ObjetoTrampaPinche('>');
 	case 'M': return new ObjetoMoneda;
 	case 'P': return new ObjetoPuerta;
+	case 'R': return new ObjetoTrampaFlechas(1);
+	case 'L': return new ObjetoTrampaFlechas(-1);
 	}
 }
 
@@ -58,10 +60,10 @@ void CreaNiveles::CargarNivel(int num) {
 	archin.close();
 }
 
-void CreaNiveles::Actualizar() {
+void CreaNiveles::Actualizar(float dt) {
 	for (int i=0; i<elementos.size(0); i++) {
 		for (int j=0; j<elementos.size(1); j++) {
-			elementos[i][j]->Actualizar();
+			elementos[i][j]->Actualizar(dt);
 		}
 	}
 }

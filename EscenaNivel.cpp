@@ -10,6 +10,7 @@
 #include <sstream>
 #include <cmath>
 #include <iomanip>
+#include "ObjetoTrampaFlechas.h"
 using namespace sf;
 using namespace std;
 
@@ -62,6 +63,7 @@ EscenaNivel::EscenaNivel(int partida, int nivel) : m_partida(partida), m_nivel(n
 	m_textura_vida_vacia.loadFromFile("Imagenes/corazon_vacio.png");
 	m_textura_moneda_llena.loadFromFile("Imagenes/moneda.png");
 	m_textura_moneda_vacia.loadFromFile("Imagenes/moneda_vacia.png");	
+	
 	for (int i = 0; i < 3; i++) {
 		Sprite sprite_vida;
 		sprite_vida.setTexture(m_textura_vida_llena);
@@ -83,7 +85,7 @@ void EscenaNivel::Actualizar(Juego &juego, float dt) {
 	ActualizarMusica(juego, "Audio/Escenas/EscenaNivel.ogg");
 	
 	// Actualizar el mapa, jugador, enemigos y flechas
-	m_crea_niveles.Actualizar();
+	m_crea_niveles.Actualizar(dt);
 	m_jugador->Actualizar(dt);
 	for (unique_ptr<EntidadEnemigo> &enemigo : m_enemigos) enemigo->Actualizar(dt);
 	for (unique_ptr<EntidadFlecha> &flecha : m_flechas) flecha->Actualizar(dt);
@@ -96,14 +98,18 @@ void EscenaNivel::Actualizar(Juego &juego, float dt) {
 	mensaje_tiempo<<setfill('0')<<setw(2)<<minutos<<":"<<setw(2)<<fixed<<setprecision(2)<<segs;
 	m_texto_tiempo.setString(mensaje_tiempo.str());
 	
-	// Se verifica si el jugador eliminó un enemigo o se eliminó unaflecha y luego se los elimino para que no le hagan daño
+	// dispara las trampas que tengan al jugador en su línea de visión
+	DispararTrampas();
+	
+	// se verifica si el jugador eliminó un enemigo o se eliminó unavflecha y luego se los elimino para que no le hagan daño
 	VerificarAtaque();
 	// Se verifica si se recolecta una moneda
 	RecolectarMoneda();
-	// Elimina constantemente todos los enemigos muertos
+	// Elimina todos los enemigos muertos
 	EliminarEnemigosMuertos();
-	// Elimina constantemente todas las flechas inactivas
+	// Elimina todas las flechas inactivas
 	EliminarFlechasInactivas();
+	
 	// Verifica si el jugador recibió daño
 	VerificarDanio();
 	
@@ -124,6 +130,7 @@ void EscenaNivel::Actualizar(Juego &juego, float dt) {
 	for (int i = m_monedas; i>0; i--) {
 		m_sprites_monedas[i-1].setTexture(m_textura_moneda_llena);
 	}
+	
 }
 
 void EscenaNivel::Dibujar(RenderWindow &ventana) {
@@ -240,6 +247,47 @@ void EscenaNivel::RecolectarMoneda(){
 				m_crea_niveles.VaciarCelda(i, j);
 				return;
 			}
+		}
+	}
+}
+
+
+
+bool EscenaNivel::HayLineaDeVision(int colTrampa, int fila, int direccion, int colJugador){
+	// Revisa las celdas entre la trampa y el jugador y da true si es que hay camino libre para q se dispare la flecha
+	//en el for hago += direccion para que recorra la linea de vision hacia donde apunta la trampa
+	for (int i = colTrampa + direccion; i != colJugador; i += direccion) {
+		if (m_crea_niveles.ObtenerObjeto(i, fila)->EsSolido())
+			return false;
+	}
+	return true;
+}
+
+void EscenaNivel::DispararTrampas() {
+	FloatRect caja = m_jugador->Rectangulo();
+	int colJugador = (caja.left + caja.width / 2) / tamanio;
+	int filaJugador = (caja.top + caja.height / 2) / tamanio;
+	
+	for (int i = 0; i < 32; i++) {
+		for (int j = 0; j < 18; j++) {
+			Objeto* objeto = m_crea_niveles.ObtenerObjeto(i, j);
+			if (!objeto->EsTrampaFlechas()) continue;
+			
+			ObjetoTrampaFlechas* trampa = static_cast<ObjetoTrampaFlechas*>(objeto);
+			//claude: static cast es obligatorio para convertir el puntero objeto* en ObjetoTrampaFlechas*, para poder usar sus metodos
+			if (!trampa->PuedeDisparar()) continue;
+			if (filaJugador != j) continue;
+			
+			int direccion = trampa->Direccion();
+		
+			if ((colJugador - i) * direccion < 1) continue;
+			
+			if (m_crea_niveles.ObtenerObjeto(i + direccion, j)->EsSolido()) continue;
+			if (!HayLineaDeVision(i, j, direccion, colJugador)) continue;
+			
+			trampa->Disparar();
+			float y = j * tamanio + (tamanio - 20.f) / 2.f;			
+			m_flechas.push_back(make_unique<EntidadFlecha>((i + direccion) * tamanio, y, direccion, m_crea_niveles));
 		}
 	}
 }
