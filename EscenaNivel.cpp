@@ -38,6 +38,14 @@ EscenaNivel::EscenaNivel(int partida, int nivel) : m_partida(partida), m_nivel(n
 			m_enemigos.push_back(make_unique<EntidadEnemigo>(20*p,16*p , m_crea_niveles));
 			break;
 		}
+		case 3: {
+			m_crea_niveles.CargarNivel(3);
+			m_jugador = make_unique<EntidadJugador>(3,1680.f,540.f, m_crea_niveles, m_volumen_juego);
+			m_enemigos.push_back(make_unique<EntidadEnemigo>(24*p,6*p, m_crea_niveles));
+			m_enemigos.push_back(make_unique<EntidadEnemigo>(17*p,10*p , m_crea_niveles));
+			m_enemigos.push_back(make_unique<EntidadEnemigo>(15*p,16*p , m_crea_niveles));
+			break;
+		};
 	}
 	
 	// Carga de Fondo
@@ -101,7 +109,7 @@ void EscenaNivel::Actualizar(Juego &juego, float dt) {
 	// dispara las trampas que tengan al jugador en su línea de visión
 	DispararTrampas();
 	
-	// se verifica si el jugador eliminó un enemigo o se eliminó unavflecha y luego se los elimino para que no le hagan daño
+	// se verifica si el jugador eliminó un enemigo o se eliminó una flecha y luego se los elimino para que no le hagan daño
 	VerificarAtaque();
 	// Se verifica si se recolecta una moneda
 	RecolectarMoneda();
@@ -279,7 +287,7 @@ void EscenaNivel::DispararTrampas() {
 			if (filaJugador != j) continue;
 			
 			int direccion = trampa->Direccion();
-		
+			
 			if ((colJugador - i) * direccion < 1) continue;
 			
 			if (m_crea_niveles.ObtenerObjeto(i + direccion, j)->EsSolido()) continue;

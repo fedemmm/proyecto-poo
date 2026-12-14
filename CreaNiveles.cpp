@@ -42,7 +42,7 @@ void CreaNiveles::CargarNivel(int num) {
 	ruta<<"Niveles/Nivel"<<num<<".txt";
 	ifstream archin(ruta.str());
 	if (!archin.is_open()) {
-		throw runtime_error("No se pudo abrir el archivo: "+ruta.str());
+		throw runtime_error("No se pudo abrir el archivo: " + ruta.str());
 	}
 
 	vector<string> filas;
